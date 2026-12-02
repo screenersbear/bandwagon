@@ -19,11 +19,22 @@ export function remoteHead(lsRemote) {
 export const conflicted = (text) => String(text ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
 
 // A commit message that says what changed, in his words: "From the Mac: 2 scraps".
-export function commitMessage(paths, where = 'the Mac') {
-  const n = (paths ?? []).filter((p) => p.startsWith('scraps/')).length;
-  return n ? `From ${where}: ${n} scrap${n === 1 ? '' : 's'}` : `From ${where}`;
+// The deleted paths in `git status --porcelain` (a D in either column).
+export function gonePaths(porcelain) {
+  return String(porcelain ?? '').split('\n').filter((l) => l.length > 3 && l.slice(0, 2).includes('D'))
+    .map((l) => l.slice(3).trim().replace(/^"|"$/g, ''));
 }
 
-// How long the Mac waits before its next look at GitHub: every 4 seconds while someone is using Bandwagon or after a
-// change, easing to 30 seconds when nothing has happened for a while. quiet: looks in a row with nothing new.
-export const nextLookMs = (quiet) => Math.min(30_000, 4_000 + Math.max(0, Math.floor(Number(quiet) || 0) - 5) * 2_000);
+// gone: the paths among them that were thrown away, so a throw-away never reads like a new scrap.
+export function commitMessage(paths, where = 'the Mac', gone = []) {
+  const scraps = (paths ?? []).filter((p) => p.startsWith('scraps/'));
+  const out = scraps.filter((p) => gone.includes(p)).length;
+  const n = scraps.length - out;
+  const parts = [n ? `${n} scrap${n === 1 ? '' : 's'}` : '', out ? `${out} thrown away` : ''].filter(Boolean);
+  return parts.length ? `From ${where}: ${parts.join(', ')}` : `From ${where}`;
+}
+
+// How long the Mac waits before its next look at GitHub: every 4 seconds after a change, easing to 8 seconds when
+// nothing has happened for a while, so a scrap from the phone is here within seconds either way. A look is one tiny
+// request (git ls-remote). quiet: looks in a row with nothing new.
+export const nextLookMs = (quiet) => Math.min(8_000, 4_000 + Math.max(0, Math.floor(Number(quiet) || 0) - 5) * 1_000);

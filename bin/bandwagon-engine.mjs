@@ -18,6 +18,7 @@ const token = flag('token', demo ? '' : randomBytes(18).toString('hex'));
 const log = (line) => console.error(`[bandwagon] ${new Date().toISOString()} ${line}`);
 
 let parts;
+let app; // made below; the sync beat refreshes its status file after each pull or push
 if (demo) {
   const { makeDemo } = await import('../engine/demo.mjs');
   parts = makeDemo();
@@ -32,9 +33,9 @@ if (demo) {
   const store = makeFolderStore(notes);
   const syncs = existsSync(join(notes, '.git')) && (await isClone(notes));
   if (!syncs) log(`${notes} is not a clone of bandwagon-scraps yet: scraps stay on this Mac until Setup makes it one.`);
-  parts = { store, sync: syncs ? makeGitSync({ dir: notes, store, log }) : null, mother: makeMother(), opener: makeOpener(notes), checkKey: checkKeyOnGitHub };
+  parts = { store, sync: syncs ? makeGitSync({ dir: notes, store, log, onSynced: () => app?.noteStatus() }) : null, mother: makeMother(), opener: makeOpener(notes), checkKey: checkKeyOnGitHub };
 }
-const app = makeApp({ ...parts, demo, log });
+app = makeApp({ ...parts, demo, log });
 let routesFor;
 if (demo) { // a fresh made-up world for each browser (see engine/server.mjs)
   const { makeDemo } = await import('../engine/demo.mjs');

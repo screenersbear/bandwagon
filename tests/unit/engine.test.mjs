@@ -110,6 +110,23 @@ describe('sync through git', () => {
     expect(t.sync.state().error).toMatch(/wait here/);
     expect(t.store.list()).toHaveLength(1);
   });
+  it('tells the app after each pull or push (so the status file stays current) and logs it', async () => {
+    const t = setup('told');
+    const said = [];
+    let synced = 0;
+    const sync = makeGitSync({ dir: t.mac, store: t.store, log: (l) => said.push(l), onSynced: () => { synced += 1; } });
+    phoneWrites(t.phone, scrap('from the phone', 9));
+    await sync.tick();
+    expect(synced).toBe(1);
+    t.store.remove(t.store.list()[0].id);
+    await sync.tick();
+    expect(synced).toBe(2);
+    await sync.tick();
+    expect(synced).toBe(2);
+    expect(said.join('\n')).toMatch(/pulled/);
+    expect(said.join('\n')).toMatch(/pushed: From the Mac: 1 thrown away/);
+    expect(sh(t.mac, 'log', '-1', '--format=%s').trim()).toBe('From the Mac: 1 thrown away');
+  });
   it('loops, pokes and stops', async () => {
     const t = setup('loop');
     t.sync.loop();
