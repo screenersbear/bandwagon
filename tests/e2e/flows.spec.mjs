@@ -70,6 +70,29 @@ test('on the phone, unpaired: scraps stay on the phone and nothing is sent', asy
   expect(calls).toBe(0);
 });
 
+test('List on the jot line: the first line is the title, the rest become things to tick', async ({ page, baseURL }) => {
+  const problems = watch(page, new URL(baseURL).origin);
+  await page.goto('/');
+  const list = page.locator('#capture .jot-list');
+  await expect(list).toHaveAttribute('aria-pressed', 'false');
+  await list.click();
+  await expect(list).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#capture-text')).toHaveAttribute('placeholder', 'A title, then one thing per line');
+  await page.locator('#capture-text').pressSequentially('Rooftop kit');
+  await page.locator('#capture-text').press('Enter');
+  await page.locator('#capture-text').pressSequentially('haze');
+  await page.locator('#capture-text').press('Enter');
+  await page.locator('#capture-text').pressSequentially('sandbags');
+  await expect(page.locator('#capture-text')).toHaveValue('Rooftop kit\nhaze\nsandbags');
+  await page.locator('#capture-text').press('ControlOrMeta+Enter');
+  const row = page.locator('#view-wall .row', { hasText: 'Rooftop kit' });
+  await expect(row.locator('.m')).toHaveText('0 of 2');
+  await expect(list).toHaveAttribute('aria-pressed', 'false');
+  await row.click();
+  await expect(page.locator('.sheet .tick')).toHaveCount(2);
+  expect(problems).toEqual([]);
+});
+
 test('dots: a list ticks, a scrap pins and moves, and the field follows', async ({ page, baseURL }) => {
   const problems = watch(page, new URL(baseURL).origin);
   await page.goto('/');

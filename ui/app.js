@@ -14,6 +14,7 @@ import { openSettings } from './pages/settings.js';
 import { newId, newScrap } from './logic/ids.mjs';
 import { fromKeepFiles } from './logic/keep-import.mjs';
 import { icon } from './logic/icons.mjs';
+import { jotAsList } from './logic/words.mjs';
 
 const params = new URLSearchParams(location.search);
 const local = ['127.0.0.1', 'localhost'].includes(location.hostname) && !params.has('phone');
@@ -75,8 +76,9 @@ function open(id) {
   openScrap(id, { ...ctx, onClose: () => { if (state.open === id) { state.open = ''; render(); } } });
 }
 
-async function keep(text) {
-  const scrap = newScrap(text, { date: new Date(), from: state.mode === 'phone' ? 'phone' : 'mac' });
+async function keep(text, { list = false } = {}) {
+  const words = list ? jotAsList(text) : text;
+  const scrap = newScrap(words, { date: new Date(), from: state.mode === 'phone' ? 'phone' : 'mac', kind: list ? 'list' : '' });
   try {
     await ctx.save(scrap);
     toast(`Kept, on ${scrap.shelf}.`);

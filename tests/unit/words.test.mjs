@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { asChecklist, itemsOf, kindOf, restOf, tally, titleOf, toggleItem } from '../../ui/logic/words.mjs';
+import { asChecklist, itemsOf, jotAsList, kindOf, restOf, tally, titleOf, toggleItem } from '../../ui/logic/words.mjs';
 
 describe('titleOf', () => {
   it('takes the first line with words, without marks', () => {
@@ -57,7 +57,43 @@ describe('items', () => {
   });
 });
 
+describe('jotAsList', () => {
+  it('the first line is the title, every other line one thing to do', () => {
+    expect(jotAsList('Gear for Friday\nfog machine\ngaffer tape')).toBe('Gear for Friday\n- [ ] fog machine\n- [ ] gaffer tape');
+  });
+  it('one line alone is the first item', () => {
+    expect(jotAsList('call the lab')).toBe('- [ ] call the lab');
+    expect(jotAsList('  - [x] done already  ')).toBe('- [x] done already');
+  });
+  it('empty, blank or bad input gives nothing', () => {
+    expect(jotAsList('')).toBe('');
+    expect(jotAsList('\n  \n- [ ] \n')).toBe('');
+    expect(jotAsList(null)).toBe('');
+    expect(jotAsList(undefined)).toBe('');
+  });
+  it('marks he typed are not doubled, ticks stay, blank lines go', () => {
+    expect(jotAsList('# Shot list\r\n\n- wide\n* close\n- [X] insert\n\n')).toBe('# Shot list\n- [ ] wide\n- [ ] close\n- [x] insert');
+    expect(jotAsList('- [ ] Title item\nnext')).toBe('Title item\n- [ ] next');
+    expect(jotAsList('Kit\n- [ ]  boxed already ')).toBe('Kit\n- [ ] boxed already');
+    expect(jotAsList('Kit\n-  wide  \nclose  ')).toBe('Kit\n- [ ] wide\n- [ ] close');
+  });
+  it('keeps a long list whole', () => {
+    const many = Array.from({ length: 200 }, (_, i) => `thing ${i}`).join('\n');
+    const out = jotAsList(many).split('\n');
+    expect(out).toHaveLength(200);
+    expect(out[0]).toBe('thing 0');
+    expect(out[199]).toBe('- [ ] thing 199');
+  });
+});
+
 describe('kindOf', () => {
+  it('a scrap made a list stays a list while it has a checkbox', () => {
+    expect(kindOf('Title\n- [ ] one', 'list')).toBe('list');
+    expect(kindOf('- [x] one', 'list')).toBe('list');
+    expect(kindOf('Title\n- [ ] one')).toBe('note');
+    expect(kindOf('no boxes left', 'list')).toBe('note');
+    expect(kindOf('', 'list')).toBe('note');
+  });
   it('a few words are a note', () => {
     expect(kindOf('one line')).toBe('note');
     expect(kindOf('')).toBe('note');
