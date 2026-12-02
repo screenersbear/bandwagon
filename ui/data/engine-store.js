@@ -1,4 +1,4 @@
-// THE MAC VERSION'S STORE: the page talks to the engine on this Mac (bin/bandwagon-engine.mjs), which keeps the notes
+// THE MAC VERSION'S STORE: the page talks to the engine on this Mac (bin/stkrs-engine.mjs), which keeps the notes
 // folder and syncs it. Every call carries the key the app was started with (?k= in the address).
 
 export function makeEngineStore({ key = '', fetcher = (...a) => fetch(...a) } = {}) {

@@ -38,7 +38,7 @@ describe('pinned markup', () => {
     }
   });
   it('settings', () => {
-    expect(macSettingsHtml({ scraps: LIST, folder: '/Users/x/Documents/Bandwagon', mother: true, line: 'Synced just now.' })).toMatchSnapshot();
+    expect(macSettingsHtml({ scraps: LIST, folder: '/Users/x/Documents/STKRS', mother: true, line: 'Synced just now.' })).toMatchSnapshot();
     expect(macSettingsHtml({ scraps: [], folder: '/x', mother: false, line: '', pairLink: 'https://l', qr: '<svg></svg>', pairError: '' })).toMatchSnapshot();
     expect(phoneSettingsHtml({ scraps: LIST, paired: false, standalone: false, line: '' })).toMatchSnapshot();
     expect(phoneSettingsHtml({ scraps: LIST, paired: true, standalone: true, line: 'Synced.' })).toMatchSnapshot();

@@ -1,6 +1,6 @@
 #!/bin/bash
 # STKRS (first called Bandwagon): puts the engine and the screens in place, makes sure the notes folder is a private copy of his
-# bandwagon-scraps repo, and builds the app into Applications. Double-click this file, or let App Hub run it (it does,
+# stkrs-scraps repo, and builds the app into Applications. Double-click this file, or let App Hub run it (it does,
 # by itself, whenever a change is merged). Run it again any time: it only changes what changed. Nothing is paid for, and
 # his notes never go anywhere but his own private repo.
 set -e
@@ -8,12 +8,20 @@ cd "$(dirname "$0")"
 REPO="$(pwd)"
 APP="/Applications/STKRS.app"
 OLD_APP="/Applications/Bandwagon.app" # the name before STKRS (2026-12-02): taken away once STKRS.app is in place
-SUPPORT="$HOME/Library/Application Support/bandwagon"
-NOTES="$HOME/Documents/Bandwagon" # the notes keep their folder and repo names; only what he sees is called STKRS
-NOTES_REPO="screenersbear/bandwagon-scraps"
+SUPPORT="$HOME/Library/Application Support/stkrs"
+NOTES="$HOME/Documents/STKRS"
+NOTES_REPO="screenersbear/stkrs-scraps"
+# Until 2 December 2026 these had the first name, Bandwagon. Setup moves each one to its new name once, keeping everything.
+OLD_SUPPORT="$HOME/Library/Application Support/bandwagon"
+OLD_NOTES="$HOME/Documents/Bandwagon"
+CONNECTED="$HOME/Library/Application Support/shakusky-brain/connected"
+SIGNING="$HOME/Library/Application Support/STKRS Signing"
+OLD_SIGNING="$HOME/Library/Application Support/Bandwagon Signing"
 export PATH="$HOME/.local/node/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 # Stops STKRS for its update: the app (it only quits from its menu bar otherwise), its old name, and its engine.
-stop_app() { pkill -x STKRS 2>/dev/null || true; pkill -x Bandwagon 2>/dev/null || true; pkill -f "bandwagon/app/bin/bandwagon-engine.mjs" 2>/dev/null || true; sleep 2; }
+stop_app() { pkill -x STKRS 2>/dev/null || true; pkill -x Bandwagon 2>/dev/null || true; pkill -f "bandwagon/app/bin/bandwagon-engine.mjs" 2>/dev/null || true; pkill -f "stkrs/app/bin/stkrs-engine.mjs" 2>/dev/null || true; sleep 2; }
+# Moves a folder from its first name to its new one, once. Leaves both alone if the new one is already there.
+move_once() { if [ -d "$1" ] && [ ! -e "$2" ]; then mv "$1" "$2" && echo "Moved $1 to $2."; fi; }
 say() { printf "\n\033[1m%s\033[0m\n" "$1"; }
 
 say "[1 of 4] Checking the tools"
@@ -23,10 +31,20 @@ node -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 22 ? 0 : 1)
 command -v git >/dev/null || { echo "git is missing. Run: xcode-select --install"; exit 1; }
 
 say "[2 of 4] The notes folder ($NOTES)"
+# The app stops first, so nothing is writing while its folders get their new names.
+if [ -d "$OLD_NOTES" ] || [ -d "$OLD_SUPPORT" ] || [ -d "$CONNECTED/bandwagon" ]; then
+  stop_app
+  move_once "$OLD_SUPPORT" "$SUPPORT"
+  move_once "$CONNECTED/bandwagon" "$CONNECTED/stkrs"
+  move_once "$OLD_SIGNING" "$SIGNING"
+  move_once "$OLD_NOTES" "$NOTES" || true
+  [ -d "$OLD_NOTES" ] && [ ! -d "$NOTES" ] && { NOTES="$OLD_NOTES"; echo "macOS did not let the notes folder move yet: STKRS keeps using $NOTES."; }
+fi
 # git signs in to GitHub through gh, so the private notes repo needs no password here.
 if command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then gh auth setup-git >/dev/null 2>&1 || true; fi
 URL="https://github.com/$NOTES_REPO.git"
 if [ -d "$NOTES/.git" ]; then
+  git -C "$NOTES" remote set-url origin "$URL" # the repo's new name (GitHub sends the old one on, but only for now)
   echo "Already a private copy of $NOTES_REPO."
 elif [ -d "$NOTES" ]; then
   # Scraps written before sync was set up: keep every one, and join them to the repo (they go up on the next beat).
@@ -50,12 +68,11 @@ STAMP="$(cat "$REPO"/mac/*.swift "$REPO/mac/Info.plist" | shasum -a 256 | cut -d
 WAS_OPEN=0
 pgrep -f "$APP/Contents/MacOS/STKRS" >/dev/null && WAS_OPEN=1
 pgrep -f "$OLD_APP/Contents/MacOS/Bandwagon" >/dev/null && WAS_OPEN=1
-SIGNING="$HOME/Library/Application Support/Bandwagon Signing"
 bash "$REPO/scripts/make-signing.sh" >/dev/null 2>&1 || true
 SIGN="-"
 if [ -f "$SIGNING/signing.keychain-db" ] && [ -f "$SIGNING/password" ]; then
   security unlock-keychain -p "$(cat "$SIGNING/password")" "$SIGNING/signing.keychain-db" 2>/dev/null \
-    && security find-identity -p codesigning "$SIGNING/signing.keychain-db" | grep -q '"Bandwagon Local Signing"' && SIGN="Bandwagon Local Signing"
+    && security find-identity -p codesigning "$SIGNING/signing.keychain-db" | grep -q '"STKRS Local Signing"' && SIGN="STKRS Local Signing"
 fi
 ADHOC=0
 [ "$SIGN" != "-" ] && codesign -dv "$APP" 2>&1 | grep -q "Signature=adhoc" && ADHOC=1

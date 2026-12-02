@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DATA_REPO, NEW_KEY_URL, SITE, looksLikeKey, masked, pairLink, readPair, validRepo } from '../../ui/logic/pair.mjs';
+import { DATA_REPO, NEW_KEY_URL, SITE, looksLikeKey, masked, pairLink, readPair, renamedRepo, validRepo } from '../../ui/logic/pair.mjs';
 import { nextLookMs, planPull, syncLine } from '../../ui/logic/sync-plan.mjs';
 
 describe('pair', () => {
@@ -31,6 +31,17 @@ describe('pair', () => {
     expect(readPair('#pair=%%%')).toBe(null);
     expect(readPair('#pair=bm90IGpzb24')).toBe(null);
     expect(readPair(`#pair=${btoa(JSON.stringify({ k: 'bad', r: DATA_REPO }))}`)).toBe(null);
+  });
+  it('reads the old notes repo name as the new one', () => {
+    expect(DATA_REPO).toBe('screenersbear/stkrs-scraps');
+    expect(SITE).toBe('https://screenersbear.github.io/stkrs/');
+    expect(renamedRepo('screenersbear/bandwagon-scraps')).toBe(DATA_REPO);
+    expect(renamedRepo(DATA_REPO)).toBe(DATA_REPO);
+    expect(renamedRepo('someone/else')).toBe('someone/else');
+    expect(renamedRepo('toString')).toBe('toString');
+    expect(renamedRepo(undefined)).toBe(undefined);
+    const old = `#pair=${btoa(JSON.stringify({ k: key, r: 'screenersbear/bandwagon-scraps' }))}`;
+    expect(readPair(old)).toEqual({ key, repo: DATA_REPO });
   });
   it('masks a key', () => {
     expect(masked(key)).toBe(`${key.slice(0, 13)}…${key.slice(-4)}`);
@@ -117,7 +128,7 @@ describe('pairing, exactly', () => {
   it('the site and the repo are his', () => {
     const got = readPair(`#pair=${pairLink({ key, repo: 'o/r' }).split('pair=')[1]}`);
     expect(got.repo).toBe('o/r');
-    expect(DATA_REPO).toBe('screenersbear/bandwagon-scraps');
-    expect(SITE).toBe('https://screenersbear.github.io/bandwagon/');
+    expect(DATA_REPO).toBe('screenersbear/stkrs-scraps');
+    expect(SITE).toBe('https://screenersbear.github.io/stkrs/');
   });
 });

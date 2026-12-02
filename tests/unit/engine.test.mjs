@@ -1,5 +1,5 @@
 // @vitest-environment node
-// The engine with real files and real git, all in a temp folder: a bare repo stands in for bandwagon-scraps on GitHub,
+// The engine with real files and real git, all in a temp folder: a bare repo stands in for stkrs-scraps on GitHub,
 // one clone is the Mac, another is "the phone" writing straight into the repo. Nothing touches his real folders.
 import { afterAll, describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
@@ -14,7 +14,7 @@ import { makeDemo, demoScraps } from '../../engine/demo.mjs';
 import { newScrap } from '../../ui/logic/ids.mjs';
 import { readScrap, writeScrap } from '../../ui/logic/scrap-format.mjs';
 
-const tmp = mkdtempSync(join(tmpdir(), 'bandwagon-test-'));
+const tmp = mkdtempSync(join(tmpdir(), 'stkrs-test-'));
 afterAll(() => rmSync(tmp, { recursive: true, force: true }));
 const sh = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', env: { ...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' } });
 const scrap = (text, minute = 0) => newScrap(text, { date: new Date(Date.UTC(2026, 11, 2, 14, minute)), random: () => 0.3 });
@@ -141,10 +141,10 @@ describe('the engine\'s answers (demo parts)', () => {
   const app = makeApp({ ...demo, demo: true, now: () => new Date('2026-12-02T15:00:00Z') });
   const r = app.routes;
   it('hello, scraps, version, status', async () => {
-    expect(await r['GET /api/hello']()).toMatchObject({ ok: true, app: 'bandwagon', mode: 'demo', syncs: false, mother: true });
+    expect(await r['GET /api/hello']()).toMatchObject({ ok: true, app: 'stkrs', mode: 'demo', syncs: false, mother: true });
     expect((await r['GET /api/scraps']()).scraps.length).toBe(demoScraps().length);
     expect((await r['GET /api/version']()).sync).toBe(null);
-    expect(await r['GET /api/status']()).toMatchObject({ ok: true, app: 'bandwagon' });
+    expect(await r['GET /api/status']()).toMatchObject({ ok: true, app: 'stkrs' });
   });
   it('saves and tells Mother what it became', async () => {
     const s = scrap('chef portraits', 5);
@@ -188,16 +188,16 @@ describe('Mother\'s connected folder and the status file', () => {
     const none = makeMother({ connected: join(tmp, 'no-mother'), own: join(tmp, 'own1') });
     expect(none.introduce()).toBe(false);
     expect(none.tell([{ a: 1 }])).toBe(0);
-    none.writeStatus({ app: 'bandwagon' });
-    expect(JSON.parse(readFileSync(join(tmp, 'own1', 'status.json'), 'utf8')).app).toBe('bandwagon');
+    none.writeStatus({ app: 'stkrs' });
+    expect(JSON.parse(readFileSync(join(tmp, 'own1', 'status.json'), 'utf8')).app).toBe('stkrs');
     const dir = join(tmp, 'mother-connected');
     execFileSync('mkdir', ['-p', dir]);
     const m = makeMother({ connected: dir, own: join(tmp, 'own2') });
     expect(m.introduce()).toBe(true);
-    expect(JSON.parse(readFileSync(join(dir, 'bandwagon', 'app.json'), 'utf8')).id).toBe('bandwagon');
+    expect(JSON.parse(readFileSync(join(dir, 'stkrs', 'app.json'), 'utf8')).id).toBe('stkrs');
     expect(m.tell([])).toBe(0);
     expect(m.tell([{ v: 1 }, { v: 1 }])).toBe(2);
-    expect(readFileSync(join(dir, 'bandwagon', 'notes.jsonl'), 'utf8').trim().split('\n')).toHaveLength(2);
+    expect(readFileSync(join(dir, 'stkrs', 'notes.jsonl'), 'utf8').trim().split('\n')).toHaveLength(2);
     expect(existsSync(join(tmp, 'own2'))).toBe(false);
   });
 });

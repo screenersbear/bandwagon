@@ -1,19 +1,19 @@
-# STKRS (Bandwagon) and Mother
+# STKRS and Mother
 
-Mother (shakusky-brain) is the home AI on the Mac. Bandwagon works without her and gets better with her.
+Mother (shakusky-brain) is the home AI on the Mac. STKRS works without her and gets better with her.
 
-## What Bandwagon gives Mother now
+## What STKRS gives Mother now
 
-- **Its card**: `~/Library/Application Support/shakusky-brain/connected/bandwagon/app.json` (who it is, where the notes
+- **Its card**: `~/Library/Application Support/shakusky-brain/connected/stkrs/app.json` (who it is, where the notes
   are). Written only when Mother's connected folder exists.
-- **Lessons**: `.../connected/bandwagon/notes.jsonl`, one line each time a scrap becomes something or is checked off:
+- **Lessons**: `.../connected/stkrs/notes.jsonl`, one line each time a scrap becomes something or is checked off:
   "A scrap from the Video shelf became a video." Shelf and outcome only, never the words of a note.
-- **Status**: `~/Library/Application Support/bandwagon/status.json` (counts, last sync, any sync trouble, and one plain
+- **Status**: `~/Library/Application Support/stkrs/status.json` (counts, last sync, any sync trouble, and one plain
   line). App Hub shows it too.
 
 ## What Mother can do with the scraps (her side)
 
-The notes themselves are plain markdown in `~/Documents/Bandwagon/scraps/`, on this Mac. Mother may read them there to
+The notes themselves are plain markdown in `~/Documents/STKRS/scraps/`, on this Mac. Mother may read them there to
 file and link them into her Map, and to suggest prompts. To place a scrap on a shelf herself she rewrites only its
 header lines:
 
@@ -22,7 +22,7 @@ shelf: Shoots & looks
 sorted_by: mother
 ```
 
-Bandwagon never moves a scrap that Mother (or Starky) placed. The engine commits her change and it reaches the phone on
+STKRS never moves a scrap that Mother (or Starky) placed. The engine commits her change and it reaches the phone on
 the next beat. She should leave the words below `---` alone, and never send them off the Mac.
 
 Building that reading on Mother's side is a separate change in shakusky-brain; it is noted in her handoff.

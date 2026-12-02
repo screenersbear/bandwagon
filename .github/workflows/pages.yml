@@ -1,6 +1,6 @@
 # Puts the phone version (the ui/ folder, and only that: code, no notes) on GitHub Pages at
-# https://screenersbear.github.io/bandwagon/ whenever main changes. His scraps never pass through here: the phone
-# talks to his private bandwagon-scraps repo directly.
+# https://screenersbear.github.io/stkrs/ whenever main changes. His scraps never pass through here: the phone
+# talks to his private stkrs-scraps repo directly.
 name: Phone version on GitHub Pages
 
 on:

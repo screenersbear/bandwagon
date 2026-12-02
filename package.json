@@ -1,9 +1,9 @@
 {
-  "name": "bandwagon",
+  "name": "stkrs",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Bandwagon: loose thoughts that grow into finished work. Sticky notes to full pages, sorted for you, on phone and Mac.",
+  "description": "STKRS: loose thoughts that grow into finished work. Sticky notes to full pages, sorted for you, on phone and Mac.",
   "engines": {
     "node": ">=22"
   },

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Starts Bandwagon's engine on this Mac. The Mac app runs it and waits for the READY line, then shows that address.
-//   node bin/bandwagon-engine.mjs [--port 4380] [--token test] [--notes ~/Documents/Bandwagon] [--demo] [--app]
+// Starts STKRS' engine on this Mac. The Mac app runs it and waits for the READY line, then shows that address.
+//   node bin/stkrs-engine.mjs [--port 4380] [--token test] [--notes ~/Documents/STKRS] [--demo] [--app]
 // --demo: made-up scraps kept in memory, nothing written, opened or sent (the browser tests and screenshots use it).
 import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
@@ -15,7 +15,7 @@ const flag = (name, fallback) => { const i = args.indexOf(`--${name}`); return i
 const demo = args.includes('--demo');
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const token = flag('token', demo ? '' : randomBytes(18).toString('hex'));
-const log = (line) => console.error(`[bandwagon] ${new Date().toISOString()} ${line}`);
+const log = (line) => console.error(`[stkrs] ${new Date().toISOString()} ${line}`);
 
 let parts;
 let app; // made below; the sync beat refreshes its status file after each pull or push
@@ -29,10 +29,11 @@ if (demo) {
   const { makeMother } = await import('../engine/io/mother.mjs');
   const { makeOpener } = await import('../engine/io/opener.mjs');
   const { checkKeyOnGitHub } = await import('../engine/app.mjs');
-  const notes = flag('notes', join(homedir(), 'Documents', 'Bandwagon'));
+  const { notesFolder } = await import('../engine/logic/folders.mjs');
+  const notes = flag('notes', notesFolder(homedir(), existsSync));
   const store = makeFolderStore(notes);
   const syncs = existsSync(join(notes, '.git')) && (await isClone(notes));
-  if (!syncs) log(`${notes} is not a clone of bandwagon-scraps yet: scraps stay on this Mac until Setup makes it one.`);
+  if (!syncs) log(`${notes} is not a clone of stkrs-scraps yet: scraps stay on this Mac until Setup makes it one.`);
   parts = { store, sync: syncs ? makeGitSync({ dir: notes, store, log, onSynced: () => app?.noteStatus() }) : null, mother: makeMother(), opener: makeOpener(notes), checkKey: checkKeyOnGitHub };
 }
 app = makeApp({ ...parts, demo, log });

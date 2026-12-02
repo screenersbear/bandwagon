@@ -50,13 +50,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.isReleasedWhenClosed = false
         window.delegate = self
         window.center()
-        window.setFrameAutosaveName("BandwagonWindow")
+        window.setFrameAutosaveName("STKRSWindow")
         WindowPlace.pullOn(window)
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in
             if let window = self?.window { WindowPlace.pullOn(window) }
         }
         let config = WKWebViewConfiguration()
-        config.userContentController.add(bridge, name: "bandwagon")
+        config.userContentController.add(bridge, name: "stkrs")
         bridge.onWindow = { [weak self] what, pressed in self?.windowAction(what, in: pressed) }
         bridge.onCompact = { [weak self] on in
             guard let self else { return }
@@ -117,7 +117,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let pid = NSAppleEventManager.shared().currentAppleEvent?.attributeDescriptor(forKeyword: keySenderPIDAttr)?.int32Value ?? 0
         let who = pid > 0 ? (NSRunningApplication(processIdentifier: pid)?.localizedName ?? "process \(pid)") : "this app (Cmd-Q)"
         let line = "\(ISO8601DateFormatter().string(from: Date())) asked to quit by \(who); kept running in the menu bar\n"
-        let file = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/bandwagon/logs/quit-asks.log")
+        let file = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/stkrs/logs/quit-asks.log")
         if let handle = try? FileHandle(forWritingTo: file) { handle.seekToEndOfFile(); handle.write(Data(line.utf8)); try? handle.close() }
         else { try? line.write(to: file, atomically: true, encoding: .utf8) }
     }
@@ -125,7 +125,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func missing() {
         let alert = NSAlert()
         alert.messageText = "STKRS needs Node and its engine"
-        alert.informativeText = "Double-click Setup in the bandwagon folder (or let App Hub install it), then open STKRS again."
+        alert.informativeText = "Double-click Setup in the stkrs folder (or let App Hub install it), then open STKRS again."
         alert.runModal()
         NSApp.terminate(nil)
     }

@@ -1,6 +1,6 @@
 // PHONE TO MAC IN SECONDS, WITH NOTHING TO TAP (docs/SYNC.md). The phone writes each scrap straight into his private
-// bandwagon-scraps repo. Here, every few seconds, the engine asks GitHub for main's latest commit (one tiny request);
-// only when it moved does it fetch and merge. Changes made on this Mac (by Bandwagon, by Mother, by him in any editor)
+// stkrs-scraps repo. Here, every few seconds, the engine asks GitHub for main's latest commit (one tiny request);
+// only when it moved does it fetch and merge. Changes made on this Mac (by STKRS, by Mother, by him in any editor)
 // are committed and pushed on the same beat. Two copies of one scrap changed at once are merged the plain way
 // (ui/logic/merge.mjs): the newer wins and the older words come back as a scrap of their own.
 import { join } from 'node:path';
@@ -17,7 +17,7 @@ const SCRAPS = ':(glob)scraps/*.md';
 // onSynced(): after a beat that pulled or pushed (the app refreshes its status file then).
 export function makeGitSync({ dir, store, log = () => {}, onSynced = () => {}, git = realGit, now = () => new Date() }) {
   const state = { lastPull: null, lastPush: null, lastLook: null, error: '', quiet: 0, busy: false };
-  const who = ['-c', 'user.name=STKRS on the Mac', '-c', 'user.email=bandwagon@users.noreply.github.com'];
+  const who = ['-c', 'user.name=STKRS on the Mac', '-c', 'user.email=stkrs@users.noreply.github.com'];
 
   async function commitHere() {
     const status = await git(dir, ['status', '--porcelain', '--', SCRAPS]);

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { changedPaths, commitMessage, conflicted, gonePaths, nextLookMs, remoteHead } from '../../engine/logic/git-parse.mjs';
 import { APP, lessonsFor, statusOf } from '../../engine/logic/mother-notes.mjs';
 import { tidy } from '../../ui/logic/scrap-format.mjs';
+import { NOTES, OLD_NOTES, notesFolder } from '../../engine/logic/folders.mjs';
+import { join } from 'node:path';
 
 const ID = '20261202-140000-aaaa';
 const at = '2026-12-02T15:00:00.000Z';
@@ -54,7 +56,7 @@ describe('git-parse', () => {
 describe('mother notes', () => {
   const before = tidy({ id: ID, shelf: 'Video', became: ['video'] });
   it('who it is', () => {
-    expect(APP.id).toBe('bandwagon');
+    expect(APP.id).toBe('stkrs');
   });
   it('a lesson for each new thing it became, never his words', () => {
     const after = tidy({ id: ID, shelf: 'Video', became: ['video', 'app change'], text: 'secret words' });
@@ -75,9 +77,29 @@ describe('mother notes', () => {
   });
   it('the status: counts only', () => {
     const list = [tidy({ id: ID, pinned: true }), tidy({ id: '20261202-140001-aaaa', movedOn: at, became: ['video'] })];
-    expect(statusOf({ scraps: list, sync: { lastPull: 'p', error: 'e' }, at })).toEqual({ app: 'bandwagon', at, scraps: 2, live: 1, pinned: 1, movedOn: 1, became: 1,
+    expect(statusOf({ scraps: list, sync: { lastPull: 'p', error: 'e' }, at })).toEqual({ app: 'stkrs', at, scraps: 2, live: 1, pinned: 1, movedOn: 1, became: 1,
       lastPull: 'p', lastPush: null, error: 'e', line: '1 loose scrap. e' });
     expect(statusOf({ at })).toMatchObject({ scraps: 0, lastPull: null, error: '', line: '0 loose scraps, syncing with your phone' });
     expect(statusOf({ at, syncs: false }).line).toBe('0 loose scraps, on this Mac only');
+  });
+});
+
+describe('notesFolder', () => {
+  const only = (...there) => (p) => there.includes(p);
+  it('uses ~/Documents/STKRS', () => {
+    expect(notesFolder('/Users/s', only('/Users/s/Documents/STKRS'))).toBe('/Users/s/Documents/STKRS');
+    expect(notesFolder('/Users/s', only('/Users/s/Documents/STKRS', '/Users/s/Documents/Bandwagon'))).toBe('/Users/s/Documents/STKRS');
+  });
+  it('keeps the old Bandwagon folder until it has moved', () => {
+    expect(notesFolder('/Users/s', only('/Users/s/Documents/Bandwagon'))).toBe('/Users/s/Documents/Bandwagon');
+  });
+  it('a new Mac with neither gets the new name', () => {
+    expect(notesFolder('/Users/s', only())).toBe('/Users/s/Documents/STKRS');
+    expect(NOTES).toBe('STKRS');
+    expect(OLD_NOTES).toBe('Bandwagon');
+  });
+  it('bad input still gives a path, never a crash', () => {
+    expect(notesFolder(undefined, only())).toBe(join('Documents', 'STKRS'));
+    expect(notesFolder(null, only('Documents/Bandwagon'))).toBe('Documents/Bandwagon');
   });
 });

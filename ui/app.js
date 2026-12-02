@@ -1,4 +1,4 @@
-// STKRS starts here. On the Mac the page is served by the engine (bin/bandwagon-engine.mjs) and keeps the notes
+// STKRS starts here. On the Mac the page is served by the engine (bin/stkrs-engine.mjs) and keeps the notes
 // folder through it; anywhere else (the phone, from GitHub Pages) it keeps scraps on the phone and syncs them with the
 // private repo. Same screens either way.
 import { makeEngineStore } from './data/engine-store.js';
@@ -26,7 +26,7 @@ async function pickStore() {
   if (local) {
     const store = makeEngineStore({ key: params.get('k') ?? '' });
     const hello = await store.hello().catch(() => ({}));
-    if (hello.ok && hello.app === 'bandwagon') return { store, mode: hello.mode };
+    if (hello.ok && hello.app === 'stkrs') return { store, mode: hello.mode };
   }
   pairFromAddress();
   return { store: makePhoneStore(), mode: 'phone' };

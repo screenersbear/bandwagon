@@ -1,4 +1,4 @@
-// Starts STKRS' engine (bin/bandwagon-engine.mjs, run with Node, on this Mac only) and keeps it running: if it ever stops
+// Starts STKRS' engine (bin/stkrs-engine.mjs, run with Node, on this Mac only) and keeps it running: if it ever stops
 // by itself it is started again a few seconds later, so the window never stays empty.
 import Foundation
 
@@ -19,7 +19,7 @@ final class Engine {
 
     // The engine and the screens live in Application Support, not in the app, so updates never change the app itself
     // (and macOS keeps what it allowed it).
-    var script: String { "\(home)/Library/Application Support/bandwagon/app/bin/bandwagon-engine.mjs" }
+    var script: String { "\(home)/Library/Application Support/stkrs/app/bin/stkrs-engine.mjs" }
     var ready: Bool { node() != nil && FileManager.default.fileExists(atPath: script) }
 
     func start() {
@@ -27,7 +27,7 @@ final class Engine {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: node)
         process.arguments = [script, "--app"]
-        let logDir = "\(home)/Library/Application Support/bandwagon/logs"
+        let logDir = "\(home)/Library/Application Support/stkrs/logs"
         try? FileManager.default.createDirectory(atPath: logDir, withIntermediateDirectories: true)
         FileManager.default.createFile(atPath: "\(logDir)/engine.log", contents: nil)
         process.standardError = FileHandle(forWritingAtPath: "\(logDir)/engine.log")

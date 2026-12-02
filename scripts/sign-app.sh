@@ -1,12 +1,12 @@
 #!/bin/bash
-# Signs the built app with this Mac's own Bandwagon certificate (scripts/make-signing.sh makes it), the way JOB SYSTEM
+# Signs the built app with this Mac's own STKRS certificate (scripts/make-signing.sh makes it), the way JOB SYSTEM
 # does: so macOS knows every new build as the same app and keeps what it allowed. Ad hoc when there is no certificate.
-#   scripts/sign-app.sh "<path to Bandwagon.app>"
+#   scripts/sign-app.sh "<path to STKRS.app>"
 set -euo pipefail
 APP="$1"
-SIGNING="$HOME/Library/Application Support/Bandwagon Signing"
+SIGNING="$HOME/Library/Application Support/STKRS Signing"
 KEYCHAIN="$SIGNING/signing.keychain-db"
-NAME="Bandwagon Local Signing"
+NAME="STKRS Local Signing"
 if [ ! -f "$KEYCHAIN" ] || [ ! -f "$SIGNING/password" ]; then
   codesign --force --deep --sign - "$APP" 2>/dev/null
   echo "signed: ad hoc"

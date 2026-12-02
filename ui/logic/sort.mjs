@@ -14,7 +14,7 @@ export const SHELVES = Object.freeze([
   { id: 'Writing', words: ['newsletter', 'manifesto', 'essay', 'post', 'caption', 'captions', 'blog', 'article', 'substack', 'write',
     'writing', 'thread', 'bio', 'statement', 'chapter', 'quote', 'headline', 'interview', 'documenting fictions'] },
   { id: 'Apps', words: ['app', 'apps', 'bug', 'feature', 'button', 'mother', 'hub', 'claude', 'code', 'screen', 'mockup', 'github',
-    'shortcut', 'website', 'site', 'bandwagon'] },
+    'shortcut', 'website', 'site', 'stkrs', 'bandwagon'] },
   { id: 'Lists & errands', words: ['buy', 'groceries', 'grocery', 'pick up', 'errand', 'errands', 'todo', 'to do', 'return', 'order',
     'pharmacy', 'laundry', 'pay', 'milk', 'eggs', 'bank', 'dentist', 'renew', 'cancel', 'insurance', 'tax', 'taxes', 'rent',
     'bill', 'bills', 'appointment', 'license', 'licence', 'passport', 'doctor'] },

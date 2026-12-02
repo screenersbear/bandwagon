@@ -1,5 +1,5 @@
 #!/bin/bash
-# Makes this Mac's own signing certificate for Bandwagon builds, once (the way JOB SYSTEM does it). The Mac knows an app by
+# Makes this Mac's own signing certificate for STKRS builds, once (the way JOB SYSTEM does it). The Mac knows an app by
 # its signature: signed ad hoc, every build is a new app to it, and it asks again for permission to quit and reopen your apps
 # while it installs their updates. Signed with one certificate, every build is the same app, so it asks once.
 #
@@ -9,9 +9,9 @@
 #   scripts/make-signing.sh    make it (does nothing if it is there)
 
 set -euo pipefail
-SIGNING="$HOME/Library/Application Support/Bandwagon Signing"
+SIGNING="$HOME/Library/Application Support/STKRS Signing"
 KEYCHAIN="$SIGNING/signing.keychain-db"
-NAME="Bandwagon Local Signing"
+NAME="STKRS Local Signing"
 
 HAVE_KEYCHAIN=0
 if [ -f "$KEYCHAIN" ] && [ -f "$SIGNING/password" ]; then
