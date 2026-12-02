@@ -1,52 +1,51 @@
-// SETTINGS' HTML, for the Mac and for the phone. Pure strings. Each block is one thing: your phone, the notes folder,
-// bringing in Keep, Mother, and (first) the wall behind the stickers.
+// OPTIONS' HTML (Dots), for the Mac and for the phone: the shelves with their dots and counts, being in step with
+// the other device (two dots joined by a line), bringing in Google Keep, and the key to the dots. Pure strings.
 import { escapeHtml as esc } from './markdown.mjs';
-import { picto, ringIcon } from './icons.mjs';
-import { TEXTURES, WALLS, lookOf } from './stickers.mjs';
+import { icon } from './icons.mjs';
+import { dotSvg, INK, ringSvg } from './dots.mjs';
+import { keyHtml, shelfListHtml } from './wall-html.mjs';
 
-const head = `<div class="sheet-head"><button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall">${ringIcon('back', 26)}</button>
-  <span class="kind">${ringIcon('gear', 26)}Settings</span><span class="spacer"></span></div>`;
+const head = `<div class="sheet-head"><button type="button" class="ring-btn" data-act="close" aria-label="Back to the wall">${icon('back')}</button>
+  <span class="sh">Options</span><span class="ring-space"></span></div>`;
 
-const keepBlock = `<div class="set-block"><h3>Bring in Google Keep</h3>
-  <p>At takeout.google.com choose only Keep, download it and open the zip. Then choose every .json file in its Keep folder here. Pinned stays pinned, archived notes come in already checked off, and each one is sorted for you.</p>
-  <label class="big file-btn">${picto('note', { size: 34 })}Choose Keep files<input type="file" id="keep-files" accept=".json,application/json" multiple></label></div>`;
-
-// The wall and the print texture, for this device only. look: { wall, texture }.
-export function lookHtml(look) {
-  const now = lookOf(look);
-  const walls = WALLS.map((w) => `<button type="button" class="wall-pick" data-wall="${w.id}" aria-pressed="${w.id === now.wall}"><span class="wall-swatch w-${w.id}"></span>${w.label}</button>`).join('');
-  const textures = TEXTURES.map((t) => `<button type="button" class="choice plain" data-texture="${t.id}" aria-pressed="${t.id === now.texture}">${t.label}</button>`).join('');
-  return `<div class="set-block"><h3>The wall</h3><p>What your stickers are stuck to, and how they are printed. Just for this device.</p>
-    <div class="walls">${walls}</div><div class="choices">${textures}</div></div>`;
+// Two dots joined by a line: in step. The second is a ring while they are not (yet) joined.
+export function stepHtml(line, joined) {
+  return `<p class="step-row">${dotSvg({ color: INK, cut: 'full' }, 20)}<span class="join${joined ? '' : ' off'}"></span>${joined ? dotSvg({ color: INK, cut: 'full' }, 20) : ringSvg(20)}<span>${esc(line)}</span></p>`;
 }
 
-// mac: { look, folder, mother, line, pairLink, pairError, qr (svg) }
+const keepBlock = `<h3 class="sh">Bring in</h3>
+  <label class="opt-row file-btn">${ringSvg(20)}<span>Google Keep notes</span><span class="m">pick the .json files</span><input type="file" id="keep-files" accept=".json,application/json" multiple></label>
+  <p class="dim">At takeout.google.com choose only Keep, download it and open the zip, then pick every .json file in its Keep folder. Pinned stays pinned; archived notes arrive already moved on.</p>`;
+
+const keyBlock = `<h3 class="sh">How to read a dot</h3>${keyHtml(12)}<p class="dim">The colour is the shelf. The shelf's name is always written beside it too.</p>`;
+const shelves = (scraps) => `<h3 class="sh">Shelves</h3>${shelfListHtml(scraps, { all: true, s: 20, words: true })}`;
+
+// mac: { scraps, folder, mother, line, pairLink, pairError, qr (svg) }
 export function macSettingsHtml(s) {
   const pair = s.pairLink
-    ? `<li><p><strong>Scan this with your iPhone's camera.</strong> STKRS opens. Tap Share, then Add to Home Screen. From then on, anything you type there is on this Mac in seconds.</p>
+    ? `<li><p><b>Scan this with your iPhone's camera.</b> STKRS opens. Tap Share, then Add to Home Screen. From then on, anything you jot there is on this Mac in seconds.</p>
         <div class="qr" aria-label="Pairing code for your phone">${s.qr}</div>
-        <p><button type="button" class="big quiet" data-act="copy-link">No camera handy? Copy the link and paste it in Safari on the phone</button></p></li>`
-    : `<li><p>Make a key that can only reach your private notes. GitHub opens with it filled in: under Repository access choose <strong>Only select repositories</strong> and pick <strong>bandwagon-scraps</strong>, then Generate token and copy it.</p>
-        <button type="button" class="big" data-act="new-key">${picto('phone', { size: 34 })}Make a phone key on GitHub</button></li>
+        <button type="button" class="text-btn" data-act="copy-link">No camera handy? Copy the link for Safari on the phone</button></li>`
+    : `<li><p>Make a key that can only reach your private notes. GitHub opens with it filled in: under Repository access choose <b>Only select repositories</b>, pick <b>bandwagon-scraps</b>, then Generate token and copy it.</p>
+        <button type="button" class="text-btn" data-act="new-key">Make a phone key on GitHub</button></li>
       <li><p>Paste the key here. STKRS checks it, then shows a code. The key is never kept on this Mac.</p>
-        <form class="own" data-own="key"><label class="visually-hidden" for="phone-key">Phone key</label><input id="phone-key" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false"><button type="submit">Check it</button></form>
+        <form class="line-form" data-own="key"><label class="visually-hidden" for="phone-key">Phone key</label><input id="phone-key" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false"><button type="submit" class="ring-btn small" aria-label="Check the key">${icon('done', 18)}</button></form>
         ${s.pairError ? `<p class="field-error">${esc(s.pairError)}</p>` : ''}</li>`;
-  return `${head}<div class="sheet-body">${lookHtml(s.look)}
-    <div class="set-block"><h3>Your phone</h3><p>${esc(s.line || 'Your phone sends scraps to your private notes repo; this Mac picks them up by itself.')}</p><ol class="steps">${pair}</ol></div>
-    <div class="set-block"><h3>Your notes</h3><p>Every scrap is one plain markdown file, here and in your private repo bandwagon-scraps. Mother, Claude or any app can read them.</p>
-      <p><code>${esc(s.folder)}</code></p><button type="button" class="big quiet" data-act="folder">Show the folder in Finder</button></div>
+  return `${head}<div class="sheet-body options">${shelves(s.scraps)}
+    <h3 class="sh">Your phone</h3>${stepHtml(s.line || 'Your phone sends scraps to your private notes; this Mac picks them up by itself.', !!s.line)}<ol class="steps">${pair}</ol>
+    <h3 class="sh">Your notes</h3><p class="dim">Every scrap is one plain markdown file, here and in your private repo bandwagon-scraps. Mother, Claude or any app can read them.</p>
+      <p><code>${esc(s.folder)}</code></p><button type="button" class="text-btn" data-act="folder">Show the folder in Finder</button>
     ${keepBlock}
-    <div class="set-block"><h3>Mother</h3><p>${s.mother ? 'Connected. She reads your scraps from the notes folder and hears what each one became. Her own Sources switch turns this off.' : 'Mother is not on this Mac yet. When she is, STKRS tells her what your scraps become.'}</p></div>
-  </div>`;
+    <h3 class="sh">Mother</h3>${stepHtml(s.mother ? 'Connected: she reads your scraps and hears what each one became.' : 'Mother is not on this Mac yet.', !!s.mother)}
+    ${keyBlock}</div>`;
 }
 
-// phone: { look, paired, line, standalone }
+// phone: { scraps, paired, line, standalone }
 export function phoneSettingsHtml(s) {
   const pairing = s.paired
-    ? `<p>${esc(s.line)}</p><button type="button" class="big" data-act="sync">${picto('phone', { size: 34 })}Sync now</button>
-       <p><button type="button" class="big quiet" data-act="forget">Unpair this phone</button></p>`
-    : `<p>Open STKRS on your Mac, go to Settings, and scan the code it shows with this phone's camera. Or paste the link from your Mac here.</p>
-       <form class="own" data-own="link"><label class="visually-hidden" for="pair-link">Pairing link</label><input id="pair-link" placeholder="Paste the link from your Mac" autocomplete="off" spellcheck="false"><button type="submit">Pair</button></form>`;
-  const home = s.standalone ? '' : '<div class="set-block"><h3>On your home screen</h3><p>In Safari tap Share, then Add to Home Screen. STKRS then opens like an app, straight to the box to type in.</p></div>';
-  return `${head}<div class="sheet-body">${lookHtml(s.look)}<div class="set-block"><h3>Sync with your Mac</h3>${pairing}</div>${home}${keepBlock}</div>`;
+    ? `${stepHtml(s.line || 'In step with your Mac', true)}<button type="button" class="text-btn" data-act="sync">Sync now</button> <button type="button" class="text-btn quiet" data-act="forget">Unpair this phone</button>`
+    : `${stepHtml('Not paired yet: scraps stay on this phone.', false)}<p class="dim">Open STKRS on your Mac, go to Options, and scan the code it shows with this phone's camera. Or paste the link from your Mac here.</p>
+       <form class="line-form" data-own="link"><label class="visually-hidden" for="pair-link">Pairing link</label><input id="pair-link" placeholder="Paste the link from your Mac" autocomplete="off" spellcheck="false"><button type="submit" class="ring-btn small" aria-label="Pair">${icon('done', 18)}</button></form>`;
+  const home = s.standalone ? '' : '<h3 class="sh">On your home screen</h3><p class="dim">In Safari tap Share, then Add to Home Screen. STKRS then opens like an app, straight to the jot line.</p>';
+  return `${head}<div class="sheet-body options">${shelves(s.scraps)}<h3 class="sh">This phone</h3>${pairing}${home}${keepBlock}${keyBlock}</div>`;
 }

@@ -1,63 +1,50 @@
-// STKRS' marks: three stickers stuck on top of each other (the same drawing as ui/icon.svg): a cobalt scalloped badge
-// at the back, a yellow pill across it, a tomato dot on top, each with a white die-cut edge.
-//   Menu bar: a template picture (it follows the menu bar's light or dark text): the pill with the dot stuck on its
-//   corner, a clear gap round the dot as its cut. A small dot appears beside it when sync has trouble, so the state
-//   never rests on colour.
-//   App icon: the three stickers in colour on a rounded black square.
+// STKRS' mark in Dots (the same drawing as ui/icon.svg): three overlapping dots on paper, printed over each other like
+// inks (multiply), the middle one cut like a list (a thin ring with its left half filled).
+//   Menu bar: a template picture (it follows the menu bar's light or dark text): a full dot and a list's half dot side
+//   by side. A small dot appears above them when sync has trouble, so the state never rests on colour.
+//   App icon: the three dots on near-white paper with a thin ink edge.
 import AppKit
 
 enum Glyph {
-    static let black = NSColor(srgbRed: 0.106, green: 0.106, blue: 0.106, alpha: 1)
-    static let cobalt = NSColor(srgbRed: 0.137, green: 0.263, blue: 0.769, alpha: 1)
-    static let yellow = NSColor(srgbRed: 0.949, green: 0.761, blue: 0.188, alpha: 1)
-    static let tomato = NSColor(srgbRed: 0.910, green: 0.263, blue: 0.169, alpha: 1)
+    static let ink = NSColor(srgbRed: 0.192, green: 0.239, blue: 0.271, alpha: 1)
+    static let paper = NSColor(srgbRed: 0.980, green: 0.980, blue: 0.969, alpha: 1)
+    static let tangerine = NSColor(srgbRed: 1.0, green: 0.541, blue: 0.239, alpha: 1)
+    static let crimson = NSColor(srgbRed: 0.631, green: 0.024, blue: 0.165, alpha: 1)
+    static let teal = NSColor(srgbRed: 0.078, green: 0.749, blue: 0.627, alpha: 1)
 
-    // A point on the 64 grid inside box (y runs down, as in the SVG).
-    static func at(_ box: NSRect, _ x: CGFloat, _ y: CGFloat) -> NSPoint {
-        let u = box.width / 64
-        return NSPoint(x: box.minX + x * u, y: box.minY + (64 - y) * u)
-    }
-
+    // A circle of radius r around (x, y), in a box whose units run 0 to 64 with y going down (as in the SVG).
     static func circle(_ box: NSRect, _ x: CGFloat, _ y: CGFloat, _ r: CGFloat) -> NSBezierPath {
-        let u = box.width / 64, c = at(box, x, y)
-        return NSBezierPath(ovalIn: NSRect(x: c.x - r * u, y: c.y - r * u, width: 2 * r * u, height: 2 * r * u))
-    }
-
-    // The scalloped badge: a circle with twelve bumps round it. grow: how much wider (for the white cut).
-    static func scallop(_ box: NSRect, grow: CGFloat) -> [NSBezierPath] {
-        var paths = [circle(box, 22, 24, 13 + grow)]
-        for i in 0..<12 {
-            let a = 2 * CGFloat.pi * CGFloat(i) / 12
-            paths.append(circle(box, 22 + 13 * cos(a), 24 + 13 * sin(a), 4.2 + grow))
-        }
-        return paths
-    }
-
-    // The pill, tilted 14 degrees up to the right about (35, 40). x, y, w, h, r on the 64 grid.
-    static func pill(_ box: NSRect, _ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ r: CGFloat) -> NSBezierPath {
         let u = box.width / 64
-        let corner = at(box, x, y + h)
-        let path = NSBezierPath(roundedRect: NSRect(x: corner.x, y: corner.y, width: w * u, height: h * u), xRadius: r * u, yRadius: r * u)
-        let pivot = at(box, 35, 40)
-        var turn = AffineTransform(translationByX: pivot.x, byY: pivot.y)
-        turn.rotate(byDegrees: 14)
-        turn.translate(x: -pivot.x, y: -pivot.y)
-        path.transform(using: turn)
+        return NSBezierPath(ovalIn: NSRect(x: box.minX + (x - r) * u, y: box.minY + (64 - y - r) * u, width: 2 * r * u, height: 2 * r * u))
+    }
+
+    // The left half of a circle (a list's filled half).
+    static func leftHalf(_ box: NSRect, _ x: CGFloat, _ y: CGFloat, _ r: CGFloat) -> NSBezierPath {
+        let u = box.width / 64
+        let path = NSBezierPath()
+        let centre = NSPoint(x: box.minX + x * u, y: box.minY + (64 - y) * u)
+        path.appendArc(withCenter: centre, radius: r * u, startAngle: 90, endAngle: 270)
+        path.close()
         return path
     }
 
+    // A list's dot: the thin ring and the filled left half. width: the ring's line in 64-box units.
+    static func halfDot(_ box: NSRect, _ x: CGFloat, _ y: CGFloat, _ r: CGFloat, width: CGFloat) {
+        let ring = circle(box, x, y, r - width / 2)
+        ring.lineWidth = width * box.width / 64
+        ring.stroke()
+        leftHalf(box, x, y, r).fill()
+    }
+
     static func menuBar(trouble: Bool) -> NSImage {
-        let image = NSImage(size: NSSize(width: 20, height: 20), flipped: false) { rect in
-            let box = rect.insetBy(dx: -2, dy: -2)
+        let image = NSImage(size: NSSize(width: 22, height: 18), flipped: false) { rect in
             NSColor.black.setFill()
-            pill(box, 10, 30, 44, 18, 9).fill()
-            let context = NSGraphicsContext.current
-            context?.compositingOperation = .clear
-            circle(box, 47, 21, 12).fill()
-            context?.compositingOperation = .sourceOver
-            circle(box, 47, 21, 8.5).fill()
+            NSColor.black.setStroke()
+            let box = NSRect(x: 0, y: (rect.height - 22) / 2, width: 22, height: 22)
+            circle(box, 17, 34, 14).fill()
+            halfDot(box, 47, 34, 14, width: 5.5)
             if trouble {
-                NSBezierPath(ovalIn: NSRect(x: rect.minX, y: rect.maxY - 6, width: 6, height: 6)).fill()
+                NSBezierPath(ovalIn: NSRect(x: rect.maxX - 4, y: rect.maxY - 4, width: 4, height: 4)).fill()
             }
             return true
         }
@@ -65,19 +52,20 @@ enum Glyph {
         return image
     }
 
-    // The app icon at one size: ui/icon.svg drawn natively, on the rounded black square.
+    // The app icon at one size: ui/icon.svg drawn natively.
     static func icon(_ side: CGFloat) -> NSImage {
         NSImage(size: NSSize(width: side, height: side), flipped: false) { rect in
-            let box = rect.insetBy(dx: side * 0.09, dy: side * 0.09)
-            let u = box.width / 64
-            black.setFill()
-            NSBezierPath(roundedRect: box, xRadius: 14 * u, yRadius: 14 * u).fill()
-            NSColor.white.setFill(); scallop(box, grow: 2.6).forEach { $0.fill() }
-            cobalt.setFill(); scallop(box, grow: 0).forEach { $0.fill() }
-            NSColor.white.setFill(); pill(box, 12, 29, 46, 22, 11).fill()
-            yellow.setFill(); pill(box, 15, 32, 40, 16, 8).fill()
-            NSColor.white.setFill(); circle(box, 47, 19, 10.5).fill()
-            tomato.setFill(); circle(box, 47, 19, 8).fill()
+            let tile = rect.insetBy(dx: side * 0.09, dy: side * 0.09)
+            let u = tile.width / 64
+            let ground = NSBezierPath(roundedRect: tile.insetBy(dx: u, dy: u), xRadius: 13 * u, yRadius: 13 * u)
+            paper.setFill(); ground.fill()
+            ground.lineWidth = max(1, u)
+            ink.setStroke(); ground.stroke()
+            NSGraphicsContext.current?.cgContext.setBlendMode(.multiply)
+            tangerine.setFill(); circle(tile, 21, 27, 13).fill()
+            crimson.setFill(); crimson.setStroke(); halfDot(tile, 34, 38, 13, width: 3.1)
+            teal.setFill(); circle(tile, 44, 25, 13).fill()
+            NSGraphicsContext.current?.cgContext.setBlendMode(.normal)
             return true
         }
     }

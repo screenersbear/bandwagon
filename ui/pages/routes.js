@@ -1,4 +1,4 @@
-// Routes: the bands from shelf to finished work, and the scraps he checked off. A press on a band or a row opens it.
+// Routes: where the scraps that moved on went. A press on a dot or a row opens that scrap.
 import { routesHtml } from '../logic/routes-html.mjs';
 
 export function renderRoutes(el, scraps, onOpen) {
@@ -6,9 +6,5 @@ export function renderRoutes(el, scraps, onOpen) {
   el.onclick = (event) => {
     const hit = event.target.closest('[data-id]');
     if (hit) onOpen(hit.dataset.id);
-  };
-  el.onkeydown = (event) => {
-    const hit = event.target.closest?.('.band[data-id]');
-    if (hit && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); onOpen(hit.dataset.id); }
   };
 }

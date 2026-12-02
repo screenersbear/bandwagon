@@ -1,5 +1,5 @@
 // STKRS' own window (taste.md, windowed mode): no macOS frame out of full screen. It is see-through with rounded
-// corners, and the page draws its ink bar (the four ring buttons) and the thin ink edge. In full screen the corners go
+// corners, and the page draws its bar (the four small ring buttons) and the 1px ink edge. In full screen the corners go
 // square and the page drops its frame. Shrinking it past WindowForm.shrink turns it into the small form.
 import AppKit
 import WebKit

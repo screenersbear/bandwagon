@@ -1,56 +1,65 @@
-/* The bar on top, and on the Mac the app's own window frame (taste.md, windowed mode): an ink bar with the four ring
-   buttons and a thin ink edge all round. Full screen drops the edge. The phone gets the bar only. */
-main {
-  position: fixed; inset: var(--bar) 0 0 0; overflow: auto; -webkit-overflow-scrolling: touch;
-  padding-bottom: env(safe-area-inset-bottom);
-}
-html.mac main { inset: var(--bar) var(--edge) var(--edge) var(--edge); border-radius: 0 0 calc(var(--frame-r) - 2px) calc(var(--frame-r) - 2px); }
-html.mac.full main { inset: var(--bar) 0 0 0; border-radius: 0; }
-.win-frame { display: none; }
-html.mac .win-frame { display: block; position: fixed; inset: 0; border-radius: var(--frame-r); background: var(--ink); pointer-events: none; }
-html.mac.full .win-frame { display: none; }
-
+/* The top bar and the columns. Phone: the bar, then one column (the dot field, the jot line, the rows). Mac: his
+   windowed frame (taste.md): the app's own bar with four small ring buttons at the top left, a 1px ink edge all round,
+   and three columns: the dot field and shelves, the wall, the open scrap. Full screen drops the edge. */
 .win-bar {
-  position: fixed; top: 0; left: 0; right: 0; height: var(--bar); display: flex; align-items: center; gap: 14px;
-  padding: 0 12px 0 14px; color: var(--paper); background: var(--ink); user-select: none; -webkit-user-select: none; z-index: 5;
+  position: fixed; top: 0; left: 0; right: 0; height: var(--bar); display: flex; align-items: center; gap: 12px;
+  padding: 14px var(--gut) 0; background: var(--paper); user-select: none; -webkit-user-select: none; z-index: 5;
 }
-html.phone .win-bar { padding-top: env(safe-area-inset-top); height: calc(var(--bar) + env(safe-area-inset-top)); }
+html.phone .win-bar { padding-top: calc(14px + env(safe-area-inset-top)); height: calc(var(--bar) + env(safe-area-inset-top)); }
+.wordmark { margin: 0 6px 0 0; font: 800 14px var(--sans); letter-spacing: .18em; }
+.tabs { display: flex; gap: 12px; }
+.tab { min-height: 44px; padding: 0 2px; font: 700 11.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+.tab[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 7px; }
+.tab:hover { color: var(--ink); }
+.bar-end { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.sync-line { display: none; font-size: 11.5px; color: var(--grey); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 26vw; }
+.win-buttons { display: none; gap: 7px; }
+
+main { position: fixed; inset: var(--bar) 0 0 0; overflow: auto; -webkit-overflow-scrolling: touch; padding-bottom: env(safe-area-inset-bottom); }
 html.phone main { top: calc(var(--bar) + env(safe-area-inset-top)); }
-html.mac .win-bar { background: transparent; }
-.win-buttons { display: none; gap: 8px; }
+.side-shelves { display: none; }
+html[data-view="routes"] .side, html[data-view="routes"] .jot { display: none; }
+
+/* The Mac. */
+.win-frame { display: none; }
+html.mac { --bar: 41px; }
+html.mac .win-frame { display: block; position: fixed; inset: 0; border: var(--edge) solid var(--ink); border-radius: var(--frame-r); pointer-events: none; z-index: 30; }
+html.mac.full .win-frame { display: none; }
+html.mac .win-bar { height: var(--bar); padding: 0 14px; gap: 7px; border-bottom: 1px solid var(--ink); border-radius: var(--frame-r) var(--frame-r) 0 0; }
+html.mac.full .win-bar { border-radius: 0; }
 html.mac .win-buttons { display: flex; }
-.win-btn { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; }
-.win-btn svg { width: 18px; height: 18px; fill: none; stroke: var(--paper); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-.win-btn:hover svg { stroke: var(--mustard); }
+.win-btn { width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; position: relative; }
+.win-btn::after { content: ""; position: absolute; inset: -7px; } /* a bigger place to press than it looks */
+.win-btn svg { width: 14px; height: 14px; fill: none; stroke: var(--ink); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.win-btn:hover svg path:last-child { stroke-width: 1.6; }
 html.mac:not(.in-app) .win-btn:not([data-window="compact"]) { visibility: hidden; }
+html.mac .wordmark { margin-left: 14px; font-size: 12px; }
+html.mac .tabs { margin-left: 4px; }
+html.mac .tab { min-height: 40px; }
+html.mac .sync-line { display: block; }
+html.mac .bar-end .ring-btn { width: 30px; height: 30px; border-width: 1px; }
+html.mac .bar-end .ring-btn svg { width: 18px; height: 18px; }
+html.mac main { overflow: hidden; display: grid; grid-template-columns: 390px minmax(0, 1fr); inset: var(--bar) var(--edge) var(--edge) var(--edge); border-radius: 0 0 11px 11px; }
+html.mac.full main { inset: var(--bar) 0 0 0; border-radius: 0; }
+html.mac .side { overflow: auto; border-right: 1px solid var(--ink); padding-top: 14px; }
+html.mac .side-shelves { display: block; margin-top: 26px; }
+html.mac .side-shelves .sh { margin: 0 var(--gut) 4px; }
+html.mac .middle { overflow: auto; padding-top: 4px; }
+html.mac.sheet-open main { grid-template-columns: 390px minmax(0, 1fr) 360px; }
+html.mac[data-view="routes"] .side { display: block; }
+html.mac[data-view="routes"] main { grid-template-columns: 390px minmax(0, 1fr); }
 
-/* The wordmark is a sticker too: STKRS on a yellow pill with a white die-cut, stuck on the bar at a slant. */
-.wordmark { margin: 0 4px 0 6px; display: flex; align-items: center; }
-.wordmark .sticker { --tilt: -4deg; --w: 2.5px; }
-.wordmark .st-body { padding: 3px 11px 2px; font: 900 17px/1.2 var(--display); letter-spacing: .08em; }
-.tabs { display: flex; gap: 2px; }
-.tab { height: var(--bar); padding: 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #C9CCCB; position: relative; white-space: nowrap; }
-.tab[aria-current="page"] { color: var(--paper); }
-.tab[aria-current="page"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 11px; height: 4px; border-radius: 2px; background: var(--mustard); }
-.tab:hover { color: var(--paper); }
-.bar-end { margin-left: auto; display: flex; align-items: center; gap: 6px; }
-.sync-line { font-size: 12px; color: #C9CCCB; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 32vw; margin-right: 4px; }
-.bar-btn { width: 44px; height: 44px; display: grid; place-items: center; color: var(--paper); border-radius: 50%; }
-.bar-btn:hover, .bar-btn[aria-expanded="true"] { color: var(--mustard); }
-
-/* The small form on the Mac: capture and the newest scraps only. */
-html.small .tabs, html.small .sync-line, html.small .wordmark { display: none; }
+/* The small form on the Mac (and a narrow window): the jot line and the rows only. */
+html.small .tabs, html.small .sync-line, html.small .wordmark, html.small .side { display: none !important; }
+html.small main { grid-template-columns: minmax(0, 1fr) !important; }
 html.small .view.routes { display: none !important; }
-
-@media (max-width: 620px) {
-  .wordmark .st-body { font-size: 15px; padding: 2px 9px 1px; }
-  .tab { padding: 0 7px; letter-spacing: .1em; }
-  .sync-line { display: none; }
-  .win-bar { gap: 8px; padding-right: 4px; }
+@media (max-width: 900px) {
+  html.mac main, html.mac.sheet-open main { grid-template-columns: minmax(0, 1fr); overflow: auto; }
+  html.mac .side { overflow: visible; border-right: 0; }
+  html.mac .side-shelves { display: none; }
+  html.mac .middle { overflow: visible; }
 }
-/* A narrow Mac window: the four buttons need the room, so the wordmark steps aside. */
-@media (max-width: 520px) {
-  html.mac .wordmark { display: none; }
-  html.mac .win-bar { gap: 6px; }
+@media (max-width: 560px) {
+  html.mac .wordmark, html.mac .sync-line { display: none; }
 }
-
+@media (max-width: 380px) { :root { --gut: 14px; } .tabs { gap: 8px; } .bar-end { gap: 8px; } }

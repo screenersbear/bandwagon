@@ -1,45 +1,40 @@
-/* The wall (STKRS): a round count sticker up top, then each shelf as a strip of label-maker tape with its scraps
-   stuck underneath. The stickers themselves are drawn in stickers.css; the wall's surface in walls.css. */
-.view { padding: 8px 16px 40px; }
-.wall { min-height: calc(100% - 90px); }
-.wall-head { display: flex; align-items: center; gap: 20px; margin: 12px 0 28px 6px; }
-.count-sticker { flex: none; --tilt: -7deg; }
-.count-sticker .st-body { width: 98px; height: 86px; padding: 0; display: grid; place-content: center; text-align: center; }
-.count-sticker b { font: 900 32px/1 var(--display); }
-.count-sticker small { font: 800 10px/1.3 var(--display); letter-spacing: .18em; text-transform: uppercase; }
-.wall-words h2 { margin: 0; font: 800 22px/1.15 var(--display); }
-.wall-words p { margin: 4px 0 0; color: var(--wall-ink-2); font-size: 14px; }
+/* The wall: the dot field with its corner words, the jot line, then the scraps as rows under their shelf's name, and
+   the key at the foot. Touching dots overprint (multiply), like two inks on paper. */
+.field { position: relative; margin: 12px var(--gut) 0; max-width: 350px; }
+.field-dots { display: block; width: 100%; height: auto; overflow: visible; }
+.field-dots .fd { mix-blend-mode: multiply; cursor: pointer; }
+.field-dots .hair { vector-effect: non-scaling-stroke; }
+.corner { position: absolute; right: 0; bottom: 0; margin: 0; display: flex; flex-direction: column; font-size: 11.5px; line-height: 16px; }
+.corner b { font-weight: 700; }
 
-/* Shelves flow side by side like patches on a wall: a small shelf takes only its stickers' room, a big one the row. */
-.shelves { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 34px 46px; }
-.shelf { flex: 0 1 auto; max-width: 100%; min-width: 0; }
-.shelf-head { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; }
-.shelf-head .count { font: 800 12px var(--display); color: var(--wall-ink-2); }
-.cards { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 22px; padding: 4px 6px; }
+.jot { display: flex; align-items: center; gap: 12px; margin: 14px var(--gut) 0; border-bottom: 1px solid var(--ink); padding-bottom: 8px; }
+.jot textarea { flex: 1; min-width: 0; min-height: 44px; max-height: 40vh; border: 0; background: none; resize: none; padding: 11px 0 0; font: 500 17px/22px var(--sans); }
+.jot textarea:focus { outline: none; }
+.jot textarea::placeholder { color: var(--grey); opacity: 1; }
+.jot .ring-btn { border-width: 1px; }
+html.mac .jot { margin-top: 14px; }
+.find { margin: 10px var(--gut) 0; }
+.find input { width: 100%; height: 40px; border: 0; border-bottom: 1px solid var(--grey); background: none; font: 500 15px var(--sans); padding: 0; }
+.find input:focus { outline: none; border-bottom-color: var(--ink); }
 
-.card { flex: 0 1 250px; max-width: min(330px, 100%); min-width: 0; text-align: left; cursor: pointer; transition: transform 160ms var(--ease); }
-.card.s-pill { flex-basis: auto; }
-.card.s-oval { flex-basis: 230px; }
-.card:hover, .card:focus-visible { transform: rotate(0deg) scale(1.03); }
-.card:focus-visible { outline-offset: 8px; }
-.card-title { margin: 0; font: 800 17px/1.25 var(--display); overflow-wrap: anywhere; }
-.card-rest { margin: 6px 0 0; font-size: 14px; overflow-wrap: anywhere; }
-.card-foot { margin-top: 10px; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; }
-.s-pill .card-foot { margin-top: 3px; }
-.card .items { list-style: none; margin: 8px 0 0; padding: 0; }
-.card .items li { display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; text-align: left; }
-.tick { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 2px solid currentColor; display: grid; place-items: center; background: transparent; color: inherit; }
-.tick[aria-pressed="true"] { background: var(--on, var(--ink)); color: var(--bg, var(--paper)); }
-.tick svg { width: 14px; height: 14px; }
-.items li.done span { text-decoration: line-through; opacity: .75; }
+.view { padding-bottom: 40px; }
+.wall .sh, .routes > .sh { margin: 16px var(--gut) 2px 54px; }
+.row { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 4px var(--gut); text-align: left; color: var(--ink); }
+.row .t { flex: 1; min-width: 0; font: 500 15px/20px var(--sans); overflow-wrap: anywhere; }
+.row .m { font-size: 11.5px; color: var(--grey); white-space: nowrap; }
+.row:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.row[aria-current="true"] { background: var(--white); outline: 1px solid var(--ink); outline-offset: -1px; }
+.row:focus-visible { outline-offset: -2px; }
 
-.empty { max-width: 420px; margin: 50px auto; text-align: center; color: var(--wall-ink-2); }
-.empty .count-sticker { display: inline-block; margin: 0 auto 18px; }
-.paired-note { display: flex; gap: 12px; align-items: center; padding: 12px 14px; margin: 0 0 18px; border-radius: 14px; background: var(--paper); color: var(--ink); border: 2px dashed var(--ink); font-size: 14px; }
-.paired-note button { margin-left: auto; font-weight: 700; padding: 8px 14px; border-radius: 18px; border: 2px solid var(--ink); white-space: nowrap; }
+.key { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 26px var(--gut) 0; font-size: 11px; color: var(--grey); }
+.key span { display: flex; gap: 6px; align-items: center; }
+.key span:last-child { gap: 9px; margin-left: 4px; }
+.wall-empty, .wall-note { margin: 22px var(--gut) 0; color: var(--grey); font-size: 14px; max-width: 34em; }
+.wall-note { margin-top: 14px; }
+.paired-note { margin: 18px var(--gut) 0; font-size: 14px; color: var(--grey); }
+.paired-note .text-btn { color: var(--ink); min-height: 0; }
 
-@media (max-width: 620px) {
-  .cards { gap: 20px 16px; }
-  .card { flex-basis: 100%; }
-  .card.s-pill { flex-basis: auto; }
-}
+/* The shelves under the field (the Mac's left column) and in Options. */
+.shelf-list { list-style: none; margin: 0; padding: 0; }
+.shelf-list li { display: flex; align-items: center; gap: 14px; min-height: 40px; padding: 0 var(--gut); font: 500 15px var(--sans); }
+.shelf-list .m { margin-left: auto; font-size: 11.5px; color: var(--grey); }

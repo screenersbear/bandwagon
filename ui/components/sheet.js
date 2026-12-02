@@ -1,5 +1,5 @@
-// A sheet: one scrap or Settings, sliding in from the right (the whole screen on a phone). Escape or the back button
-// closes it. Only one is open at a time.
+// A sheet: one scrap or Options. On a wide Mac window it is the third column, beside the wall; on a phone it is the
+// whole screen; anywhere else it slides in from the right. Escape or the back button closes it. One at a time.
 let current = null;
 
 // Gives { el, body, close }. onClose runs once, after it is gone.
@@ -15,6 +15,7 @@ export function openSheet({ html, wide = false, label = 'Scrap', onClose = () =>
   el.setAttribute('aria-label', label);
   el.innerHTML = html;
   root.append(back, el);
+  document.documentElement.classList.add('sheet-open');
   requestAnimationFrame(() => { back.classList.add('show'); el.classList.add('show'); });
   let closed = false;
   const onKey = (event) => { if (event.key === 'Escape') close(); };
@@ -22,7 +23,7 @@ export function openSheet({ html, wide = false, label = 'Scrap', onClose = () =>
     if (closed) return;
     closed = true;
     document.removeEventListener('keydown', onKey);
-    if (current === sheet) current = null;
+    if (current === sheet) { current = null; document.documentElement.classList.remove('sheet-open'); }
     back.classList.remove('show');
     el.classList.remove('show');
     const gone = () => { back.remove(); el.remove(); };

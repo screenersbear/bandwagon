@@ -49,7 +49,7 @@ export function makeWindowBar({ doc = document, win = window, onCompact }) {
   words();
   doc.addEventListener('mousedown', (event) => {
     if (!inApp || event.button !== 0) return;
-    const message = pressOnBar({ y: event.clientY, clicks: event.detail, onControl: !!event.target.closest?.('button, a, input, [role="switch"]') });
+    const message = pressOnBar({ y: event.clientY, clicks: event.detail, onControl: !!event.target.closest?.('button, a, input, [role="switch"]'), barHeight: 41 });
     if (message) post(message);
   });
   win.bwFull = (on) => { full = !!on; root.classList.toggle('full', full); words(); };
