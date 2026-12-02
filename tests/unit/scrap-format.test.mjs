@@ -29,13 +29,13 @@ describe('tidy', () => {
       pinned: false, movedOn: '', became: [], becameNote: '', from: 'mac', sticker: '', color: '', edge: '', text: '' });
   });
   it('keeps known sticker picks and drops the rest', () => {
-    expect(tidy({ id: ID, sticker: 'oval', color: 'lime', edge: 'both' })).toMatchObject({ sticker: 'oval', color: 'lime', edge: 'both' });
+    expect(tidy({ id: ID, sticker: 'oval', color: 'teal', edge: 'both' })).toMatchObject({ sticker: 'oval', color: 'teal', edge: 'both' });
     expect(tidy({ id: ID, sticker: 'star', color: 'magenta', edge: 'gold' })).toMatchObject({ sticker: '', color: '', edge: '' });
   });
   it('sticker picks go through the file and back', () => {
-    const text = writeScrap({ id: ID, text: 'x', sticker: 'cloud', color: 'pink', edge: 'dark' });
-    expect(text).toContain('\nfrom: mac\nsticker: cloud\ncolor: pink\nedge: dark\n---\n');
-    expect(readScrap(text)).toMatchObject({ sticker: 'cloud', color: 'pink', edge: 'dark' });
+    const text = writeScrap({ id: ID, text: 'x', sticker: 'cloud', color: 'salmon', edge: 'dark' });
+    expect(text).toContain('\nfrom: mac\nsticker: cloud\ncolor: salmon\nedge: dark\n---\n');
+    expect(readScrap(text)).toMatchObject({ sticker: 'cloud', color: 'salmon', edge: 'dark' });
     expect(writeScrap({ id: ID, text: 'x' })).toContain('\nsticker:\ncolor:\nedge:\n---');
   });
   it('refuses a scrap with no good id', () => {

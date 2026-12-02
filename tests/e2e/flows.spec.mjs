@@ -82,10 +82,10 @@ test('stickers: restick a scrap, then change the wall and the print', async ({ p
   await card.click();
   await page.locator('[data-row="sticker"]').click();
   await page.locator('[data-shape="cloud"]').click();
-  await page.locator('[data-color="lime"]').click();
+  await page.locator('[data-color="teal"]').click();
   await page.locator('[data-edge="dark"]').click();
   await expect(page.locator('[data-edge="dark"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(card).toHaveClass(/sticker s-cloud c-lime e-dark/);
+  await expect(card).toHaveClass(/sticker s-cloud c-teal e-dark/);
   await page.locator('[data-act="unstick"]').click();
   await expect(card).toHaveClass(/sticker s-pill c-\w+ e-white/);
   await page.locator('[data-act="close"]').click();

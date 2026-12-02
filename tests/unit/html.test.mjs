@@ -43,8 +43,8 @@ describe('the wall', () => {
     expect(cardHtml(mk(4, { text: '' }), NOW)).toContain('Empty scrap');
   });
   it('a card is a sticker: shape, colour, edge and a steady tilt', () => {
-    const html = cardHtml(mk(5, { text: 'one line', color: 'pink', edge: 'dark' }), NOW);
-    expect(html).toContain('class="card sticker s-pill c-pink e-dark"');
+    const html = cardHtml(mk(5, { text: 'one line', color: 'salmon', edge: 'dark' }), NOW);
+    expect(html).toContain('class="card sticker s-pill c-salmon e-dark"');
     expect(html).toMatch(/style="--tilt:-?\d(\.\d)?deg"/);
     expect(html).toContain('<div class="st-cut"><div class="st-body">');
     expect(cardHtml(mk(5), NOW)).toContain('s-label c-cobalt e-white');
@@ -56,16 +56,16 @@ describe('the wall', () => {
     expect(cardHtml({ ...mk(7), changed: 'never' }, NOW)).not.toContain('card-foot');
     expect(cardHtml(mk(7), NOW)).toContain('card-foot');
   });
-  it('counts, shelf tapes, the pairing note and empty states', () => {
+  it('shelf titles with their marks, the pairing note and empty states', () => {
     const html = wallHtml([mk(1), mk(2, { movedOn: '2026-12-02T00:00:00.000Z' })], { now: NOW, paired: false });
-    expect(html).toContain('1 loose scrap<');
     expect(html).toContain('data-pair');
-    expect(html).toMatch(/<h3 class="dymo c-cobalt" style="--tilt:-?[\d.]+deg">Video<\/h3>/);
-    expect(html).toContain('<b>1</b><small>loose</small>');
-    expect(wallHtml([mk(1), mk(2)], { now: NOW })).toContain('2 loose scraps');
+    expect(html).toContain('<svg class="shelf-mark c-cobalt"');
+    expect(html).toContain('<h3>Video</h3><span class="count">1</span>');
+    expect(html).not.toContain('wall-note');
+    expect(wallHtml([mk(1), mk(2)], { now: NOW, searching: true })).toContain('2 scraps match what you typed.');
     expect(wallHtml([], { searching: true })).toContain('Nothing matches');
-    expect(wallHtml([mk(1)], { searching: true })).toContain('Matching what you typed');
-    expect(wallHtml([])).toContain('<b>0</b>');
+    expect(wallHtml([mk(1)], { searching: true })).toContain('1 scrap matches what you typed.');
+    expect(wallHtml([])).toContain('<svg class="mark"');
     expect(wallHtml([])).toContain('The wall is bare');
   });
 });

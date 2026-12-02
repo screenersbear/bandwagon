@@ -5,7 +5,7 @@ import { ringIcon } from '../logic/icons.mjs';
 
 export function wireCapture({ form, onKeep, returnKeeps = true }) {
   const box = form.querySelector('textarea');
-  form.querySelector('.capture-go').innerHTML = ringIcon('add', 30);
+  form.querySelector('.capture-go').innerHTML = ringIcon('add', 40);
   const grow = () => { box.style.height = 'auto'; box.style.height = `${Math.min(box.scrollHeight + 4, innerHeight * 0.4)}px`; };
   const keep = async () => {
     const text = box.value;

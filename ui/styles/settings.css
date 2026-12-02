@@ -4,7 +4,7 @@
 .steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--paper);
   display: grid; place-items: center; font-weight: 700; font-size: 14px; }
 .steps p { margin: 2px 0 8px; }
-.qr { width: 220px; height: 220px; padding: 10px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; display: block; }
+.qr { width: 220px; height: 220px; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; display: block; }
 .qr svg { width: 100%; height: 100%; display: block; }
 .set-block { padding: 16px 0; border-bottom: 1px solid var(--line); }
 .set-block h3 { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
@@ -17,5 +17,5 @@
 /* The wall picks: a small square of each wall, and the print texture as plain choices. */
 .walls { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin: 10px 0 14px; }
 .wall-pick { display: flex; flex-direction: column; gap: 6px; align-items: stretch; font-size: 13px; text-align: left; padding: 4px; border-radius: 12px; }
-.wall-pick .wall-swatch { height: 64px; border-radius: 8px; border: 1.5px solid rgba(0, 0, 0, .2); }
-.wall-pick[aria-pressed="true"] { background: var(--ink); color: var(--paper); font-weight: 700; }
+.wall-pick .wall-swatch { height: 64px; border-radius: 8px; border: 1px solid var(--line); }
+.wall-pick[aria-pressed="true"] { background: var(--ink); color: var(--paper); font-weight: 600; }

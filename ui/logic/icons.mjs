@@ -48,3 +48,18 @@ const RING = 'M8 1.5A6.5 6.5 0 1 1 7.99 1.5';
 export function ringIcon(id, size = 22) {
   return `<svg class="ring" viewBox="0 0 16 16" width="${size}" height="${size}" aria-hidden="true"><path d="${RING}"/><path d="${R[id] ?? R.add}"/></svg>`;
 }
+
+// THE STKRS MARK, built from the shape kit on its 24 grid: a square sticker (radius 2) whose bottom right corner has
+// peeled back as a triangle, half a square. body: the sticker's colour; flap: the peeled corner (the colour behind it).
+export const MARK = { body: 'M2 0H22a2 2 0 0 1 2 2V14L14 24H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Z', flap: 'M14 14H24L14 24Z' };
+
+export function stkrsMark(size = 24, { body = '#FFD100', flap = 'currentColor', label = '' } = {}) {
+  const named = label ? `role="img" aria-label="${label.replace(/"/g, '')}"` : 'aria-hidden="true"';
+  return `<svg class="mark" viewBox="0 0 24 24" width="${size}" height="${size}" ${named}><path d="${MARK.body}" fill="${body}"/><path d="${MARK.flap}" fill="${flap}"/></svg>`;
+}
+
+// The mark as it rises from the band's bottom edge: turned so its peeled corner points up, like a peak (as Ref's
+// board does in its band), scaled so the half above the edge fills 80 × 40.
+export function bandMark({ body = '#FAFAF7', flap = '#313D45' } = {}) {
+  return `<svg class="mark" viewBox="0 0 80 40" width="80" height="40" aria-hidden="true"><g transform="translate(40 40) rotate(-135) scale(2.357) translate(-12 -12)"><path d="${MARK.body}" fill="${body}"/><path d="${MARK.flap}" fill="${flap}"/></g></svg>`;
+}

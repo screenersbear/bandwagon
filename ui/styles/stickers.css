@@ -1,72 +1,71 @@
-/* STICKERS (ui/logic/stickers.mjs holds the choices). A sticker is three layers:
+/* STICKERS (ui/logic/stickers.mjs holds the choices), drawn with Starky's parts: flat colour from his palette, shapes
+   from his kit, no shadows, no glow. A sticker is three layers:
    .sticker      the whole thing, tilted a little as if pressed on by hand
-   .st-cut       its edge: a white die-cut and/or a dark line, drawn with hard (zero blur) outlines that follow any shape
-   .st-body      the printed face: its shape (rounded corners or a mask), its colour, and the print texture under the words */
+   .st-cut       its edge: a white die-cut and/or a thin ink line, hard outlines that follow any shape
+   .st-body      the printed face: its shape, its colour, and (his pick) a strip of print down its right side, never
+                 under the words */
 .sticker { position: relative; display: block; transform: rotate(var(--tilt, 0deg)); color: var(--on); }
-.st-cut { display: block; filter: var(--cut-line); }
+.st-cut { display: block; filter: var(--cut-line, none); }
 .st-body { display: block; position: relative; isolation: isolate; overflow: clip; background: var(--bg); color: var(--on); padding: 14px 18px; }
-.st-body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; }
 
-/* Colours: flat print inks. --on is the words' colour, --dot the halftone's. */
-.c-yellow { --bg: #F2C230; --on: #161616; --dot: rgba(22, 22, 22, .2); }
-.c-tomato { --bg: #E8432B; --on: #FFF8EC; --dot: rgba(90, 10, 0, .28); }
-.c-orange { --bg: #F08A24; --on: #161616; --dot: rgba(22, 22, 22, .2); }
-.c-pink { --bg: #F6A8E2; --on: #161616; --dot: rgba(120, 20, 90, .2); }
-.c-lime { --bg: #D6F25A; --on: #161616; --dot: rgba(22, 60, 0, .2); }
-.c-green { --bg: #1F4D33; --on: #F4EFE4; --dot: rgba(255, 255, 255, .13); }
-.c-cobalt { --bg: #2343C4; --on: #FFF8EC; --dot: rgba(0, 0, 40, .3); }
-.c-sky { --bg: #6E9FE0; --on: #161616; --dot: rgba(0, 20, 80, .2); }
-.c-brown { --bg: #4A2C2A; --on: #F4EFE4; --dot: rgba(255, 255, 255, .12); }
-.c-cream { --bg: #F1ECE1; --on: #161616; --dot: rgba(60, 40, 20, .16); }
-.c-white { --bg: #FFFFFF; --on: #161616; --dot: rgba(22, 22, 22, .12); }
-.c-black { --bg: #161616; --on: #F4EFE4; --dot: rgba(255, 255, 255, .14); }
+/* Colours: --on is the words' colour (4.5:1 or better), --half the dark half in a shelf mark, --dot the print. */
+.c-mango { --bg: #FFD100; --on: #313D45; --half: #313D45; --dot: #313D45; }
+.c-tangerine { --bg: #FF8A3D; --on: #313D45; --half: #313D45; --dot: #313D45; }
+.c-orchid { --bg: #CC2E8A; --on: #FFFFFF; --half: #E2E600; --dot: #E2E600; }
+.c-green { --bg: #13803F; --on: #FFFFFF; --half: #FFD100; --dot: #FFD100; }
+.c-cobalt { --bg: #0A4FD6; --on: #FFFFFF; --half: #FFAFAB; --dot: #FFAFAB; }
+.c-teal { --bg: #14BFA0; --on: #313D45; --half: #A1062A; --dot: #A1062A; }
+.c-ink { --bg: #313D45; --on: #FAFAF7; --half: #FFD100; --dot: #FFD100; }
+.c-salmon { --bg: #FFAFAB; --on: #313D45; --half: #0A4FD6; --dot: #0A4FD6; }
+.c-peach { --bg: #FEE3D7; --on: #313D45; --half: #FF8A3D; --dot: #FF8A3D; }
+.c-periwinkle { --bg: #CCD9FA; --on: #313D45; --half: #0A4FD6; --dot: #0A4FD6; }
+.c-chartreuse { --bg: #E2E600; --on: #313D45; --half: #CC2E8A; --dot: #CC2E8A; }
+.c-white { --bg: #FFFFFF; --on: #313D45; --half: #313D45; --dot: #313D45; }
 
-/* Edges. Four hard outlines in a row make a thick even cut round the shape; a hairline lift sets it off the wall. */
-.sticker { --w: 4px; --d: 1.6px; --lift: drop-shadow(0 1.5px 0 rgba(0, 0, 0, .22)); }
-.e-white { --cut-line: drop-shadow(var(--w) 0 0 #fff) drop-shadow(calc(-1 * var(--w)) 0 0 #fff) drop-shadow(0 var(--w) 0 #fff) drop-shadow(0 calc(-1 * var(--w)) 0 #fff) var(--lift); }
-.e-dark { --cut-line: drop-shadow(var(--d) 0 0 #161616) drop-shadow(calc(-1 * var(--d)) 0 0 #161616) drop-shadow(0 var(--d) 0 #161616) drop-shadow(0 calc(-1 * var(--d)) 0 #161616) var(--lift); }
+/* Edges: four hard outlines in a row make an even cut round the shape. The ink line is his hairline weight. */
+.sticker { --w: 4px; --d: 1.5px; }
+.e-white { --cut-line: drop-shadow(var(--w) 0 0 #fff) drop-shadow(calc(-1 * var(--w)) 0 0 #fff) drop-shadow(0 var(--w) 0 #fff) drop-shadow(0 calc(-1 * var(--w)) 0 #fff); }
+.e-dark { --cut-line: drop-shadow(var(--d) 0 0 #313D45) drop-shadow(calc(-1 * var(--d)) 0 0 #313D45) drop-shadow(0 var(--d) 0 #313D45) drop-shadow(0 calc(-1 * var(--d)) 0 #313D45); }
 .e-both { --cut-line: drop-shadow(var(--w) 0 0 #fff) drop-shadow(calc(-1 * var(--w)) 0 0 #fff) drop-shadow(0 var(--w) 0 #fff) drop-shadow(0 calc(-1 * var(--w)) 0 #fff)
-  drop-shadow(var(--d) 0 0 #161616) drop-shadow(calc(-1 * var(--d)) 0 0 #161616) drop-shadow(0 var(--d) 0 #161616) drop-shadow(0 calc(-1 * var(--d)) 0 #161616) var(--lift); }
-.e-none { --cut-line: var(--lift); }
+  drop-shadow(var(--d) 0 0 #313D45) drop-shadow(calc(-1 * var(--d)) 0 0 #313D45) drop-shadow(0 var(--d) 0 #313D45) drop-shadow(0 calc(-1 * var(--d)) 0 #313D45); }
+.e-none { --cut-line: none; }
 
-/* Shapes: soft ones that hold words and grow with them. */
-.s-pill .st-body { border-radius: 30px; padding: 14px 24px; }
-.s-label .st-body { border-radius: 10px; }
+/* Shapes, from the kit: they hold words and grow with them. */
+.s-pill .st-body { border-radius: 24px; padding: 13px 22px; }
+.s-label .st-body { border-radius: 8px; }
 .s-oval .st-body { border-radius: 50%; padding: 24px 15%; text-align: center; }
-.s-badge .st-body { border-radius: 22px; padding: 22px 24px; }
-.s-badge .st-body::after { content: ""; position: absolute; inset: 7px; border: 2px dashed var(--on); opacity: .4; border-radius: 16px; pointer-events: none; }
-/* A ticket: a notch bitten from each side and a perforated line. */
-.s-ticket .st-body { border-radius: 8px; padding: 14px 24px 14px 30px;
-  -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
-  mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
-.s-ticket .st-body::after { content: ""; position: absolute; top: 8px; bottom: 8px; left: 17px; border-left: 2px dashed var(--on); opacity: .35; pointer-events: none; }
-/* A cloud: a scalloped edge, small even bumps all the way round (the die-cut reference), however big it grows. */
-.s-cloud .st-body { --r: 8px; padding: 22px 24px;
+/* The kit's notched tag: radius 2 units, one end cut to a point. */
+.s-tag .st-body { border-radius: 8px 0 0 8px; padding: 16px 40px 16px 20px; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%); }
+/* A ticket: a notch bitten from each side and a perforation of short ink dashes. */
+.s-ticket .st-body { border-radius: 8px; padding: 14px 22px 14px 30px;
+  -webkit-mask: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+  mask: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
+.s-ticket .st-body::after { content: ""; position: absolute; top: 10px; bottom: 10px; left: 16px; width: 1.5px; pointer-events: none;
+  background: repeating-linear-gradient(var(--on) 0 4px, transparent 4px 8px); opacity: .5; }
+/* A scallop: even bumps all the way round, however big it grows. */
+.s-cloud .st-body { --r: 7px; padding: 22px 24px;
   -webkit-mask: linear-gradient(#000 0 0) 50% / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat, radial-gradient(farthest-side, #000 97%, #0000) 0 0 / calc(2 * var(--r)) calc(2 * var(--r)) round;
   mask: linear-gradient(#000 0 0) 50% / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat, radial-gradient(farthest-side, #000 97%, #0000) 0 0 / calc(2 * var(--r)) calc(2 * var(--r)) round; }
 
-/* Print texture under the words, chosen in Settings (html[data-texture]). Halftone dots gather towards one corner. */
+/* Print, his pick in Settings (html[data-texture]): a strip down the right side in the partner colour, kept clear of
+   the words by the padding. Halftone is a progression, dots shrinking as they go down (the rulebook's ref 4). */
+html[data-texture="halftone"] .st-body, html[data-texture="grain"] .st-body { padding-right: 46px; }
+html[data-texture="halftone"] .s-tag .st-body, html[data-texture="grain"] .s-tag .st-body { padding-right: 58px; }
+html[data-texture="halftone"] .s-oval .st-body, html[data-texture="grain"] .s-oval .st-body { padding-right: 15%; }
+html[data-texture="halftone"] .st-body::before, html[data-texture="grain"] .st-body::before {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 12px; width: 22px; z-index: -1; pointer-events: none;
+}
 html[data-texture="halftone"] .st-body::before {
-  background: radial-gradient(circle, var(--dot) 32%, transparent 36%) 0 0 / 6px 6px;
-  -webkit-mask: linear-gradient(150deg, transparent 30%, #000 95%); mask: linear-gradient(150deg, transparent 30%, #000 95%);
+  background: radial-gradient(circle, var(--dot) 2.6px, transparent 3px) 0 0 / 11px 11px;
+  -webkit-mask: linear-gradient(#000, rgba(0, 0, 0, .15)); mask: linear-gradient(#000, rgba(0, 0, 0, .15));
 }
 html[data-texture="grain"] .st-body::before {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply; opacity: .55;
+  background: var(--dot);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.5'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.5'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-html[data-texture="grain"] :is(.c-green, .c-brown, .c-black, .c-cobalt) > .st-cut > .st-body::before { mix-blend-mode: screen; filter: invert(1); opacity: .3; }
+html[data-texture="halftone"] .s-oval .st-body::before, html[data-texture="grain"] .s-oval .st-body::before { display: none; }
+html[data-texture="halftone"] .s-tag .st-body::before, html[data-texture="grain"] .s-tag .st-body::before { right: 26px; }
 
-/* Masking tape across the top of a pinned sticker. */
-.st-tape {
-  position: absolute; top: -11px; left: 50%; width: 66px; height: 22px; transform: translateX(-50%) rotate(-5deg); pointer-events: none;
-  background: rgba(238, 229, 205, .88);
-  clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 4% 25%);
-}
-
-/* Label-maker tape: raised letters pressed into a strip of coloured tape with zigzag ends. */
-.dymo {
-  display: inline-block; margin: 0; padding: 6px 16px 5px; background: var(--bg); color: var(--on); transform: rotate(var(--tilt, 0deg));
-  font: 800 13px/1.2 var(--display); letter-spacing: .22em; text-transform: uppercase; text-shadow: 0 1px 0 rgba(255, 255, 255, .28);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 25%, 100% 50%, calc(100% - 5px) 75%, 100% 100%, 0 100%, 5px 75%, 0 50%, 5px 25%);
-}
-.dymo:is(.c-yellow, .c-orange, .c-pink, .c-lime, .c-sky, .c-cream, .c-white) { text-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
+/* A pinned sticker: a short strip of tape across its top, flat. */
+.st-tape { position: absolute; top: -9px; left: 50%; width: 60px; height: 18px; transform: translateX(-50%) rotate(-4deg); pointer-events: none; background: rgba(254, 227, 215, .9); }

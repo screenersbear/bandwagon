@@ -15,7 +15,8 @@ import { openSettings } from './pages/settings.js';
 import { newId, newScrap } from './logic/ids.mjs';
 import { toggleItem } from './logic/words.mjs';
 import { fromKeepFiles } from './logic/keep-import.mjs';
-import { ringIcon } from './logic/icons.mjs';
+import { bandMark, ringIcon } from './logic/icons.mjs';
+import { bandWords } from './logic/band-words.mjs';
 import { applyLook, loadLook } from './data/look-store.js';
 
 const params = new URLSearchParams(location.search);
@@ -46,6 +47,10 @@ function render() {
   } else {
     renderRoutes($('view-routes'), state.scraps, open);
   }
+  const band = bandWords(state.view, state.scraps, new Date());
+  $('band-title').textContent = band.title;
+  $('band-place').textContent = band.place;
+  $('band-date').textContent = band.date;
   $('sync-line').textContent = state.store.status();
 }
 
@@ -104,6 +109,7 @@ async function start() {
   state.mode = picked.mode;
   root.classList.add(state.mode === 'phone' ? 'phone' : 'mac');
   drawWordmark($('wordmark'));
+  $('band-mark').innerHTML = bandMark();
   $('search-btn').innerHTML = ringIcon('search', 26);
   $('settings-btn').innerHTML = ringIcon('gear', 26);
   const capture = wireCapture({ form: $('capture'), onKeep: keep, returnKeeps: state.mode !== 'phone' });

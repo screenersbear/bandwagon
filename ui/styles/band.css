@@ -1,0 +1,23 @@
+/* The band (the STKY rulebook's main band): mango with berry blade black in support. 92px of solid colour with a faint
+   grain, then four steps fading into the paper (mango blended into paper at 75, 50, 25 and 10%). The view's name in light
+   capitals; the STKRS mark rising from the band's bottom edge (decoration only); the label line beside it: the count,
+   a hairline, the day. */
+.band {
+  position: relative; height: 134px; color: var(--ink);
+  background: linear-gradient(var(--lead) 0 92px, #FEDB3E 92px 106px, #FCE67C 106px 117px, #FBF0B9 117px 126px, #FAF6DE 126px 134px, transparent 134px);
+}
+.band::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 92px; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.band-title { position: absolute; left: 16px; top: 14px; margin: 0; font: 300 34px/40px var(--sans); letter-spacing: .04em; text-transform: uppercase; }
+.band-mark { position: absolute; left: 16px; top: 52px; width: 80px; height: 40px; overflow: hidden; }
+.band-mark svg { display: block; width: 80px; height: 40px; }
+.band-line {
+  position: absolute; left: 108px; right: 16px; top: 66px; margin: 0; display: flex; align-items: center; gap: 10px;
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+}
+.band-line b { font-weight: 700; }
+.band-line span:last-child { font-weight: 500; }
+.band-line .hair { flex: 1; height: 1px; background: var(--ink); min-width: 12px; }
+html.small .band { display: none; }

@@ -9,11 +9,11 @@ checked off once it has moved on. It replaces Google Keep and OneNote for loose 
 - **The wall.** Every loose scrap is a sticker, stuck up under its shelf's strip of label-maker tape: Clients & calls,
   Shoots & looks, Video, Writing, Apps, Lists & errands, Ideas. Pinned scraps sit up front with tape across the top.
   Type in the jot box and press Return: it is kept and sorted.
-- **Stickers.** Each scrap picks its own sticker (a line is a pill, a list a ticket, a page a badge, coloured by its
-  shelf), and he can restick it: six shapes that grow with the words (pill, label, oval, ticket, cloud, badge), twelve
-  print colours, and an edge (white die-cut, dark line, both, or none). The picks are saved in the scrap's header.
-- **Walls and print.** Settings picks the wall (painted wall, locker, notebook, corkboard, cardboard, concrete) and the
-  print texture on the stickers (halftone, paper grain, smooth), per device.
+- **Stickers.** Each scrap picks its own sticker (a line is a pill, a list a ticket, a page a tag, coloured by its
+  shelf), and he can restick it: six shapes that grow with the words (pill, label, oval, ticket, scallop, tag), twelve
+  colours from his palette, and an edge (white die-cut, ink line, both, or none). The picks are saved in the scrap's header.
+- **Walls and print.** Settings picks the wall (paper, notebook, locker, corkboard, cardboard, concrete) and the
+  print on the stickers (halftone, grain, flat), per device.
 - **A scrap.** Opens as a sheet. Write, tick a list, pin it, grow it into a page (with a reading view), move it to
   another shelf, restick it, say what it became, check it off, or throw it away (press twice).
 - **Routes.** Bands run from each shelf to what its scraps became, and the scraps checked off are listed under them.

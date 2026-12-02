@@ -1,40 +1,43 @@
-/* THE WALL BEHIND THE STICKERS, his pick per device in Settings (html[data-wall]; ui/logic/stickers.mjs WALLS). Every
-   wall is drawn with CSS gradients and one tiny inline noise SVG: no image files. Each also says which inks read on it.
-   .w-<id> draws the same wall on a small swatch in Settings. */
+/* THE WALL BEHIND THE STICKERS, his pick per device in Settings (html[data-wall]; ui/logic/stickers.mjs WALLS). Pale
+   fields drawn in hairlines and fine stipple, after his taste for fine linework: paper stays the ground, the pattern
+   only suggests the wall. All CSS gradients and one faint grain (big areas only); no image files. .w-<id> draws the
+   same wall on a swatch in Settings. */
 :root {
-  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .19 0 0 0 0 .24 0 0 0 0 .27 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-html[data-wall="paint"], .w-paint {
-  --wall: #ECE7DD; --wall-ink: #1B1B1B; --wall-ink-2: #55514B;
-  --wall-img: var(--noise), linear-gradient(90deg, rgba(255, 255, 255, .18), transparent 40%, rgba(0, 0, 0, .03));
-}
-html[data-wall="locker"], .w-locker {
-  --wall: #8A9AA5; --wall-ink: #121619; --wall-ink-2: #1F272C;
-  --wall-img: repeating-linear-gradient(90deg, transparent 0 176px, rgba(20, 30, 40, .28) 176px 178px, rgba(255, 255, 255, .22) 178px 180px),
-    repeating-linear-gradient(transparent 0 26px, rgba(20, 30, 40, .16) 26px 28px, transparent 28px 34px, rgba(20, 30, 40, .16) 34px 36px, transparent 36px 520px),
-    var(--noise);
-}
+html[data-wall="paint"], .w-paint { --wall: #FAFAF7; --wall-img: var(--grain); }
+/* A notebook page: blue hairline rules and a crimson margin line. */
 html[data-wall="notebook"], .w-notebook {
-  --wall: #FBFAF3; --wall-ink: #1B1B1B; --wall-ink-2: #4F5560;
-  --wall-img: linear-gradient(90deg, transparent 44px, rgba(232, 67, 43, .5) 44px 46px, transparent 46px),
-    repeating-linear-gradient(transparent 0 27px, rgba(110, 159, 224, .42) 27px 28px);
+  --wall: #FAFAF7;
+  --wall-img: linear-gradient(90deg, transparent 44px, rgba(161, 6, 42, .35) 44px 45px, transparent 45px),
+    repeating-linear-gradient(transparent 0 31px, #CCD9FA 31px 32px);
 }
+/* A locker: tall panels with a hairline seam and a row of short vent slots near the top of each. */
+html[data-wall="locker"], .w-locker {
+  --wall: #F1F3F3;
+  --wall-img: repeating-linear-gradient(90deg, transparent 0 199px, #C8CED1 199px 200px),
+    linear-gradient(transparent 0 0) 0 0 / 200px 100%,
+    repeating-linear-gradient(transparent 0 7px, #D6DADD 7px 8px, transparent 8px 12px) 24px 40px / 64px 60px no-repeat,
+    var(--grain);
+}
+/* Cork: fine stipple in two browns on a pale peach. */
 html[data-wall="cork"], .w-cork {
-  --wall: #C39A6B; --wall-ink: #1A120A; --wall-ink-2: #34241A;
-  --wall-img: radial-gradient(circle at 20% 30%, rgba(90, 55, 25, .42) 1px, transparent 1.7px) 0 0 / 7px 9px,
-    radial-gradient(circle at 70% 60%, rgba(255, 236, 205, .4) 1px, transparent 1.9px) 0 0 / 11px 13px,
-    radial-gradient(rgba(110, 70, 35, .3) 1.5px, transparent 2.2px) 3px 5px / 17px 15px, var(--noise);
+  --wall: #FBEFE7;
+  --wall-img: radial-gradient(circle at 30% 30%, #E2BFA4 .8px, transparent 1.3px) 0 0 / 7px 9px,
+    radial-gradient(circle at 70% 60%, #D7AE8E .8px, transparent 1.3px) 0 0 / 11px 13px, var(--grain);
 }
+/* Cardboard: the flutes as faint vertical hairlines on a pale kraft. */
 html[data-wall="kraft"], .w-kraft {
-  --wall: #C8A47A; --wall-ink: #1A130C; --wall-ink-2: #382A1C;
-  --wall-img: repeating-linear-gradient(90deg, rgba(0, 0, 0, .04) 0 7px, rgba(255, 255, 255, .03) 7px 14px), var(--noise);
+  --wall: #F5EEE4;
+  --wall-img: repeating-linear-gradient(90deg, transparent 0 9px, rgba(180, 150, 110, .22) 9px 10px), var(--grain);
 }
+/* Concrete: grey stipple and a few pits. */
 html[data-wall="concrete"], .w-concrete {
-  --wall: #B7B4AE; --wall-ink: #161616; --wall-ink-2: #2E2D2B;
-  --wall-img: radial-gradient(rgba(60, 58, 55, .35) 1px, transparent 1.6px) 0 0 / 23px 19px,
-    radial-gradient(rgba(255, 255, 255, .3) 1px, transparent 1.8px) 9px 4px / 31px 27px, var(--noise), var(--noise);
+  --wall: #F0F0EC;
+  --wall-img: radial-gradient(#C3C9CC .8px, transparent 1.3px) 0 0 / 6px 7px,
+    radial-gradient(#9AA3A8 1.2px, transparent 1.8px) 9px 4px / 53px 41px, var(--grain);
 }
 
-/* The wall fills the space; the capture box and the finder sit on the same wall, so it reads as one surface. */
-main, .capture, .find { background: var(--wall-img), var(--wall); color: var(--wall-ink); }
+/* The wall fills the space under the band; the capture box and the finder sit on it. */
+main { background: var(--wall-img), var(--wall); color: var(--ink); }
 .wall-swatch { background: var(--wall-img), var(--wall); }

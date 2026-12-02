@@ -1,11 +1,11 @@
-// THE WALL'S HTML (STKRS): a round count sticker, then one strip of label-maker tape per shelf with its scraps stuck
-// underneath as stickers. Each sticker's shape, colour and edge come from ui/logic/stickers.mjs. Pure strings, built
+// THE WALL'S HTML (STKRS): one section per shelf, its quiet capital title beside a small mark in the shelf's colour,
+// and its scraps stuck underneath as stickers (the count and the day are in the band, ui/logic/band-words.mjs). Each sticker's shape, colour and edge come from ui/logic/stickers.mjs. Pure strings, built
 // from the scraps; ui/pages/wall.js puts them on the page and wires the presses; ui/styles/stickers.css draws them.
 import { escapeHtml as esc } from './markdown.mjs';
 import { itemsOf, restOf, tally, titleOf } from './words.mjs';
 import { shelvesOf } from './sort.mjs';
 import { becameLine } from './became.mjs';
-import { picto } from './icons.mjs';
+import { picto, stkrsMark } from './icons.mjs';
 import { shelfColor, stickerOf, tiltOf } from './stickers.mjs';
 
 const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -44,8 +44,8 @@ export function cardHtml(scrap, now) {
   </article>`;
 }
 
-// The round count sticker at the top of the wall.
-const countSticker = (n) => `<div class="count-sticker sticker s-oval c-tomato e-white" aria-hidden="true"><div class="st-cut"><div class="st-body"><b>${n}</b><small>loose</small></div></div></div>`;
+// A shelf's mark: a circle in its colour, cut in half by berry blade black (the kit's half), 28px like a section mark.
+const shelfMark = (color) => `<svg class="shelf-mark c-${color}" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="var(--bg)"/><path d="M0 12a12 12 0 0 0 24 0Z" fill="var(--half)"/></svg>`;
 
 // The whole wall. paired: false on a phone that is not paired yet (a note offers pairing).
 export function wallHtml(scraps, { now = Date.now(), paired = true, searching = false } = {}) {
@@ -53,13 +53,12 @@ export function wallHtml(scraps, { now = Date.now(), paired = true, searching = 
   const live = shelves.reduce((n, s) => n + s.scraps.length, 0);
   const note = paired ? '' : `<div class="paired-note">${picto('phone', { size: 30 })}<span>These scraps are only on this phone. Pair it with STKRS on your Mac and they go there by themselves.</span><button type="button" data-pair>Pair</button></div>`;
   if (!live) {
-    return `${note}<div class="empty">${countSticker(0)}
-      <p>${searching ? 'Nothing matches that. Try fewer words.' : 'The wall is bare. Type anything in the box above: a list, a line, half an idea. It sticks itself to the right shelf.'}</p></div>`;
+    return `${note}<div class="empty">${stkrsMark(96)}
+      <p>${searching ? 'Nothing matches that. Try fewer words.' : 'The wall is bare. Type anything in the box above: a list, a line, half an idea. It sticks itself to its shelf.'}</p></div>`;
   }
-  const head = `<div class="wall-head">${countSticker(live)}
-    <div class="wall-words"><h2>${live} loose ${live === 1 ? 'scrap' : 'scraps'}</h2><p>${searching ? 'Matching what you typed.' : 'Stuck up by shelf. Open one to grow it, restick it, or say what it became.'}</p></div></div>`;
+  const head = searching ? `<p class="wall-note">${live} ${live === 1 ? 'scrap matches' : 'scraps match'} what you typed.</p>` : '';
   const shelvesHtml = shelves.map((s) => `<section class="shelf" data-shelf="${esc(s.shelf)}" aria-label="${esc(s.shelf)}">
-    <div class="shelf-head"><h3 class="dymo c-${shelfColor(s.shelf)}" style="--tilt:${tiltOf(s.shelf) / 2}deg">${esc(s.shelf)}</h3><span class="count">${s.scraps.length}</span></div>
+    <div class="shelf-head">${shelfMark(shelfColor(s.shelf))}<h3>${esc(s.shelf)}</h3><span class="count">${s.scraps.length}</span></div>
     <div class="cards">${s.scraps.map((x) => cardHtml(x, now)).join('')}</div></section>`).join('');
   return `${note}${head}<div class="shelves">${shelvesHtml}</div>`;
 }
