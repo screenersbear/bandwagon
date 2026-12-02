@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+// Starts Bandwagon's engine on this Mac. The Mac app runs it and waits for the READY line, then shows that address.
+//   node bin/bandwagon-engine.mjs [--port 4380] [--token test] [--notes ~/Documents/Bandwagon] [--demo] [--app]
+// --demo: made-up scraps kept in memory, nothing written, opened or sent (the browser tests and screenshots use it).
+import { randomBytes } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { startServer } from '../engine/server.mjs';
+import { makeApp } from '../engine/app.mjs';
+
+const args = process.argv.slice(2);
+const flag = (name, fallback) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : fallback; };
+const demo = args.includes('--demo');
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const token = flag('token', demo ? '' : randomBytes(18).toString('hex'));
+const log = (line) => console.error(`[bandwagon] ${new Date().toISOString()} ${line}`);
+
+let parts;
+if (demo) {
+  const { makeDemo } = await import('../engine/demo.mjs');
+  parts = makeDemo();
+} else {
+  const { makeFolderStore } = await import('../engine/folder-store.mjs');
+  const { makeGitSync } = await import('../engine/sync.mjs');
+  const { isClone } = await import('../engine/io/git.mjs');
+  const { makeMother } = await import('../engine/io/mother.mjs');
+  const { makeOpener } = await import('../engine/io/opener.mjs');
+  const { checkKeyOnGitHub } = await import('../engine/app.mjs');
+  const notes = flag('notes', join(homedir(), 'Documents', 'Bandwagon'));
+  const store = makeFolderStore(notes);
+  const syncs = existsSync(join(notes, '.git')) && (await isClone(notes));
+  if (!syncs) log(`${notes} is not a clone of bandwagon-scraps yet: scraps stay on this Mac until Setup makes it one.`);
+  parts = { store, sync: syncs ? makeGitSync({ dir: notes, store, log }) : null, mother: makeMother(), opener: makeOpener(notes), checkKey: checkKeyOnGitHub };
+}
+const app = makeApp({ ...parts, demo, log });
+let routesFor;
+if (demo) { // a fresh made-up world for each browser (see engine/server.mjs)
+  const { makeDemo } = await import('../engine/demo.mjs');
+  const worlds = new Map();
+  routesFor = (id) => {
+    if (!id) return app.routes;
+    if (!worlds.has(id)) { if (worlds.size > 500) worlds.clear(); worlds.set(id, makeApp({ ...makeDemo(), demo, log }).routes); }
+    return worlds.get(id);
+  };
+}
+startServer({ uiDir: join(root, 'ui'), routes: app.routes, routesFor, token, port: Number(flag('port', 0)),
+  onReady: (port) => console.log(`READY http://127.0.0.1:${port}/${token ? `?k=${token}` : ''}`) });
+if (!demo) {
+  app.introduce();
+  app.noteStatus();
+  parts.sync?.tick().then(() => parts.sync.loop());
+}
+// Started by the app: when the app is gone, stop too, so two engines never write the folder at once.
+const parent = process.ppid;
+if (!demo && args.includes('--app')) setInterval(() => { if (process.ppid !== parent) process.exit(0); }, 5_000);

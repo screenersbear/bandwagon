@@ -1,0 +1,15 @@
+/* Settings: your phone, the notes folder, bringing in Keep, Mother. Plain paper, one step at a time. */
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 8px 0 0; }
+.steps li { counter-increment: step; position: relative; padding: 0 0 18px 44px; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--paper);
+  display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.steps p { margin: 2px 0 8px; }
+.qr { width: 220px; height: 220px; padding: 10px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; display: block; }
+.qr svg { width: 100%; height: 100%; display: block; }
+.set-block { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.set-block h3 { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.set-block p { margin: 4px 0 10px; color: var(--ink-2); font-size: 14px; }
+.set-block code { font-size: 13px; overflow-wrap: anywhere; color: var(--ink); }
+.field-error { color: var(--red); font-weight: 700; }
+.file-btn { position: relative; overflow: hidden; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }

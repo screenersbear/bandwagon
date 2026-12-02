@@ -1,0 +1,40 @@
+# How the phone and the Mac stay in step
+
+The goal (handoff): a thought typed on the phone is on the Mac in seconds, with nothing to tap, while the app itself is
+served from a public repo and the notes stay private.
+
+## The pieces
+
+- **The private notes repo** `screenersbear/bandwagon-scraps`. One file per scrap, `scraps/<id>.md`. Nobody else can
+  read it. It is the meeting point.
+- **The phone** (GitHub Pages, `ui/data/phone-store.js` + `ui/data/github.js`). A scrap is saved on the phone first
+  (IndexedDB: instant, works offline), then sent to the notes repo through GitHub's contents API a quarter second
+  later. While the app is open it looks for the Mac's changes every 4 seconds, easing to 30 when nothing moves; a look
+  that finds nothing new is answered "not modified" (an ETag), which costs nothing against GitHub's limits.
+- **The Mac** (`engine/sync.mjs`). `~/Documents/Bandwagon` is a git clone of the notes repo. Every 4 seconds (easing to
+  30) the engine asks GitHub whether `main` moved (`git ls-remote`, tiny), pulls when it did, and commits and pushes
+  whatever changed in `scraps/`. A save in the window pokes it at once. git signs in through `gh` (`gh auth setup-git`),
+  so there is no password on the Mac.
+
+## Pairing (once)
+
+The phone needs a key that can reach only the notes repo:
+
+1. Mac > Settings > **Make a phone key on GitHub** opens GitHub's fine-grained token page, filled in: name "Bandwagon
+   phone", only `bandwagon-scraps`, Contents read and write, no expiry. He presses Generate and copies it.
+2. He pastes it into Settings. The engine checks it against GitHub (the repo must be private and the key must be able
+   to write) and shows a code and a link. The key is never stored on the Mac.
+3. The phone scans the code (or opens the link). The key travels in the link's `#` part, which browsers never send to
+   any server, and is kept in the phone's own storage. On the Home Screen app the link is wiped from the address.
+
+The key opens only that one private repo. If the phone is lost, delete the key on GitHub and pair again.
+
+## When both sides changed the same scrap
+
+The newer change wins, and the older words come back as a new scrap of their own ("The other copy said..."), so no
+words are ever lost (`ui/logic/merge.mjs`). Scraps have unique time-based ids, so two new scraps never collide.
+
+## What is never sent anywhere public
+
+The public repo and GitHub Pages hold code only. Scraps go phone -> private repo -> Mac, and nowhere else. Mother is
+told only counts and "a scrap from the Video shelf became a video", never the words (docs/MOTHER.md).

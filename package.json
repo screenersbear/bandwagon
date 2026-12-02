@@ -1,0 +1,35 @@
+{
+  "name": "bandwagon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bandwagon: loose thoughts that grow into finished work. Sticky notes to full pages, sorted for you, on phone and Mac.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run --coverage --config vitest.config.mjs",
+    "test:watch": "vitest --config vitest.config.mjs",
+    "test:mutation": "stryker run stryker.config.mjs",
+    "test:e2e": "playwright test --config playwright.config.mjs tests/e2e",
+    "test:perf": "playwright test --config playwright.config.mjs tests/perf --project=desktop-chrome",
+    "test:lighthouse": "lhci autorun --config=lighthouserc.cjs",
+    "test:quick": "npm run test:unit && playwright test --config playwright.config.mjs tests/e2e --project=desktop-chrome",
+    "test:all": "npm run test:unit && npm run test:mutation && npm run test:e2e && npm run test:perf && npm run test:lighthouse",
+    "test:report": "playwright show-report reports/playwright"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.0",
+    "@vitest/coverage-v8": "^5.1.0",
+    "jsdom": "^31.0.0",
+    "@playwright/test": "^1.65.0",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@lhci/cli": "^0.16.1",
+    "http-server": "^14.1.1"
+  },
+  "overrides": {
+    "basic-ftp": "^6.2.6"
+  }
+}

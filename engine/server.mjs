@@ -1,0 +1,57 @@
+// THE ENGINE'S LITTLE WEB SERVER, on this Mac only (127.0.0.1). It serves the window's page and answers it. Every
+// /api call carries the key the app was given at start, so nothing else on the Mac can flip a switch.
+import { createServer } from 'node:http';
+import { randomBytes } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.ico': 'image/x-icon' };
+
+export const sendJson = (res, code, body) => {
+  res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+  res.end(JSON.stringify(body));
+};
+
+const readBody = (req) => new Promise((done) => {
+  let text = '';
+  req.on('data', (chunk) => { text += chunk; if (text.length > 6_000_000) req.destroy(); });
+  req.on('end', () => { try { done(JSON.parse(text || '{}')); } catch { done({}); } });
+});
+
+const worldOf = (req) => /(?:^|;\s*)bw-world=([a-f0-9]{16})/.exec(req.headers.cookie ?? '')?.[1] ?? '';
+
+// routes: { 'GET /api/state': (body) => answer, ... }. An answer is { code?, body } or a plain object (200).
+// routesFor (demo only): each browser gets its own made-up world, kept by a cookie, so browser tests running side by
+// side never change each other's scraps.
+export function startServer({ uiDir, routes, routesFor, token, port = 0, onReady }) {
+  const server = createServer(async (req, res) => {
+    const url = new URL(req.url, 'http://127.0.0.1');
+    const key = `${req.method} ${url.pathname}`;
+    if (url.pathname.startsWith('/api/')) {
+      if (token && req.headers['x-bw-token'] !== token) return sendJson(res, 403, { ok: false, error: 'Wrong key.' });
+      const route = (routesFor ? routesFor(worldOf(req)) : routes)[key];
+      if (!route) return sendJson(res, 404, { ok: false, error: 'No such call.' });
+      try {
+        const got = await route(req.method === 'POST' ? await readBody(req) : Object.fromEntries(url.searchParams));
+        return got && 'body' in got ? sendJson(res, got.code ?? 200, got.body) : sendJson(res, 200, got);
+      } catch (error) {
+        return sendJson(res, 500, { ok: false, error: String(error?.message ?? error) });
+      }
+    }
+    const file = normalize(join(uiDir, url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname)));
+    if (!file.startsWith(uiDir)) return sendJson(res, 404, { ok: false });
+    try {
+      const data = await readFile(file);
+      const head = { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-cache' };
+      if (routesFor && file.endsWith('index.html') && !worldOf(req)) head['set-cookie'] = `bw-world=${randomBytes(8).toString('hex')}; Path=/; SameSite=Strict`;
+      res.writeHead(200, head);
+      res.end(data);
+    } catch {
+      res.writeHead(404, { 'content-type': 'text/plain' });
+      res.end('Not found');
+    }
+  });
+  server.listen(port, '127.0.0.1', () => onReady?.(server.address().port));
+  return server;
+}

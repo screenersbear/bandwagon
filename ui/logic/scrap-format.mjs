@@ -1,0 +1,86 @@
+// ONE SCRAP AS ONE PLAIN MARKDOWN FILE (the handoff's hard rule: open files any AI tool can read). The file is a small
+// header between two "---" lines, then his words exactly as he wrote them:
+//
+//   ---
+//   id: 20261202-140812-x7k2
+//   made: 2026-12-02T14:08:12.000Z
+//   changed: 2026-12-02T14:09:30.000Z
+//   kind: note                  note, list or page
+//   shelf: Shoots               where it was sorted to
+//   sorted_by: app              app, mother or you (who put it on that shelf)
+//   pinned: false
+//   moved_on:                   the time he checked it off, or empty
+//   became: video, newsletter   what it turned into
+//   became_note: Dec reel
+//   from: phone                 phone, mac or keep
+//   ---
+//   His words.
+//
+// Mother, Claude or any other tool may read these files and may change shelf and sorted_by (see docs/MOTHER.md).
+
+export const KINDS = ['note', 'list', 'page'];
+export const SORTERS = ['app', 'mother', 'you'];
+export const FROMS = ['phone', 'mac', 'keep'];
+export const FOLDER = 'scraps';
+const ID = /^[0-9]{8}-[0-9]{6}-[a-z0-9]{4}$/;
+const ORDER = ['id', 'made', 'changed', 'kind', 'shelf', 'sorted_by', 'pinned', 'moved_on', 'became', 'became_note', 'from'];
+
+export const isId = (id) => typeof id === 'string' && ID.test(id);
+export const pathOf = (id) => `${FOLDER}/${id}.md`;
+export const idOfPath = (path) => {
+  const m = /^scraps\/([^/]+)\.md$/.exec(String(path ?? ''));
+  return m && isId(m[1]) ? m[1] : null;
+};
+
+// One line, no line breaks or header markers, so a value can never break the header.
+const one = (value) => String(value ?? '').replace(/[\r\n]+/g, ' ').replace(/^-{3,}/, '').trim();
+const isoOr = (value, fallback) => (Number.isNaN(Date.parse(value)) ? fallback : new Date(Date.parse(value)).toISOString());
+const pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fallback);
+const listOf = (value) => String(value ?? '').split(',').map((part) => one(part).toLowerCase()).filter(Boolean);
+
+// A scrap with every field present and tidy. Gives null without a good id.
+export function tidy(raw) {
+  if (!raw || !isId(raw.id)) return null;
+  const made = isoOr(raw.made, new Date(0).toISOString());
+  return {
+    id: raw.id,
+    made,
+    changed: isoOr(raw.changed, made),
+    kind: pick(raw.kind, KINDS, 'note'),
+    shelf: one(raw.shelf).slice(0, 40),
+    sortedBy: pick(raw.sortedBy, SORTERS, 'app'),
+    pinned: raw.pinned === true,
+    movedOn: raw.movedOn ? isoOr(raw.movedOn, '') : '',
+    became: [...new Set((Array.isArray(raw.became) ? raw.became : listOf(raw.became)).map((w) => one(w).toLowerCase()).filter(Boolean))].slice(0, 8),
+    becameNote: one(raw.becameNote).slice(0, 200),
+    from: pick(raw.from, FROMS, 'mac'),
+    text: String(raw.text ?? '').replace(/\r\n?/g, '\n'),
+  };
+}
+
+// The file's text for a scrap.
+export function writeScrap(raw) {
+  const s = tidy(raw);
+  if (!s) throw new Error('A scrap needs an id.');
+  const values = { id: s.id, made: s.made, changed: s.changed, kind: s.kind, shelf: s.shelf, sorted_by: s.sortedBy,
+    pinned: String(s.pinned), moved_on: s.movedOn, became: s.became.join(', '), became_note: s.becameNote, from: s.from };
+  const head = ORDER.map((key) => (values[key] ? `${key}: ${values[key]}` : `${key}:`)).join('\n');
+  return `---\n${head}\n---\n${s.text}${s.text.endsWith('\n') || !s.text ? '' : '\n'}`;
+}
+
+// A scrap from a file's text, or null when it is not one. A file with no header is still read: its words become a
+// note (so a markdown file he drops in the folder by hand shows up), given the id from its name.
+export function readScrap(text, idFromName = null) {
+  const src = String(text ?? '').replace(/\r\n?/g, '\n');
+  const m = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(src);
+  if (!m) return idFromName ? tidy({ id: idFromName, text: src.trim(), from: 'mac' }) : null;
+  const head = {};
+  for (const line of m[1].split('\n')) {
+    const at = line.indexOf(':');
+    if (at > 0) head[line.slice(0, at).trim()] = line.slice(at + 1).trim();
+  }
+  const body = m[2].endsWith('\n') ? m[2].slice(0, -1) : m[2];
+  return tidy({ id: head.id || idFromName, made: head.made, changed: head.changed, kind: head.kind, shelf: head.shelf,
+    sortedBy: head.sorted_by, pinned: head.pinned === 'true', movedOn: head.moved_on, became: head.became,
+    becameNote: head.became_note, from: head.from, text: body });
+}

@@ -1,0 +1,87 @@
+// THE NOTES FOLDER ON THIS MAC: one markdown file per scrap in <folder>/scraps/. The engine reads it whole (it is
+// small: words only) and notices files changed by anyone else (git pulling the phone's scraps, Mother, him in another
+// editor) by their change times. Writes go to a temporary file first and are then moved into place, so a file is
+// never half written. makeMemoryStore is the same thing kept in memory, for the demo and the tests.
+import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { FOLDER, idOfPath, isId, readScrap, tidy, writeScrap } from '../ui/logic/scrap-format.mjs';
+
+export function makeFolderStore(dir) {
+  const folder = join(dir, FOLDER);
+  mkdirSync(folder, { recursive: true });
+  const cache = new Map(); // id -> { mtime, scrap }
+  let version = 0;
+  let stamp = '';
+
+  // Reads what changed since the last look. Gives true when anything did.
+  function rescan() {
+    const seen = new Set();
+    let changed = false;
+    for (const name of readdirSync(folder)) {
+      const id = idOfPath(`${FOLDER}/${name}`);
+      if (!id) continue;
+      seen.add(id);
+      let mtime = 0;
+      try { mtime = statSync(join(folder, name)).mtimeMs; } catch { continue; }
+      if (cache.get(id)?.mtime === mtime) continue;
+      let scrap = null;
+      try { scrap = readScrap(readFileSync(join(folder, name), 'utf8'), id); } catch { scrap = null; }
+      if (scrap) { cache.set(id, { mtime, scrap: { ...scrap, id } }); changed = true; }
+    }
+    for (const id of [...cache.keys()]) if (!seen.has(id)) { cache.delete(id); changed = true; }
+    if (changed) version += 1;
+    return changed;
+  }
+
+  const fileOf = (id) => join(folder, `${id}.md`);
+  rescan();
+  return {
+    kind: 'folder',
+    dir,
+    list() { rescan(); return [...cache.values()].map((c) => c.scrap); },
+    get(id) { rescan(); return cache.get(id)?.scrap ?? null; },
+    version() { rescan(); return version; },
+    rescan,
+    save(raw) {
+      const scrap = tidy(raw);
+      if (!scrap) throw new Error('That scrap has no id.');
+      const tmp = join(folder, `.${scrap.id}.md.tmp`);
+      writeFileSync(tmp, writeScrap(scrap));
+      renameSync(tmp, fileOf(scrap.id));
+      cache.set(scrap.id, { mtime: statSync(fileOf(scrap.id)).mtimeMs, scrap });
+      version += 1;
+      stamp = scrap.changed;
+      return scrap;
+    },
+    remove(id) {
+      if (!isId(id)) return false;
+      rmSync(fileOf(id), { force: true });
+      const had = cache.delete(id);
+      version += 1;
+      return had;
+    },
+    lastChange: () => stamp,
+  };
+}
+
+export function makeMemoryStore(seed = []) {
+  const all = new Map(seed.map((s) => tidy(s)).filter(Boolean).map((s) => [s.id, s]));
+  let version = 1;
+  return {
+    kind: 'memory',
+    dir: '(demo: kept in memory only)',
+    list: () => [...all.values()],
+    get: (id) => all.get(id) ?? null,
+    version: () => version,
+    rescan: () => false,
+    save(raw) {
+      const scrap = tidy(raw);
+      if (!scrap) throw new Error('That scrap has no id.');
+      all.set(scrap.id, scrap);
+      version += 1;
+      return scrap;
+    },
+    remove(id) { const had = all.delete(id); version += 1; return had; },
+    lastChange: () => '',
+  };
+}

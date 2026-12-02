@@ -1,0 +1,34 @@
+# Puts the phone version (the ui/ folder, and only that: code, no notes) on GitHub Pages at
+# https://screenersbear.github.io/bandwagon/ whenever main changes. His scraps never pass through here: the phone
+# talks to his private bandwagon-scraps repo directly.
+name: Phone version on GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['ui/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: ui }
+      - id: deployment
+        uses: actions/deploy-pages@v4

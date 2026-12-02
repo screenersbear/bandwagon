@@ -1,0 +1,77 @@
+// WHAT THE MAC ENGINE ANSWERS (the window's page asks; engine/server.mjs carries it). Every part that touches the Mac
+// is handed in, so the demo and the tests run the same code with stand-ins:
+//   store   the notes folder (engine/folder-store.mjs)        sync    the git beat (engine/sync.mjs), or null
+//   mother  Mother's connected folder + the status file       opener  opens the key page or the folder
+//   checkKey(key, repo) -> { ok, why? }: can this key reach the private repo?
+import { tidy } from '../ui/logic/scrap-format.mjs';
+import { pairLink, DATA_REPO, looksLikeKey } from '../ui/logic/pair.mjs';
+import { lessonsFor, statusOf } from './logic/mother-notes.mjs';
+
+export function makeApp({ store, sync = null, mother, opener, checkKey, demo = false, now = () => new Date(), log = () => {} }) {
+  const status = () => statusOf({ scraps: store.list(), sync: sync?.state() ?? {}, at: now().toISOString(), syncs: !!sync });
+  let statusTimer = null;
+  const noteStatus = () => {
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => { try { mother.writeStatus(status()); } catch (error) { log(`status: ${error.message}`); } }, 500);
+  };
+
+  function save(raw) {
+    const before = raw?.id ? store.get(raw.id) : null;
+    const scrap = store.save(raw);
+    try { mother.tell(lessonsFor(before, scrap, now().toISOString())); } catch (error) { log(`mother: ${error.message}`); }
+    return scrap;
+  }
+
+  const routes = {
+    'GET /api/hello': () => ({ ok: true, app: 'bandwagon', mode: demo ? 'demo' : 'mac', folder: store.dir, syncs: !!sync, mother: mother.connected() }),
+    'GET /api/scraps': () => ({ ok: true, version: store.version(), scraps: store.list() }),
+    'GET /api/version': () => ({ ok: true, version: store.version(), sync: sync?.state() ?? null }),
+    'GET /api/status': () => ({ ok: true, ...status() }),
+    'POST /api/save': ({ scrap }) => {
+      if (!tidy(scrap)) return { code: 400, body: { ok: false, error: 'That scrap is missing its id.' } };
+      const saved = save(scrap);
+      sync?.poke();
+      noteStatus();
+      return { ok: true, scrap: saved, version: store.version() };
+    },
+    'POST /api/remove': ({ id }) => {
+      const had = store.remove(id);
+      sync?.poke();
+      noteStatus();
+      return { ok: had, version: store.version() };
+    },
+    'POST /api/import': ({ scraps }) => {
+      const list = Array.isArray(scraps) ? scraps : [];
+      let added = 0;
+      for (const raw of list) {
+        if (tidy(raw) && !store.get(raw.id)) { store.save(raw); added += 1; }
+      }
+      sync?.poke();
+      noteStatus();
+      return { ok: true, added, skipped: list.length - added, version: store.version() };
+    },
+    'POST /api/open': async ({ what }) => ({ ok: await opener(what) }),
+    'POST /api/pair': async ({ key }) => {
+      if (!looksLikeKey(key)) return { ok: false, error: 'That does not look like a GitHub key. It starts with github_pat_.' };
+      const checked = await checkKey(key.trim(), DATA_REPO);
+      return checked.ok ? { ok: true, link: pairLink({ key }) } : { ok: false, error: checked.why };
+    },
+    'POST /api/look': async () => ({ ok: true, ...(sync ? await sync.tick() : {}), version: store.version() }),
+  };
+  return { routes, status, introduce: () => mother.introduce(), noteStatus };
+}
+
+// The real check: GitHub must let this key see the repo and write to it, and nothing about the key is kept.
+export async function checkKeyOnGitHub(key, repo, fetcher = fetch) {
+  try {
+    const res = await fetcher(`https://api.github.com/repos/${repo}`, { headers: { Authorization: `Bearer ${key}`, Accept: 'application/vnd.github+json' } });
+    if (res.status === 401) return { ok: false, why: 'GitHub turned that key down. Copy all of it, or make a new one.' };
+    if (!res.ok) return { ok: false, why: `That key can't see ${repo}. When you make it, pick "Only select repositories" and choose bandwagon-scraps.` };
+    const info = await res.json();
+    if (info.private !== true) return { ok: false, why: `${repo} is not private. Your notes only sync to a private repo.` };
+    if (info.permissions && info.permissions.push !== true) return { ok: false, why: 'That key can read but not write. Give it Contents: Read and write.' };
+    return { ok: true };
+  } catch {
+    return { ok: false, why: "Couldn't reach GitHub to check the key. Try again when you're online." };
+  }
+}

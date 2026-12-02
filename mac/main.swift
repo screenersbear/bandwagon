@@ -1,0 +1,176 @@
+// Bandwagon, the Mac app: a window with the van (every loose scrap, sorted), a menu bar icon that is always there, and
+// Control-Option-N from any app to jot. Closing the window keeps it running in the menu bar, so the phone's scraps keep
+// arriving; quitting is only from the menu bar. Built by Setup.command with swiftc (no Xcode project).
+import AppKit
+import WebKit
+
+final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
+    let engine = Engine()
+    let menuBar = MenuBar()
+    let bridge = Bridge()
+    let compact = CompactMode()
+    var window: NSWindow!
+    var web: WKWebView!
+    var timer: Timer?
+    var hotkey: Hotkey?
+
+    func applicationDidFinishLaunching(_ note: Notification) {
+        if CommandLine.arguments.count > 2, CommandLine.arguments[1] == "--make-icon" {
+            Glyph.writeIconset(to: CommandLine.arguments[2])
+            exit(0)
+        }
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willPowerOffNotification, object: nil, queue: .main) { _ in
+            AppDelegate.poweringOff = true
+        }
+        makeWindow()
+        makeMainMenu()
+        menuBar.firstRunLogin()
+        menuBar.onOpen = { [weak self] in self?.showWindow() }
+        menuBar.onCapture = { [weak self] in self?.capture() }
+        menuBar.onCompact = { [weak self] in self?.pageCompact(!(self?.compact.on ?? false)) }
+        hotkey = Hotkey { [weak self] in self?.capture() }
+        engine.onReady = { [weak self] url in
+            guard let self else { return }
+            self.web.load(URLRequest(url: url))
+            self.refresh()
+        }
+        guard engine.ready else { return missing() }
+        engine.start()
+        timer = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in self?.refresh() }
+        // Started by the Mac at login: only the menu bar icon (scraps sync quietly). Opened by hand: the window.
+        let event = NSAppleEventManager.shared().currentAppleEvent
+        let atLogin = event?.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem
+        if atLogin { NSApp.setActivationPolicy(.accessory) } else { showWindow() }
+    }
+
+    func makeWindow() {
+        window = MainWindow(size: NSSize(width: 1180, height: 820))
+        window.title = "Bandwagon"
+        window.minSize = NSSize(width: 340, height: 380)
+        window.isReleasedWhenClosed = false
+        window.delegate = self
+        window.center()
+        window.setFrameAutosaveName("BandwagonWindow")
+        WindowPlace.pullOn(window)
+        NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in
+            if let window = self?.window { WindowPlace.pullOn(window) }
+        }
+        let config = WKWebViewConfiguration()
+        config.userContentController.add(bridge, name: "bandwagon")
+        bridge.onWindow = { [weak self] what, pressed in self?.windowAction(what, in: pressed) }
+        bridge.onCompact = { [weak self] on in
+            guard let self else { return }
+            if on { self.compact.enter(main: self.window, web: self.web) } else { self.compact.leave(main: self.window, web: self.web) }
+            self.tellFull()
+        }
+        compact.onClose = { [weak self] in self?.closeSmall() }
+        let framed = FramedWeb(frame: .zero, configuration: config)
+        framed.onResized = { [weak self] resized, before in self?.resized(resized, from: before) }
+        framed.navigationDelegate = self
+        web = framed
+        web.setValue(false, forKey: "drawsBackground")
+        WindowForm.round(web, full: false)
+        window.contentView = web
+    }
+
+    // The menu bar item and the shortcut: the page switches (it keeps its own record), then tells the app.
+    func pageCompact(_ on: Bool) {
+        showWindow()
+        web.evaluateJavaScript("window.bwCompact && window.bwCompact(\(on))", completionHandler: nil)
+        if on { compact.enter(main: window, web: web) } else { compact.leave(main: window, web: web) }
+        tellFull()
+    }
+
+    @objc func showWindow() {
+        NSApp.setActivationPolicy(.regular)
+        if compact.on { compact.panel?.orderFrontRegardless(); NSApp.activate(ignoringOtherApps: true); return }
+        window.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    // The shortcut and New scrap: the window (or the small form) comes forward with the jot box ready.
+    func capture() {
+        showWindow()
+        web.evaluateJavaScript("window.bwCapture && window.bwCapture()", completionHandler: nil)
+    }
+
+    func refresh() { engine.get("/api/status") { [weak self] status in if !status.isEmpty { self?.menuBar.update(status) } } }
+
+    // Closing the window leaves only the menu bar icon (no Dock icon).
+    func windowWillClose(_ note: Notification) { NSApp.setActivationPolicy(.accessory) }
+    func applicationShouldTerminateAfterLastWindowClosed(_ app: NSApplication) -> Bool { false }
+    func applicationShouldHandleReopen(_ app: NSApplication, hasVisibleWindows: Bool) -> Bool { showWindow(); return true }
+    func applicationWillTerminate(_ note: Notification) { engine.stop() }
+
+    // Quitting is only from the menu bar. Cmd-Q, the Dock and other apps asking close the window instead; a restart,
+    // shut down or log out still quits, and so does Setup when it updates Bandwagon (it stops the app directly).
+    func applicationShouldTerminate(_ app: NSApplication) -> NSApplication.TerminateReply {
+        if MenuBar.quitting || AppDelegate.poweringOff { return .terminateNow }
+        noteQuitAsk()
+        window?.close()
+        return .terminateCancel
+    }
+    static var poweringOff = false
+
+    // Who asked Bandwagon to quit (another program's Apple Event, or Cmd-Q), kept in logs/quit-asks.log.
+    func noteQuitAsk() {
+        let pid = NSAppleEventManager.shared().currentAppleEvent?.attributeDescriptor(forKeyword: keySenderPIDAttr)?.int32Value ?? 0
+        let who = pid > 0 ? (NSRunningApplication(processIdentifier: pid)?.localizedName ?? "process \(pid)") : "this app (Cmd-Q)"
+        let line = "\(ISO8601DateFormatter().string(from: Date())) asked to quit by \(who); kept running in the menu bar\n"
+        let file = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/bandwagon/logs/quit-asks.log")
+        if let handle = try? FileHandle(forWritingTo: file) { handle.seekToEndOfFile(); handle.write(Data(line.utf8)); try? handle.close() }
+        else { try? line.write(to: file, atomically: true, encoding: .utf8) }
+    }
+
+    func missing() {
+        let alert = NSAlert()
+        alert.messageText = "Bandwagon needs Node and its engine"
+        alert.informativeText = "Double-click Setup in the bandwagon folder (or let App Hub install it), then open Bandwagon again."
+        alert.runModal()
+        NSApp.terminate(nil)
+    }
+
+    func makeMainMenu() {
+        let main = NSMenu()
+        let appItem = NSMenuItem()
+        main.addItem(appItem)
+        let appMenu = NSMenu()
+        appMenu.addItem(withTitle: "Close Window (Bandwagon stays in the menu bar)", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "q")
+        appItem.submenu = appMenu
+        let editItem = NSMenuItem()
+        main.addItem(editItem)
+        let edit = NSMenu(title: "Edit")
+        edit.addItem(withTitle: "Undo", action: Selector(("undo:")), keyEquivalent: "z")
+        edit.addItem(withTitle: "Redo", action: Selector(("redo:")), keyEquivalent: "Z")
+        edit.addItem(.separator())
+        edit.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        edit.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        edit.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        editItem.submenu = edit
+        let windowItem = NSMenuItem()
+        main.addItem(windowItem)
+        let windowMenu = NSMenu(title: "Window")
+        windowMenu.addItem(withTitle: "Close", action: #selector(closeFront), keyEquivalent: "w").target = self
+        windowMenu.addItem(withTitle: "Minimize", action: #selector(minimizeFront), keyEquivalent: "m").target = self
+        let full = windowMenu.addItem(withTitle: "Enter Full Screen", action: #selector(fullFront), keyEquivalent: "f")
+        full.keyEquivalentModifierMask = [.control, .command]
+        full.target = self
+        windowItem.submenu = windowMenu
+        NSApp.windowsMenu = windowMenu
+        NSApp.mainMenu = main
+    }
+    @objc func closeFront() { windowAction("close", in: NSApp.keyWindow) }
+    @objc func minimizeFront() { windowAction("hide", in: NSApp.keyWindow) }
+    @objc func fullFront() { fullScreen() }
+}
+
+// The page finished loading: tell it whether it is full screen.
+extension AppDelegate: WKNavigationDelegate {
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { tellFull() }
+}
+
+let app = NSApplication.shared
+let delegate = AppDelegate()
+app.delegate = delegate
+app.run()

@@ -1,0 +1,95 @@
+import { describe, expect, it } from 'vitest';
+import { idOfPath, isId, pathOf, readScrap, tidy, writeScrap } from '../../ui/logic/scrap-format.mjs';
+
+const ID = '20261202-140812-x7k2';
+const base = { id: ID, made: '2026-12-02T14:08:12.000Z', changed: '2026-12-02T14:09:30.000Z', kind: 'list', shelf: 'Shoots & looks',
+  sortedBy: 'mother', pinned: true, movedOn: '2026-12-03T10:00:00.000Z', became: ['video', 'newsletter'], becameNote: 'Dec reel', from: 'phone', text: '- [ ] tape\n- [x] gels' };
+
+describe('ids and paths', () => {
+  it('knows a good id', () => {
+    expect(isId(ID)).toBe(true);
+    expect(isId('2026-12-02')).toBe(false);
+    expect(isId(null)).toBe(false);
+    expect(isId('20261202-140812-X7K2')).toBe(false);
+  });
+  it('maps ids to files and back', () => {
+    expect(pathOf(ID)).toBe(`scraps/${ID}.md`);
+    expect(idOfPath(`scraps/${ID}.md`)).toBe(ID);
+    expect(idOfPath('scraps/notes.md')).toBe(null);
+    expect(idOfPath('README.md')).toBe(null);
+    expect(idOfPath(undefined)).toBe(null);
+    expect(idOfPath(`scraps/sub/${ID}.md`)).toBe(null);
+  });
+});
+
+describe('tidy', () => {
+  it('fills every field', () => {
+    const s = tidy({ id: ID });
+    expect(s).toEqual({ id: ID, made: '1970-01-01T00:00:00.000Z', changed: '1970-01-01T00:00:00.000Z', kind: 'note', shelf: '', sortedBy: 'app',
+      pinned: false, movedOn: '', became: [], becameNote: '', from: 'mac', text: '' });
+  });
+  it('refuses a scrap with no good id', () => {
+    expect(tidy(null)).toBe(null);
+    expect(tidy({ id: 'x' })).toBe(null);
+  });
+  it('cleans odd values', () => {
+    const s = tidy({ id: ID, made: 'nope', changed: 'also nope', kind: 'poster', sortedBy: 'cat', pinned: 'yes', movedOn: 'bad', became: 'Video, video ,, Shoot',
+      becameNote: 'line\nbreak', from: 'fax', shelf: `${'x'.repeat(50)}\n`, text: 'a\r\nb\rc' });
+    expect(s.made).toBe('1970-01-01T00:00:00.000Z');
+    expect(s.changed).toBe(s.made);
+    expect(s.kind).toBe('note');
+    expect(s.sortedBy).toBe('app');
+    expect(s.pinned).toBe(false);
+    expect(s.movedOn).toBe('');
+    expect(s.became).toEqual(['video', 'shoot']);
+    expect(s.becameNote).toBe('line break');
+    expect(s.from).toBe('mac');
+    expect(s.shelf).toHaveLength(40);
+    expect(s.text).toBe('a\nb\nc');
+  });
+  it('keeps at most 8 things it became, and strips header marks', () => {
+    const s = tidy({ id: ID, became: Array.from({ length: 12 }, (_, i) => `w${i}`), shelf: '--- sneaky' });
+    expect(s.became).toHaveLength(8);
+    expect(s.shelf).toBe('sneaky');
+  });
+});
+
+describe('write and read', () => {
+  it('round trips every field', () => {
+    const text = writeScrap(base);
+    expect(text.startsWith('---\nid: 20261202-140812-x7k2\n')).toBe(true);
+    expect(text).toContain('became: video, newsletter\n');
+    expect(text.endsWith('- [x] gels\n')).toBe(true);
+    expect(readScrap(text)).toEqual(tidy(base));
+  });
+  it('writes empty fields bare and an empty body', () => {
+    const text = writeScrap({ id: ID, made: base.made });
+    expect(text).toContain('\nshelf:\n');
+    expect(text.endsWith('---\n')).toBe(true);
+    expect(readScrap(text).text).toBe('');
+  });
+  it('keeps a trailing newline the words already have', () => {
+    const text = writeScrap({ ...base, text: 'one\n' });
+    expect(text.endsWith('one\n')).toBe(true);
+  });
+  it('refuses to write without an id', () => {
+    expect(() => writeScrap({})).toThrow('id');
+  });
+  it('reads a header with an odd line and Windows line ends', () => {
+    const s = readScrap(`---\r\nid: ${ID}\r\nnonsense\r\nkind: page\r\n---\r\nHi: there\r\n`);
+    expect(s.kind).toBe('page');
+    expect(s.text).toBe('Hi: there');
+  });
+  it('a value with a colon keeps it', () => {
+    expect(readScrap(writeScrap({ ...base, becameNote: 'https://x.com/a' })).becameNote).toBe('https://x.com/a');
+  });
+  it('a file with no header becomes a note when its name gives the id', () => {
+    expect(readScrap('  just words  ', ID)).toMatchObject({ id: ID, text: 'just words', kind: 'note', from: 'mac' });
+    expect(readScrap('just words')).toBe(null);
+    expect(readScrap(null)).toBe(null);
+  });
+  it('uses the file name when the header has no id', () => {
+    expect(readScrap('---\nkind: list\n---\nx', ID).id).toBe(ID);
+    expect(readScrap('---\nkind: list\n---\nx')).toBe(null);
+  });
+});

@@ -1,0 +1,99 @@
+// PHONE TO MAC IN SECONDS, WITH NOTHING TO TAP (docs/SYNC.md). The phone writes each scrap straight into his private
+// bandwagon-scraps repo. Here, every few seconds, the engine asks GitHub for main's latest commit (one tiny request);
+// only when it moved does it fetch and merge. Changes made on this Mac (by Bandwagon, by Mother, by him in any editor)
+// are committed and pushed on the same beat. Two copies of one scrap changed at once are merged the plain way
+// (ui/logic/merge.mjs): the newer wins and the older words come back as a scrap of their own.
+import { join } from 'node:path';
+import { writeFileSync } from 'node:fs';
+import { git as realGit } from './io/git.mjs';
+import { changedPaths, commitMessage, conflicted, nextLookMs, remoteHead } from './logic/git-parse.mjs';
+import { idOfPath, pathOf, readScrap, writeScrap } from '../ui/logic/scrap-format.mjs';
+import { mergeCopies } from '../ui/logic/merge.mjs';
+import { newId } from '../ui/logic/ids.mjs';
+
+// Only the scrap files themselves (never a half-written .tmp file).
+const SCRAPS = ':(glob)scraps/*.md';
+
+export function makeGitSync({ dir, store, log = () => {}, git = realGit, now = () => new Date() }) {
+  const state = { lastPull: null, lastPush: null, lastLook: null, error: '', quiet: 0, busy: false };
+  const who = ['-c', 'user.name=Bandwagon on the Mac', '-c', 'user.email=bandwagon@users.noreply.github.com'];
+
+  async function commitHere() {
+    const status = await git(dir, ['status', '--porcelain', '--', SCRAPS]);
+    const paths = changedPaths(status.out);
+    if (!paths.length) return false;
+    await git(dir, ['add', '-A', '--', SCRAPS]);
+    const done = await git(dir, [...who, 'commit', '-q', '-m', commitMessage(paths)]);
+    return done.code === 0;
+  }
+
+  // Both sides changed the same files: settle each one, then finish the merge.
+  async function settle() {
+    const files = conflicted((await git(dir, ['diff', '--name-only', '--diff-filter=U'])).out);
+    for (const path of files) {
+      const id = idOfPath(path);
+      if (!id) { await git(dir, ['checkout', '--theirs', '--', path]); await git(dir, ['add', '--', path]); continue; }
+      const ours = readScrap((await git(dir, ['show', `:2:${path}`])).out, id);
+      const theirs = readScrap((await git(dir, ['show', `:3:${path}`])).out, id);
+      const { keep, extra } = mergeCopies(ours, theirs, () => newId(now()));
+      writeFileSync(join(dir, path), writeScrap(keep));
+      await git(dir, ['add', '--', path]);
+      if (extra) {
+        writeFileSync(join(dir, pathOf(extra.id)), writeScrap(extra));
+        await git(dir, ['add', '--', pathOf(extra.id)]);
+      }
+    }
+    return (await git(dir, [...who, 'commit', '-q', '--no-edit'])).code === 0;
+  }
+
+  // One beat. Gives { pulled, pushed }.
+  async function tick() {
+    if (state.busy) return { pulled: false, pushed: false };
+    state.busy = true;
+    let pulled = false;
+    let pushed = false;
+    try {
+      const committed = await commitHere();
+      const head = remoteHead((await git(dir, ['ls-remote', 'origin', 'refs/heads/main'], { timeoutMs: 15_000 })).out);
+      const known = (await git(dir, ['rev-parse', '--verify', '-q', 'origin/main'])).out.trim();
+      if (head && head !== known) await git(dir, ['fetch', '-q', 'origin', 'main'], { timeoutMs: 60_000 });
+      const counts = head ? (await git(dir, ['rev-list', '--left-right', '--count', 'HEAD...origin/main'])).out.trim().split(/\s+/).map(Number) : [1, 0];
+      const [ahead = 0, behind = 0] = counts;
+      if (behind > 0) {
+        const merged = await git(dir, [...who, 'merge', '-q', '--no-edit', 'origin/main']);
+        if (merged.code !== 0 && !(await settle())) throw new Error('Could not join the phone\'s changes. Nothing was lost; it tries again.');
+        pulled = true;
+        state.lastPull = now().toISOString();
+      }
+      if (committed || ahead > 0 || (behind > 0 && ahead > 0)) {
+        const sent = await git(dir, ['push', '-q', 'origin', 'HEAD:main'], { timeoutMs: 60_000 });
+        if (sent.code !== 0) throw new Error('GitHub did not take the Mac\'s changes yet. They wait here and go next time.');
+        pushed = true;
+        state.lastPush = now().toISOString();
+      }
+      state.error = '';
+    } catch (error) {
+      state.error = String(error?.message ?? error);
+      log(`sync: ${state.error}`);
+    } finally {
+      state.busy = false;
+      state.lastLook = now().toISOString();
+    }
+    if (pulled) store.rescan();
+    state.quiet = pulled || pushed ? 0 : state.quiet + 1;
+    return { pulled, pushed };
+  }
+
+  // Keeps going by itself. poke(): look again soon (a save on this Mac, or the window coming to the front).
+  let timer = null;
+  const loop = () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => { await tick(); loop(); }, nextLookMs(state.quiet));
+  };
+  return {
+    tick, loop,
+    poke() { state.quiet = 0; clearTimeout(timer); timer = setTimeout(async () => { await tick(); loop(); }, 800); },
+    state: () => ({ lastPull: state.lastPull, lastPush: state.lastPush, lastLook: state.lastLook, error: state.error }),
+    stop: () => clearTimeout(timer),
+  };
+}
