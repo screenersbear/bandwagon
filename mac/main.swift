@@ -1,6 +1,6 @@
 // STKRS, the Mac app: a window with the wall (every loose scrap, stuck up by shelf), a menu bar icon that is always there, and
 // Control-Option-N from any app to jot. Closing the window keeps it running in the menu bar, so the phone's scraps keep
-// arriving; quitting is only from the menu bar. Built by Setup.command with swiftc (no Xcode project).
+// arriving; Cmd-Q, Option-Q, the Dock's Quit and the menu bar's Quit all quit it. Built by Setup.command with swiftc (no Xcode project).
 import AppKit
 import WebKit
 
@@ -24,6 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
         makeWindow()
         makeMainMenu()
+        watchOptionQ()
         menuBar.firstRunLogin()
         menuBar.onOpen = { [weak self] in self?.showWindow() }
         menuBar.onCapture = { [weak self] in self?.capture() }
@@ -102,20 +103,38 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func applicationShouldHandleReopen(_ app: NSApplication, hasVisibleWindows: Bool) -> Bool { showWindow(); return true }
     func applicationWillTerminate(_ note: Notification) { engine.stop() }
 
-    // Quitting is only from the menu bar. Cmd-Q, the Dock and other apps asking close the window instead; a restart,
-    // shut down or log out still quits, and so does Setup when it updates STKRS (it stops the app directly).
+    // He can always quit: Cmd-Q, Option-Q, the Dock's Quit and the menu bar's Quit all quit STKRS (Starky,
+    // 2026-12-02). Closing the window (Cmd-W or its red button) is what keeps STKRS in the menu bar. Only another
+    // program asking it to quit closes the window instead; a restart, shut down or log out still quits, and so does
+    // Setup when it updates STKRS (it stops the app directly).
     func applicationShouldTerminate(_ app: NSApplication) -> NSApplication.TerminateReply {
-        if MenuBar.quitting || AppDelegate.poweringOff { return .terminateNow }
+        if MenuBar.quitting || AppDelegate.poweringOff || askedByHimOrTheDock() { return .terminateNow }
         noteQuitAsk()
         window?.close()
         return .terminateCancel
     }
     static var poweringOff = false
 
-    // Who asked STKRS to quit (another program's Apple Event, or Cmd-Q), kept in logs/quit-asks.log.
+    // True when the quit comes from him: a key in STKRS itself (no Apple Event behind it) or the Dock's Quit.
+    func askedByHimOrTheDock() -> Bool {
+        let pid = NSAppleEventManager.shared().currentAppleEvent?.attributeDescriptor(forKeyword: keySenderPIDAttr)?.int32Value ?? 0
+        if pid <= 0 || pid == ProcessInfo.processInfo.processIdentifier { return true }
+        return NSRunningApplication(processIdentifier: pid)?.bundleIdentifier == "com.apple.dock"
+    }
+
+    // Option-Q quits too (Cmd-Q is the menu's). Only while STKRS is the app in front, like any shortcut.
+    func watchOptionQ() {
+        _ = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            let mods = event.modifierFlags.intersection(.deviceIndependentFlagsMask).subtracting([.capsLock, .numericPad, .function])
+            if mods == [.option] && event.keyCode == 12 { MenuBar.quitting = true; NSApp.terminate(nil); return nil } // 12: the Q key
+            return event
+        }
+    }
+
+    // Who asked STKRS to quit (another program's Apple Event), kept in logs/quit-asks.log.
     func noteQuitAsk() {
         let pid = NSAppleEventManager.shared().currentAppleEvent?.attributeDescriptor(forKeyword: keySenderPIDAttr)?.int32Value ?? 0
-        let who = pid > 0 ? (NSRunningApplication(processIdentifier: pid)?.localizedName ?? "process \(pid)") : "this app (Cmd-Q)"
+        let who = NSRunningApplication(processIdentifier: pid)?.localizedName ?? "process \(pid)"
         let line = "\(ISO8601DateFormatter().string(from: Date())) asked to quit by \(who); kept running in the menu bar\n"
         let file = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/stkrs/logs/quit-asks.log")
         if let handle = try? FileHandle(forWritingTo: file) { handle.seekToEndOfFile(); handle.write(Data(line.utf8)); try? handle.close() }
@@ -130,12 +149,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         NSApp.terminate(nil)
     }
 
+    @objc func quitApp() { MenuBar.quitting = true; NSApp.terminate(nil) }
+
     func makeMainMenu() {
         let main = NSMenu()
         let appItem = NSMenuItem()
         main.addItem(appItem)
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "Close Window (STKRS stays in the menu bar)", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Close Window (STKRS stays in the menu bar)", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "")
+        appMenu.addItem(.separator())
+        appMenu.addItem(withTitle: "Quit STKRS", action: #selector(quitApp), keyEquivalent: "q").target = self
         appItem.submenu = appMenu
         let editItem = NSMenuItem()
         main.addItem(editItem)
