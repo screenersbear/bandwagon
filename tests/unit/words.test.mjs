@@ -83,3 +83,49 @@ describe('kindOf', () => {
     expect(kindOf('short', 'list')).toBe('note');
   });
 });
+
+describe('words, at the edges', () => {
+  it('titles: headings, exact length, trailing spaces before the dots', async () => {
+    const { titleOf, restOf, itemsOf, kindOf, asChecklist, toggleItem } = await import('../../ui/logic/words.mjs');
+    expect(titleOf('## Big')).toBe('Big');
+    expect(titleOf('#tag line')).toBe('tag line');
+    expect(titleOf('a # b')).toBe('a # b');
+    expect(titleOf('abcde', 5)).toBe('abcde');
+    expect(titleOf('abc defg', 5)).toBe('abc…');
+    expect(titleOf('   \n  real')).toBe('real');
+    expect(restOf('t\n\n  one \n\n two  three', 50)).toBe('one two three');
+    expect(restOf('t\nabcde', 5)).toBe('abcde');
+    expect(restOf('t\nabc defg', 5)).toBe('abc…');
+    expect(itemsOf('- [ ]   spaced  \n  * [X] Upper\n-[ ] no space\n- [ ]tight')).toEqual([
+      { index: 0, done: false, text: 'spaced' }, { index: 1, done: true, text: 'Upper' }, { index: 3, done: false, text: 'tight' }]);
+    expect(itemsOf('x - [ ] inside')).toEqual([]);
+    expect(itemsOf('- [ ] a trailing\nmore')).toHaveLength(1);
+    expect(kindOf('')).toBe('note');
+    expect(kindOf('  \n ')).toBe('note');
+    expect(kindOf('- [ ] a\n- [ ] b\n- [ ] c\nd\ne')).toBe('list'); // exactly 60%
+    expect(kindOf('- [ ] a\n- [ ] b\nc\nd')).toBe('note'); // 50%
+    expect(kindOf('- a\n- b')).toBe('list');
+    expect(kindOf('- a')).toBe('note');
+    expect(kindOf('x'.repeat(900))).toBe('note');
+    expect(kindOf('x'.repeat(901))).toBe('page');
+    expect(kindOf(Array.from({ length: 12 }, (_, i) => `line ${i}`).join('\n'))).toBe('note');
+    expect(kindOf(Array.from({ length: 13 }, (_, i) => `line ${i}`).join('\n'))).toBe('page');
+    expect(asChecklist('  - a\n* b\n-c\nplain')).toBe('  - [ ] a\n- [ ] b\n-c\nplain');
+    expect(asChecklist('- [x] done\n-  two spaces')).toBe('- [x] done\n- [ ] two spaces');
+    expect(toggleItem('a\n- [ ] b', 1)).toBe('a\n- [x] b');
+    expect(toggleItem('a\n- [ ] b', 0)).toBe('a\n- [ ] b');
+    expect(toggleItem('a', 5)).toBe('a');
+  });
+});
+
+describe('a new scrap, at the edges', () => {
+  it('line endings, leading blank lines, trailing space', async () => {
+    const { newScrap, newId } = await import('../../ui/logic/ids.mjs');
+    const d = new Date('2026-12-02T15:00:00Z');
+    expect(newScrap('\n\n  a\r\nb\rc  \n', { date: d, random: () => 0 }).text).toBe('  a\nb\nc');
+    const s = newScrap('x', { date: d, random: () => 0 });
+    expect(s).toMatchObject({ pinned: false, movedOn: '', became: [], becameNote: '', from: 'mac', sortedBy: 'app' });
+    expect(newId(d, () => 0.5).slice(-4)).toMatch(/^[a-z0-9]{4}$/);
+    expect(newId(d, () => 0.5)).not.toBe(newId(d, () => 0.1));
+  });
+});

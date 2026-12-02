@@ -126,3 +126,45 @@ describe('sync plan', () => {
     expect(syncLine({ lastAt: Date.now() })).toBe('Synced just now.');
   });
 });
+
+describe('pairing, exactly', () => {
+  const key = `github_pat_${'A'.repeat(50)}`;
+  it('keys: both kinds, trimmed, nothing extra', () => {
+    expect(looksLikeKey(`  ${key}  `)).toBe(true);
+    expect(looksLikeKey(`x${key}`)).toBe(false);
+    expect(looksLikeKey(`${key}!`)).toBe(false);
+    expect(looksLikeKey(`github_pat_${'A'.repeat(49)}`)).toBe(false);
+    expect(looksLikeKey(`ghp_${'a'.repeat(30)}`)).toBe(true);
+    expect(looksLikeKey(`ghp_${'a'.repeat(29)}`)).toBe(false);
+    expect(looksLikeKey(42)).toBe(false);
+  });
+  it('repos: owner/name only', () => {
+    expect(validRepo('a/b')).toBe(true);
+    expect(validRepo('x a/b')).toBe(false);
+    expect(validRepo('a/b c')).toBe(false);
+    expect(validRepo('a')).toBe(false);
+    expect(validRepo(null)).toBe(false);
+  });
+  it('the link round-trips, trimmed, with no padding', () => {
+    const link = pairLink({ key: ` ${key} `, repo: 'o/r', site: 'S' });
+    expect(link.startsWith('S#pair=')).toBe(true);
+    expect(link.slice(7)).toMatch(/^[A-Za-z0-9_-]+$/);
+    for (const repo of ['o/r', 'oo/r', 'ooo/r', 'a~>?/b'.replace(/[~>?]/g, '_')]) expect(pairLink({ key, repo, site: '' }).slice(6)).toMatch(/^[A-Za-z0-9_-]+$/);
+    expect(readPair(link.slice(1))).toEqual({ key, repo: 'o/r' });
+    expect(readPair(`#x=1&${link.slice(link.indexOf('pair='))}`)).toEqual({ key, repo: 'o/r' });
+    expect(readPair(`#xpair=${link.split('pair=')[1]}`)).toBe(null);
+    expect(pairLink({ key, repo: 'bad' })).toBe(null);
+    expect(pairLink({ key: 'bad' })).toBe(null);
+    expect(pairLink({ key }).startsWith(`${SITE}#pair=`)).toBe(true);
+    expect(readPair(pairLink({ key }).slice(SITE.length))).toEqual({ key, repo: DATA_REPO });
+    expect(readPair(`#pair=${btoa(JSON.stringify({ k: ` ${key}`, r: 'o/r' })).replace(/=+$/, '')}`)).toEqual({ key, repo: 'o/r' });
+    expect(readPair(`#pair=${btoa(JSON.stringify({ k: key, r: 'bad' })).replace(/=+$/, '')}`)).toBe(null);
+    expect(readPair('#pair=!!!')).toBe(null);
+  });
+  it('the site and the repo are his', () => {
+    const got = readPair(`#pair=${pairLink({ key, repo: 'o/r' }).split('pair=')[1]}`);
+    expect(got.repo).toBe('o/r');
+    expect(DATA_REPO).toBe('screenersbear/bandwagon-scraps');
+    expect(SITE).toBe('https://screenersbear.github.io/bandwagon/');
+  });
+});
