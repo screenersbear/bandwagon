@@ -1,0 +1,62 @@
+{
+  "hub": 1,
+  "id": "stkrs",
+  "name": "STKRS",
+  "code": "ST",
+  "color": "#8E3B2E",
+  "kind": "mac",
+  "blurb": "Loose thoughts as dots, growing into finished work.",
+  "app": "/Applications/STKRS.app",
+  "web": "https://screenersbear.github.io/stkrs/",
+  "install": "./Setup.command",
+  "version": {
+    "from": "package",
+    "file": "package.json"
+  },
+  "installed": {
+    "file": "~/Library/Application Support/stkrs/app/package.json"
+  },
+  "parent": null,
+  "mother": [
+    {
+      "folder": "stkrs",
+      "name": "Your thoughts and what each became"
+    }
+  ],
+  "motherSettings": {
+    "open": null,
+    "where": "Options, under Mother"
+  },
+  "makes": [
+    "notes",
+    "ideas"
+  ],
+  "uses": [
+    "lessons"
+  ],
+  "handoffs": [
+    "{drive}/loose-thoughts-handoff.md"
+  ],
+  "scripts": [],
+  "runs": [
+    "mac",
+    "phone"
+  ],
+  "phone": {
+    "how": "Open screenersbear.github.io/stkrs on the phone and add it to the Home Screen; pair it once in Options.",
+    "moves": [
+      {
+        "what": "Thoughts (scraps)",
+        "way": "both",
+        "how": "Through your private notes repo stkrs-scraps on GitHub, in seconds",
+        "last": {
+          "git": "~/Documents/STKRS"
+        },
+        "settings": {
+          "open": null,
+          "where": "Options, under Pair the phone"
+        }
+      }
+    ]
+  }
+}
