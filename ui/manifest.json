@@ -1,11 +1,11 @@
 {
   "name": "STKRS",
   "short_name": "STKRS",
-  "description": "Loose thoughts stuck on a wall, growing into finished work.",
+  "description": "Loose thoughts as dots, growing into finished work.",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ECE7DD",
-  "theme_color": "#1B1B1B",
+  "background_color": "#FAFAF7",
+  "theme_color": "#FAFAF7",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },

@@ -1,21 +1,22 @@
-/* Settings: your phone, the notes folder, bringing in Keep, Mother. Plain paper, one step at a time. */
-.steps { list-style: none; counter-reset: step; padding: 0; margin: 8px 0 0; }
-.steps li { counter-increment: step; position: relative; padding: 0 0 18px 44px; }
-.steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--paper);
-  display: grid; place-items: center; font-weight: 700; font-size: 14px; }
-.steps p { margin: 2px 0 8px; }
-.qr { width: 220px; height: 220px; padding: 10px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; display: block; }
+/* Options: shelves as rows with their dot and count, being in step drawn as two dots joined by a line, bringing in
+   Keep, and the key to the dots. */
+.options > .sh { margin: 22px var(--gut) 4px; }
+.options > p, .options > .text-btn, .options > .line-form, .options > .key { margin-left: var(--gut); margin-right: var(--gut); }
+.options > p { font-size: 14px; margin-top: 4px; margin-bottom: 8px; }
+.options code { font-size: 12.5px; overflow-wrap: anywhere; color: var(--ink); }
+.options .shelf-list li { min-height: 46px; }
+.step-row { display: flex; align-items: center; gap: 14px; min-height: 46px; font: 500 15px var(--sans); }
+.step-row .join { width: 22px; height: 1px; background: var(--ink); margin: 0 -14px; flex: none; }
+.step-row .join.off { background: repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 6px); }
+.opt-row { display: flex; align-items: center; gap: 14px; min-height: 46px; padding: 0 var(--gut); font: 500 15px var(--sans); }
+.opt-row .m { margin-left: auto; font-size: 11.5px; color: var(--grey); }
+.file-btn { position: relative; cursor: pointer; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.file-btn:hover span:not(.m) { text-decoration: underline; text-underline-offset: 3px; }
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 4px var(--gut) 0; }
+.steps li { counter-increment: step; position: relative; padding: 0 0 14px 34px; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.steps p { margin: 0 0 6px; font-size: 14px; }
+.qr { width: 200px; height: 200px; padding: 10px; background: var(--white); border: 1px solid var(--ink); display: block; }
 .qr svg { width: 100%; height: 100%; display: block; }
-.set-block { padding: 16px 0; border-bottom: 1px solid var(--line); }
-.set-block h3 { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.set-block p { margin: 4px 0 10px; color: var(--ink-2); font-size: 14px; }
-.set-block code { font-size: 13px; overflow-wrap: anywhere; color: var(--ink); }
-.field-error { color: var(--red); font-weight: 700; }
-.file-btn { position: relative; overflow: hidden; }
-.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-
-/* The wall picks: a small square of each wall, and the print texture as plain choices. */
-.walls { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin: 10px 0 14px; }
-.wall-pick { display: flex; flex-direction: column; gap: 6px; align-items: stretch; font-size: 13px; text-align: left; padding: 4px; border-radius: 12px; }
-.wall-pick .wall-swatch { height: 64px; border-radius: 8px; border: 1.5px solid rgba(0, 0, 0, .2); }
-.wall-pick[aria-pressed="true"] { background: var(--ink); color: var(--paper); font-weight: 700; }
+.field-error { color: var(--crimson); font-weight: 600; font-size: 14px; }

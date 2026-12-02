@@ -1,14 +1,12 @@
-// THE WALL'S HTML (STKRS): a round count sticker, then one strip of label-maker tape per shelf with its scraps stuck
-// underneath as stickers. Each sticker's shape, colour and edge come from ui/logic/stickers.mjs. Pure strings, built
-// from the scraps; ui/pages/wall.js puts them on the page and wires the presses; ui/styles/stickers.css draws them.
+// THE WALL'S HTML (Dots): on top the dot field, one dot per loose scrap with a few small words in its corner; then
+// (below the jot line, which lives in index.html) the scraps as rows grouped under their shelf's name, and the key to
+// the dots at the foot. On the Mac the field sits in the left column with the shelves listed under it. Pure strings;
+// ui/pages/wall.js puts them on the page and wires the presses.
 import { escapeHtml as esc } from './markdown.mjs';
-import { itemsOf, restOf, tally, titleOf } from './words.mjs';
-import { shelvesOf } from './sort.mjs';
-import { becameLine } from './became.mjs';
-import { picto } from './icons.mjs';
-import { shelfColor, stickerOf, tiltOf } from './stickers.mjs';
-
-const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+import { tally, titleOf } from './words.mjs';
+import { ALL_SHELVES, byNewest } from './sort.mjs';
+import { labelOf } from './became.mjs';
+import { dotColor, dotSvg, fieldOf, fieldSvg, KIND_WORDS, lookOfScrap } from './dots.mjs';
 
 // "5 min ago", "Yesterday", "Nov 28".
 export function whenWords(iso, now = Date.now()) {
@@ -22,44 +20,82 @@ export function whenWords(iso, now = Date.now()) {
   return new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
-// The classes that draw a sticker: its shape, colour and edge. Used on the wall and for the preview in the open scrap.
-export function stickerClass(scrap) {
-  const st = stickerOf(scrap);
-  return `sticker s-${st.shape} c-${st.color} e-${st.edge}`;
-}
+const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+export const wordCount = (text) => (String(text ?? '').match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? []).length;
 
-// One sticker. A list shows its first items, tickable right there. A pinned one has a strip of tape across its top.
-export function cardHtml(scrap, now) {
-  const items = scrap.kind === 'list' ? itemsOf(scrap.text).slice(0, 5) : [];
-  const rest = items.length ? '' : restOf(scrap.text);
-  const foot = [scrap.kind === 'list' ? tally(scrap.text) : '', becameLine(scrap), whenWords(scrap.changed, now), scrap.from === 'phone' ? 'from your phone' : ''].filter(Boolean);
-  const title = titleOf(scrap.text);
-  return `<article class="card ${stickerClass(scrap)}" style="--tilt:${tiltOf(scrap.id)}deg" data-shelf="${esc(scrap.pinned ? 'Pinned' : scrap.shelf)}" data-id="${esc(scrap.id)}" tabindex="0" role="button" aria-label="Open: ${esc(title || 'empty scrap')}">
-    <div class="st-cut"><div class="st-body">
-    <h4 class="card-title">${esc(title || 'Empty scrap')}</h4>
-    ${rest ? `<p class="card-rest">${esc(rest)}</p>` : ''}
-    ${items.length ? `<ul class="items">${items.map((i) => `<li class="${i.done ? 'done' : ''}"><button type="button" class="tick" data-tick="${i.index}" aria-pressed="${i.done}" aria-label="${i.done ? 'Untick' : 'Tick'} ${esc(i.text)}">${i.done ? CHECK : ''}</button><span>${esc(i.text)}</span></li>`).join('')}</ul>` : ''}
-    ${foot.length ? `<div class="card-foot">${foot.map(esc).join(' · ')}</div>` : ''}
-    </div></div>${scrap.pinned ? '<span class="st-tape" aria-hidden="true"></span>' : ''}
-  </article>`;
-}
-
-// The round count sticker at the top of the wall.
-const countSticker = (n) => `<div class="count-sticker sticker s-oval c-tomato e-white" aria-hidden="true"><div class="st-cut"><div class="st-body"><b>${n}</b><small>loose</small></div></div></div>`;
-
-// The whole wall. paired: false on a phone that is not paired yet (a note offers pairing).
-export function wallHtml(scraps, { now = Date.now(), paired = true, searching = false } = {}) {
-  const shelves = shelvesOf(scraps);
-  const live = shelves.reduce((n, s) => n + s.scraps.length, 0);
-  const note = paired ? '' : `<div class="paired-note">${picto('phone', { size: 30 })}<span>These scraps are only on this phone. Pair it with STKRS on your Mac and they go there by themselves.</span><button type="button" data-pair>Pair</button></div>`;
-  if (!live) {
-    return `${note}<div class="empty">${countSticker(0)}
-      <p>${searching ? 'Nothing matches that. Try fewer words.' : 'The wall is bare. Type anything in the box above: a list, a line, half an idea. It sticks itself to the right shelf.'}</p></div>`;
+// The short grey note at the right of a row: a list's progress, what it became, a page's length, or "today".
+export function noteOf(scrap, now = Date.now()) {
+  if (scrap.kind === 'list' && tally(scrap.text)) return tally(scrap.text);
+  if (scrap.became?.length) return `to ${labelOf(scrap.became[0]).toLowerCase()}`;
+  if (scrap.kind === 'page') {
+    const words = wordCount(scrap.text);
+    return `${words} ${words === 1 ? 'word' : 'words'}`;
   }
-  const head = `<div class="wall-head">${countSticker(live)}
-    <div class="wall-words"><h2>${live} loose ${live === 1 ? 'scrap' : 'scraps'}</h2><p>${searching ? 'Matching what you typed.' : 'Stuck up by shelf. Open one to grow it, restick it, or say what it became.'}</p></div></div>`;
-  const shelvesHtml = shelves.map((s) => `<section class="shelf" data-shelf="${esc(s.shelf)}" aria-label="${esc(s.shelf)}">
-    <div class="shelf-head"><h3 class="dymo c-${shelfColor(s.shelf)}" style="--tilt:${tiltOf(s.shelf) / 2}deg">${esc(s.shelf)}</h3><span class="count">${s.scraps.length}</span></div>
-    <div class="cards">${s.scraps.map((x) => cardHtml(x, now)).join('')}</div></section>`).join('');
-  return `${note}${head}<div class="shelves">${shelvesHtml}</div>`;
+  const t = Date.parse(scrap.changed);
+  return !Number.isNaN(t) && sameDay(new Date(t), new Date(now)) ? 'today' : '';
+}
+
+// The live scraps by shelf: [{ shelf, scraps }], his shelves in their usual order, any shelf he or Mother named next,
+// Ideas last. A pinned scrap stays on its own shelf, at the top of it.
+export function groupsOf(scraps) {
+  const live = (scraps ?? []).filter((s) => !s.movedOn).sort(byNewest);
+  const groups = new Map(ALL_SHELVES.filter((s) => s !== 'Ideas').map((s) => [s, []]));
+  for (const scrap of live) {
+    const shelf = scrap.shelf || 'Ideas';
+    if (shelf === 'Ideas') continue;
+    if (!groups.has(shelf)) groups.set(shelf, []);
+    groups.get(shelf).push(scrap);
+  }
+  groups.set('Ideas', live.filter((s) => (s.shelf || 'Ideas') === 'Ideas'));
+  return [...groups].filter(([, list]) => list.length).map(([shelf, list]) => ({ shelf, scraps: list }));
+}
+
+const day = (now) => {
+  const d = new Date(now);
+  return [d.toLocaleDateString('en-GB', { weekday: 'long' }), d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })];
+};
+
+// The field and its corner: "12 loose", "3 pinned", the day.
+export function fieldHtml(scraps, now = Date.now()) {
+  const groups = groupsOf(scraps);
+  const loose = groups.reduce((sum, g) => sum + g.scraps.length, 0);
+  const pinned = groups.reduce((sum, g) => sum + g.scraps.filter((s) => s.pinned).length, 0);
+  const [weekday, date] = day(now);
+  return `<div class="field">${fieldSvg(fieldOf(groups))}
+    <p class="corner"><b>${loose ? `${loose} loose` : 'Nothing loose'}</b>${pinned ? `<span>${pinned} pinned</span>` : ''}<span>${weekday}</span><span>${date}</span></p></div>`;
+}
+
+// One scrap as a row: its dot, its title, the short note.
+export function rowHtml(scrap, now = Date.now(), open = '') {
+  const title = titleOf(scrap.text) || 'Empty scrap';
+  const note = noteOf(scrap, now);
+  const look = lookOfScrap(scrap);
+  const said = `${title}. ${KIND_WORDS[look.cut]}${scrap.pinned ? ', pinned' : ''}${note ? `, ${note}` : ''}`;
+  return `<button type="button" class="row" data-id="${esc(scrap.id)}" data-shelf="${esc(scrap.shelf || 'Ideas')}"${open === scrap.id ? ' aria-current="true"' : ''} aria-label="${esc(said)}">${dotSvg(look, 20)}<span class="t">${esc(title)}</span>${note ? `<span class="m">${esc(note)}</span>` : ''}</button>`;
+}
+
+// The key to the dots, at the foot of the wall and in Options.
+export function keyHtml(s = 10) {
+  const one = (look, words) => `<span>${dotSvg({ color: '#313D45', ...look }, s)}${words}</span>`;
+  return `<p class="key">${one({ cut: 'full' }, 'a line')}${one({ cut: 'half' }, 'a list')}${one({ cut: 'ring' }, 'a page')}${one({ cut: 'full', pinned: true }, 'pinned')}</p>`;
+}
+
+// The shelves with their dot and how many are loose (the Mac's left column). counts: the live scraps.
+export function shelfListHtml(scraps, { all = false, s = 16, words = false } = {}) {
+  const groups = groupsOf(scraps);
+  const names = all ? [...new Set([...ALL_SHELVES.filter((x) => x !== 'Ideas'), ...groups.map((g) => g.shelf), 'Ideas'])] : groups.map((g) => g.shelf);
+  const count = (shelf) => groups.find((g) => g.shelf === shelf)?.scraps.length ?? 0;
+  const said = (c) => (words ? (c ? `${c} loose` : 'none loose') : c ? String(c) : '');
+  return `<ul class="shelf-list">${names.map((shelf) => `<li>${dotSvg({ color: dotColor(shelf), cut: 'full' }, s)}<span>${esc(shelf)}</span><span class="m">${said(count(shelf))}</span></li>`).join('')}</ul>`;
+}
+
+// The rows under the jot line. paired: false on a phone not paired yet. open: the id of the scrap open beside it.
+export function wallHtml(scraps, { now = Date.now(), paired = true, searching = false, open = '' } = {}) {
+  const groups = groupsOf(scraps);
+  const live = groups.reduce((sum, g) => sum + g.scraps.length, 0);
+  const note = paired ? '' : '<p class="paired-note">Only on this phone for now. <button type="button" class="text-btn" data-pair>Pair it with your Mac</button></p>';
+  if (!live) return `${note}<p class="wall-empty">${searching ? 'Nothing matches that. Try fewer words.' : 'Nothing loose. Type a thought above; it finds its own shelf.'}</p>`;
+  const found = searching ? `<p class="wall-note">${live} ${live === 1 ? 'scrap matches' : 'scraps match'} what you typed.</p>` : '';
+  const shelves = groups.map((g) => `<section class="shelf" aria-label="${esc(g.shelf)}"><h3 class="sh">${esc(g.shelf)}</h3>${g.scraps.map((s) => rowHtml(s, now, open)).join('')}</section>`).join('');
+  return `${note}${found}${shelves}${keyHtml()}`;
 }

@@ -1,53 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { COLORS, LABELS, STEP, TOP, pathOf, routeOf } from '../../ui/logic/route.mjs';
 import { DATA_REPO, NEW_KEY_URL, SITE, looksLikeKey, masked, pairLink, readPair, validRepo } from '../../ui/logic/pair.mjs';
 import { nextLookMs, planPull, syncLine } from '../../ui/logic/sync-plan.mjs';
-import { tidy } from '../../ui/logic/scrap-format.mjs';
-
-const mk = (n, shelf, became) => tidy({ id: `20261202-1400${String(n).padStart(2, '0')}-aaaa`, made: `2026-12-02T14:00:${String(n).padStart(2, '0')}.000Z`, shelf, became, text: `t${n}` });
-
-describe('routeOf', () => {
-  it('draws nothing for no routes', () => {
-    const r = routeOf([]);
-    expect(r.bands).toEqual([]);
-    expect(r.height).toBe(TOP + 34);
-    expect(routeOf(undefined).bands).toEqual([]);
-  });
-  it('one band per thing a scrap became, from its shelf to it, bending at 45 degrees', () => {
-    const r = routeOf([mk(1, 'Video', ['video']), mk(2, 'Shoots & looks', ['video', 'zine']), mk(3, '', ['shoot'])], (s) => s.text.toUpperCase());
-    expect(r.bands).toHaveLength(4);
-    expect(r.left.map((l) => l.name)).toEqual(['Shoots & looks', 'Video', 'Ideas']);
-    expect(r.right.map((l) => l.name)).toEqual(['shoot', 'video', 'zine']);
-    for (const b of r.bands) {
-      const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = b.points;
-      expect(x0).toBe(0);
-      expect(y0).toBe(y1);
-      expect(y2).toBe(y3);
-      expect(Math.abs(x2 - x1)).toBe(Math.abs(y2 - y1));
-      expect(x3).toBe(r.width - LABELS);
-      expect(x2).toBeLessThanOrEqual(x3);
-    }
-    expect(r.bands[0]).toMatchObject({ title: 'T2', from: 'Shoots & looks', to: 'video', color: COLORS[0] });
-    expect(r.bands[1].color).toBe(COLORS[1]);
-  });
-  it('bands in one lane sit one step apart', () => {
-    const r = routeOf([mk(1, 'Video', ['video']), mk(2, 'Video', ['video'])]);
-    expect(r.bands[1].points[0][1] - r.bands[0].points[0][1]).toBe(STEP);
-    expect(r.left[0].count).toBe(2);
-    const late = tidy({ ...mk(9, 'Video', ['video']), made: '2026-12-01T00:00:00.000Z' });
-    expect(routeOf([mk(1, 'Video', ['video']), late]).bands[0].id).toBe(late.id);
-    expect(routeOf([late, mk(1, 'Video', ['video'])]).bands[0].id).toBe(late.id);
-  });
-  it('uses the id when no title is given, and an upward band', () => {
-    const r = routeOf([mk(1, 'Lists & errands', ['shoot']), mk(2, 'Clients & calls', ['app change'])]);
-    expect(r.bands[0].title).toBe(mk(2).id);
-    const up = r.bands.find((b) => b.points[3][1] < b.points[0][1]);
-    expect(up).toBeTruthy();
-  });
-  it('writes a path', () => {
-    expect(pathOf([[0, 1], [2, 3]])).toBe('M0 1 L2 3');
-  });
-});
 
 describe('pair', () => {
   const key = `github_pat_${'A1_b'.repeat(15)}`;

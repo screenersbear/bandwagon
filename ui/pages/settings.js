@@ -1,11 +1,10 @@
-// Settings: the wall behind the stickers, pairing the phone, the notes folder, bringing in Keep, Mother. ctx: { store, mode, importKeep(files), refresh() }
+// Options: the shelves, pairing the phone, the notes folder, bringing in Keep, Mother, the key to the dots.
+// ctx: { store, mode, scraps() -> the scraps now, importKeep(files), refresh() }
 import { openSheet } from '../components/sheet.js';
 import { toast } from '../components/toast.js';
 import { macSettingsHtml, phoneSettingsHtml } from '../logic/settings-html.mjs';
 import { readPair, looksLikeKey, DATA_REPO } from '../logic/pair.mjs';
 import { forgetConfig, saveConfig } from '../data/phone-store.js';
-import { changeLook, loadLook } from '../data/look-store.js';
-import { TEXTURES, WALLS } from '../logic/stickers.mjs';
 
 async function qrSvg(link) {
   const { default: qrcode } = await import('../vendor/qrcode.js');
@@ -20,8 +19,8 @@ export async function openSettings(ctx) {
   const hello = mac ? await ctx.store.hello() : {};
   const state = { folder: hello.folder ?? '', mother: !!hello.mother, line: ctx.store.status(), pairLink: '', pairError: '', qr: '' };
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  const html = () => (mac ? macSettingsHtml({ ...state, look: loadLook() }) : phoneSettingsHtml({ look: loadLook(), paired: ctx.store.paired(), line: ctx.store.status(), standalone }));
-  const sheet = openSheet({ html: html(), label: 'Settings' });
+  const html = () => (mac ? macSettingsHtml({ ...state, scraps: ctx.scraps() }) : phoneSettingsHtml({ scraps: ctx.scraps(), paired: ctx.store.paired(), line: ctx.store.status(), standalone }));
+  const sheet = openSheet({ html: html(), label: 'Options' });
   const paint = () => { sheet.el.innerHTML = html(); };
 
   sheet.el.addEventListener('change', async (event) => {
@@ -52,8 +51,6 @@ export async function openSettings(ctx) {
 
   sheet.el.addEventListener('click', async (event) => {
     const hit = event.target.closest('button');
-    if (hit?.dataset.wall) { changeLook({ wall: hit.dataset.wall }); paint(); return toast(`${WALLS.find((w) => w.id === hit.dataset.wall).label} it is.`); }
-    if (hit?.dataset.texture) { changeLook({ texture: hit.dataset.texture }); paint(); return toast(`${TEXTURES.find((t) => t.id === hit.dataset.texture).label}.`); }
     const act = hit?.dataset.act;
     if (!act) return;
     if (act === 'close') return sheet.close();

@@ -1,18 +1,16 @@
-/* Routes: the Olivetti poster's bands, on paper. Each band is a scrap travelling from its shelf to what it became. */
-.routes { background: var(--paper); min-height: calc(100% - 90px); }
-.routes-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 10px 0 16px; }
-.routes-head h2 { margin: 0; font-size: 20px; }
-.routes-head p { margin: 0; color: var(--ink-2); font-size: 14px; }
-.route-wrap { overflow-x: auto; margin: 0 -16px 24px; padding: 0 16px; }
-.route-svg { display: block; min-width: 100%; height: auto; }
-.route-svg .band-edge { stroke: var(--ink); stroke-width: 12; fill: none; stroke-linejoin: miter; }
-.route-svg .band { stroke-width: 9; fill: none; stroke-linejoin: miter; cursor: pointer; }
-.route-svg .band.orange { stroke: var(--orange); } .route-svg .band.aqua { stroke: var(--aqua); }
-.route-svg .band.mustard { stroke: var(--mustard); } .route-svg .band.red { stroke: var(--red); }
-.route-svg .band:hover, .route-svg .band:focus { stroke: var(--ink); outline: none; }
-.route-svg text { font: 700 11px var(--sans); letter-spacing: .12em; fill: var(--ink); text-transform: uppercase; }
-.route-svg .lane-bg { fill: var(--paper); }
-.moved-list { list-style: none; margin: 0; padding: 0; columns: 300px; column-gap: 24px; }
-.moved-list li { break-inside: avoid; display: flex; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px solid var(--line); }
-.moved-list .open { flex: 1; text-align: left; padding: 8px 0; }
-.moved-list .open small { display: block; color: var(--ink-2); font-size: 12px; }
+/* Routes: each shelf's moved-on dots, a 1px line from each to a ring on the right for what it became, the count in the
+   ring and its name under it. Then the sum and the latest few as rows: dot, a short line, a ring, the title. */
+.route-wrap { margin: 30px var(--gut) 0; max-width: 350px; }
+.route-map { display: block; width: 100%; height: auto; overflow: visible; }
+.route-map .lines line { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.route-map .fd { mix-blend-mode: multiply; cursor: pointer; }
+.route-map .end { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.route-map text { font-family: var(--sans); fill: var(--ink); text-anchor: middle; }
+.route-map .count { font-size: 12px; font-weight: 700; }
+.route-map .end-name { font-size: 11px; font-weight: 600; }
+.route-map .shelf-name { font-size: 9.5px; font-weight: 700; letter-spacing: .14em; fill: var(--grey); text-anchor: start; }
+.route-sum { margin: 8px var(--gut) 0; font-size: 11.5px; line-height: 16px; }
+.routes > .sh { margin: 26px var(--gut) 4px; }
+.route-row { gap: 0; }
+.route-row .link { width: 24px; height: 1px; background: var(--ink); flex: none; }
+.route-row .t { padding-left: 14px; }

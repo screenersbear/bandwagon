@@ -28,9 +28,10 @@ describe('tidy', () => {
     expect(s).toEqual({ id: ID, made: '1970-01-01T00:00:00.000Z', changed: '1970-01-01T00:00:00.000Z', kind: 'note', shelf: '', sortedBy: 'app',
       pinned: false, movedOn: '', became: [], becameNote: '', from: 'mac', sticker: '', color: '', edge: '', text: '' });
   });
-  it('keeps known sticker picks and drops the rest', () => {
+  it('carries the old sticker lines through untouched, as one short line each', () => {
     expect(tidy({ id: ID, sticker: 'oval', color: 'lime', edge: 'both' })).toMatchObject({ sticker: 'oval', color: 'lime', edge: 'both' });
-    expect(tidy({ id: ID, sticker: 'star', color: 'magenta', edge: 'gold' })).toMatchObject({ sticker: '', color: '', edge: '' });
+    expect(tidy({ id: ID, sticker: 'star', color: 'magenta', edge: 'gold' })).toMatchObject({ sticker: 'star', color: 'magenta', edge: 'gold' });
+    expect(tidy({ id: ID, sticker: 'a\nb', color: 'x'.repeat(30), edge: undefined })).toMatchObject({ sticker: 'a b', color: 'x'.repeat(20), edge: '' });
   });
   it('sticker picks go through the file and back', () => {
     const text = writeScrap({ id: ID, text: 'x', sticker: 'cloud', color: 'pink', edge: 'dark' });

@@ -1,5 +1,6 @@
 // WHAT A SCRAP TURNED INTO (the handoff: "each scrap remembers what it turned into, so he and Mother can see the path
-// from loose idea to finished work"). The usual answers each have a pictogram; "Something else" takes his own words.
+// from loose idea to finished work"). Each answer is a ring on the open scrap's path; Mother and older notes may add
+// their own words, which show as they were written.
 // Checking a scrap off ("moved on") keeps it, out of the pile, on its route.
 
 export const BECAME = Object.freeze([

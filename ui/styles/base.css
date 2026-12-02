@@ -1,38 +1,52 @@
-/* STKRS' colours and type (docs/DESIGN.md). Stickers on a wall: flat print inks (stickers.css), rich black for
-   ink, warm white paper for the open note and Settings. The names below stay from the first look so every file keeps
-   working: aqua is now cobalt, mustard the sticker yellow, red the tomato. Type: a heavy rounded face for anything
-   printed on a sticker, Helvetica for reading. No font files are downloaded. */
+/* STKRS' frame in Dots (docs/DESIGN.md): paper, ink, one grey for small words, Figtree only. Every scrap is a dot;
+   everything else is hairlines, quiet capitals and rings. No shadows, no glow, no textures, no tilt. */
+@font-face {
+  font-family: "Figtree";
+  src: url("../fonts/figtree-latin.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
 :root {
-  --paper: #FFFDF8; --ink: #1B1B1B; --ink-2: #5A5650; --line: #DDD7CB;
-  --orange: #F08A24; --aqua: #2343C4; --mustard: #F2C230; --red: #E8432B; --brown: #4A2C2A; --cream: #F1ECE1;
-  --bar: 52px; --edge: 2px; --frame-r: 12px; --ease: cubic-bezier(.2, .7, .2, 1);
-  --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
-  --round: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Helvetica Neue", Helvetica, sans-serif;
-  --display: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Arial Black", "Helvetica Neue", Helvetica, sans-serif;
+  --paper: #FAFAF7; --white: #FFFFFF; --ink: #313D45; --grey: #55616A; --crimson: #A1062A;
+  --bar: 62px; --edge: 1px; --frame-r: 12px; --ease: cubic-bezier(.4, 0, .2, 1); --gut: 20px;
+  --sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
-body { font: 15px/1.45 var(--sans); color: var(--ink); background: var(--ink); -webkit-font-smoothing: antialiased; overflow: hidden; }
+body { font: 15px/1.45 var(--sans); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; overflow: hidden; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 input, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--aqua); outline-offset: 2px; }
+:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 3px; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 [hidden] { display: none !important; }
+svg.dot, svg.mark { display: block; flex: none; overflow: visible; }
 
-/* His thin ring icons for controls. */
-.ring { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-.picto { flex: none; display: block; }
+/* Quiet capitals: shelf names, section names, the words under ring buttons. */
+.sh { margin: 0; font: 700 10px/14px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+.dim { color: var(--grey); }
 
-/* The quiet label style: small capitals, spaced. */
-.label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+/* A ring button: 44px, a 1.5px ring, a thin line icon inside. */
+.ring-btn { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; color: var(--ink); }
+.ring-btn.small { width: 36px; height: 36px; border-width: 1px; }
+.ring-btn:hover, .ring-btn[aria-expanded="true"], .ring-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ring-btn[data-armed="true"] { background: var(--crimson); border-color: var(--crimson); color: var(--paper); }
+.ring-space { width: 44px; flex: none; }
+.text-btn { min-height: 44px; font: 600 14px var(--sans); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.text-btn.quiet { font-weight: 500; color: var(--grey); margin-left: 14px; }
+
+/* A line you type on: no box, one hairline under it, a small ring to keep it. */
+.line-form { display: flex; align-items: center; gap: 12px; margin: 8px 0 4px; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
+.line-form input { flex: 1; min-width: 0; height: 40px; border: 0; background: none; font: 500 15px var(--sans); padding: 0; }
+.line-form input:focus { outline: none; }
+.line-form input::placeholder { color: var(--grey); opacity: 1; }
 
 .toast {
-  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); max-width: min(560px, 90vw);
-  padding: 11px 18px; background: var(--ink); color: var(--paper); border-radius: 22px; font-size: 14px; opacity: 0; pointer-events: none;
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); max-width: min(520px, 90vw);
+  padding: 10px 18px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 22px; font-size: 14px; opacity: 0; pointer-events: none;
   transition: opacity 200ms var(--ease), transform 200ms var(--ease); z-index: 40;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
-.toast.bad { background: var(--red); }
+.toast.bad { border-color: var(--crimson); color: var(--crimson); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

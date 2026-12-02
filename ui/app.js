@@ -5,25 +5,21 @@ import { makeEngineStore } from './data/engine-store.js';
 import { makePhoneStore, pairFromAddress } from './data/phone-store.js';
 import { makeWindowBar } from './components/window-bar.js';
 import { wireCapture } from './components/capture.js';
-import { drawWordmark } from './components/wordmark.js';
 import { toast } from './components/toast.js';
 import { sheetOpen } from './components/sheet.js';
-import { renderWall } from './pages/wall.js';
+import { renderSide, renderWall } from './pages/wall.js';
 import { renderRoutes } from './pages/routes.js';
 import { openScrap } from './pages/scrap.js';
 import { openSettings } from './pages/settings.js';
 import { newId, newScrap } from './logic/ids.mjs';
-import { toggleItem } from './logic/words.mjs';
 import { fromKeepFiles } from './logic/keep-import.mjs';
-import { ringIcon } from './logic/icons.mjs';
-import { applyLook, loadLook } from './data/look-store.js';
+import { icon } from './logic/icons.mjs';
 
 const params = new URLSearchParams(location.search);
 const local = ['127.0.0.1', 'localhost'].includes(location.hostname) && !params.has('phone');
 const root = document.documentElement;
-const state = { scraps: [], view: 'wall', query: '', store: null, mode: 'phone' };
+const state = { scraps: [], view: 'wall', query: '', store: null, mode: 'phone', open: '' };
 const $ = (id) => document.getElementById(id);
-applyLook(loadLook());
 
 async function pickStore() {
   if (local) {
@@ -41,11 +37,12 @@ function render() {
   $('view-routes').hidden = state.view !== 'routes';
   for (const tab of document.querySelectorAll('.tab')) tab.setAttribute('aria-current', tab.dataset.view === state.view ? 'page' : 'false');
   if (state.view === 'wall') {
-    renderWall($('view-wall'), { scraps: state.scraps, query: state.query, paired: state.mode !== 'phone' || state.store.paired(),
-      onOpen: open, onTick: tick, onPair: settings });
+    renderWall($('view-wall'), { scraps: state.scraps, query: state.query, open: state.open, paired: state.mode !== 'phone' || state.store.paired(),
+      onOpen: open, onPair: settings });
   } else {
     renderRoutes($('view-routes'), state.scraps, open);
   }
+  renderSide($('side'), { scraps: state.scraps, onOpen: open });
   $('sync-line').textContent = state.store.status();
 }
 
@@ -71,11 +68,11 @@ const ctx = {
   },
 };
 
-function open(id) { openScrap(id, ctx); }
-
-async function tick(id, line) {
-  const scrap = ctx.get(id);
-  if (scrap) await ctx.save({ ...scrap, text: toggleItem(scrap.text, line), changed: new Date().toISOString() });
+// One scrap open: beside the wall on a wide Mac window, over it everywhere else. Its row is marked while it is open.
+function open(id) {
+  state.open = id;
+  render();
+  openScrap(id, { ...ctx, onClose: () => { if (state.open === id) { state.open = ''; render(); } } });
 }
 
 async function keep(text) {
@@ -96,16 +93,15 @@ async function importKeep(files) {
   toast(`Brought in ${got.added} from Keep${got.skipped ? ` (${got.skipped} already here)` : ''}. Each one is sorted.`);
 }
 
-function settings() { openSettings({ store: state.store, mode: state.mode, importKeep, refresh: reload }); }
+function settings() { openSettings({ store: state.store, mode: state.mode, scraps: () => state.scraps, importKeep, refresh: reload }); }
 
 async function start() {
   const picked = await pickStore();
   state.store = picked.store;
   state.mode = picked.mode;
   root.classList.add(state.mode === 'phone' ? 'phone' : 'mac');
-  drawWordmark($('wordmark'));
-  $('search-btn').innerHTML = ringIcon('search', 26);
-  $('settings-btn').innerHTML = ringIcon('gear', 26);
+  $('search-btn').innerHTML = icon('search');
+  $('settings-btn').innerHTML = icon('options');
   const capture = wireCapture({ form: $('capture'), onKeep: keep, returnKeeps: state.mode !== 'phone' });
   if (state.mode !== 'phone') {
     const bar = makeWindowBar({ onCompact: (on) => { bar.setSmall(on); bar.post({ compact: on }); toast(on ? 'Small window.' : 'Full window.'); } });

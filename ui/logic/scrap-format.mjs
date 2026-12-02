@@ -13,15 +13,12 @@
 //   became: video, newsletter   what it turned into
 //   became_note: Dec reel
 //   from: phone                 phone, mac or keep
-//   sticker: pill               its shape (ui/logic/stickers.mjs), or empty: chosen for it
-//   color: yellow               its colour, or empty
-//   edge: white                 its cut: white, dark, both or none, or empty
+//   sticker: / color: / edge:   from the sticker look (Dec 2026). No longer read by the app, but kept exactly as
+//                               they are, so nothing in his files is lost.
 //   ---
 //   His words.
 //
 // Mother, Claude or any other tool may read these files and may change shelf and sorted_by (see docs/MOTHER.md).
-
-import { isColor, isEdge, isShape } from './stickers.mjs';
 
 export const KINDS = ['note', 'list', 'page'];
 export const SORTERS = ['app', 'mother', 'you'];
@@ -41,6 +38,8 @@ export const idOfPath = (path) => {
 const one = (value) => String(value ?? '').replace(/[\r\n]+/g, ' ').replace(/^-{3,}/, '').trim();
 const isoOr = (value, fallback) => (Number.isNaN(Date.parse(value)) ? fallback : new Date(Date.parse(value)).toISOString());
 const pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fallback);
+// A field the app no longer reads: one short line, carried through untouched.
+const old = (value) => one(value).slice(0, 20);
 const listOf = (value) => String(value ?? '').split(',').map((part) => one(part).toLowerCase()).filter(Boolean);
 
 // A scrap with every field present and tidy. Gives null without a good id.
@@ -59,9 +58,9 @@ export function tidy(raw) {
     became: [...new Set((Array.isArray(raw.became) ? raw.became : listOf(raw.became)).map((w) => one(w).toLowerCase()).filter(Boolean))].slice(0, 8),
     becameNote: one(raw.becameNote).slice(0, 200),
     from: pick(raw.from, FROMS, 'mac'),
-    sticker: isShape(raw.sticker) ? raw.sticker : '',
-    color: isColor(raw.color) ? raw.color : '',
-    edge: isEdge(raw.edge) ? raw.edge : '',
+    sticker: old(raw.sticker),
+    color: old(raw.color),
+    edge: old(raw.edge),
     text: String(raw.text ?? '').replace(/\r\n?/g, '\n'),
   };
 }

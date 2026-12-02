@@ -1,33 +1,60 @@
-// THE ROUTES PAGE'S HTML: the bands (ui/logic/route.mjs) as SVG, the lanes named on each side with what it became as
-// a pictogram, then the list of scraps he checked off. Pure strings.
+// ROUTES (Dots): where the scraps that moved on went. Each shelf's moved-on dots sit in a row at the left; a 1px line
+// runs from each one to a ring on the right for what it became, with the count in the ring and its name under it.
+// Then "12 moved on since 1 November" and the latest few as rows. Pure: the map's numbers, then its HTML.
 import { escapeHtml as esc } from './markdown.mjs';
-import { pathOf, routeOf, STEP } from './route.mjs';
 import { titleOf } from './words.mjs';
-import { labelOf, isKnown } from './became.mjs';
-import { picto } from './icons.mjs';
-import { whenWords } from './wall-html.mjs';
+import { BECAME, labelOf } from './became.mjs';
+import { ALL_SHELVES } from './sort.mjs';
+import { dotColor, dotShapes, dotSvg, ringSvg, cutOf } from './dots.mjs';
 
-export function routesSvg(scraps) {
-  const r = routeOf(scraps.filter((s) => s.became.length), (s) => titleOf(s.text, 60));
-  if (!r.bands.length) return '';
-  const lanes = (list, side) => list.map((l) => {
-    const mid = l.y + ((l.count - 1) * STEP) / 2;
-    if (side === 'left') return `<rect class="lane-bg" x="0" y="${l.y - 26}" width="140" height="16"/><text x="2" y="${l.y - 14}">${esc(l.name)}</text>`;
-    return `<g transform="translate(${r.width - 160} ${mid - 13})">${picto(isKnown(l.name) ? l.name : 'other', { size: 26 })}</g><text x="${r.width - 128}" y="${mid + 4}">${esc(labelOf(l.name).replace(/^(A|An) /, ''))}</text>`;
-  }).join('');
-  const bands = r.bands.map((b) => `<path class="band-edge" d="${pathOf(b.points)}"/>
-    <path class="band ${b.color}" d="${pathOf(b.points)}" data-id="${esc(b.id)}"><title>${esc(b.title)}</title></path>`).join('');
-  return `<svg class="route-svg" viewBox="0 0 ${r.width} ${r.height}" width="${r.width}" height="${r.height}" role="group" aria-label="Where your scraps went">${bands}${lanes(r.left, 'left')}${lanes(r.right, 'right')}</svg>`;
+export const MAP_W = 350;
+export const ROW = 70;
+export const END_X = 310;
+const DOT = 22;
+const STEP = 20;
+const TOP = 40;
+const MOST = 11; // dots in one row before the rest are counted in words
+
+const short = (what) => labelOf(what).replace(/^(A|An) /, '').replace(/^./, (c) => c.toUpperCase());
+// Where a scrap went: the first thing it became, or simply done.
+export const endOf = (scrap) => scrap.became?.[0] || 'done';
+const endLabel = (end) => (end === 'done' ? 'Done' : short(end));
+
+// The map's numbers: { height, rows: [{ shelf, y, more, dots: [{ id, x, color, cut, end }] }], ends: [{ end, label, y, count }] }.
+export function routeMap(scraps) {
+  const moved = scraps.filter((s) => s.movedOn).sort((a, b) => a.movedOn.localeCompare(b.movedOn));
+  const shelfRank = (s) => (ALL_SHELVES.includes(s) ? ALL_SHELVES.indexOf(s) : ALL_SHELVES.length);
+  const shelves = [...new Set(moved.map((s) => s.shelf || 'Ideas'))].sort((a, b) => shelfRank(a) - shelfRank(b) || a.localeCompare(b));
+  const endRank = (e) => (e === 'done' ? BECAME.length + 1 : BECAME.findIndex((b) => b.id === e) + 1 || BECAME.length);
+  const endNames = [...new Set(moved.map(endOf))].sort((a, b) => endRank(a) - endRank(b) || a.localeCompare(b));
+  const rows = shelves.map((shelf, i) => {
+    const mine = moved.filter((s) => (s.shelf || 'Ideas') === shelf);
+    return { shelf, y: TOP + i * ROW, more: Math.max(0, mine.length - MOST),
+      dots: mine.slice(0, MOST).map((s, j) => ({ id: s.id, x: DOT / 2 + j * STEP, color: dotColor(shelf), cut: cutOf(s.kind), end: endOf(s) })) };
+  });
+  const ends = endNames.map((end, i) => ({ end, label: endLabel(end), y: TOP + i * ROW, count: moved.filter((s) => endOf(s) === end).length }));
+  const height = TOP + (Math.max(rows.length, ends.length) - 1) * ROW + 40;
+  return { height: moved.length ? height : 0, rows, ends };
 }
 
-export function routesHtml(scraps, now = Date.now()) {
-  const svg = routesSvg(scraps);
-  const moved = scraps.filter((s) => s.movedOn).sort((a, b) => (a.movedOn < b.movedOn ? 1 : -1));
-  const went = scraps.filter((s) => s.became.length).length;
-  const head = `<div class="routes-head"><h2>Where your scraps went</h2><p>${went ? `${went} ${went === 1 ? 'scrap has' : 'scraps have'} become something. Each band runs from its shelf to what it became.` : 'When a scrap becomes something (a shoot, a video, a newsletter), open it and say so. Its route shows up here.'}</p></div>`;
-  const row = (s, line) => `<li>${picto(s.movedOn ? 'moved' : isKnown(s.became[0]) ? s.became[0] : 'other', { size: 24 })}<button type="button" class="open" data-id="${esc(s.id)}">${esc(titleOf(s.text) || 'Empty scrap')}<small>${line}</small></button></li>`;
-  const growing = scraps.filter((s) => s.became.length && !s.movedOn).sort((a, b) => (a.changed < b.changed ? 1 : -1));
-  const list = (growing.length ? `<h3 class="label">Became something, still loose</h3><ul class="moved-list">${growing.map((s) => row(s, esc(s.became.map(labelOf).join(', ')))).join('')}</ul>` : '')
-    + (moved.length ? `<h3 class="label">Moved on</h3><ul class="moved-list">${moved.map((s) => row(s, `Checked off ${esc(whenWords(s.movedOn, now))}${s.became.length ? ` · ${esc(s.became.map(labelOf).join(', '))}` : ''}`)).join('')}</ul>` : '');
-  return `${head}${svg ? `<div class="route-wrap">${svg}</div>` : ''}${list}`;
+export function routeSvg(map) {
+  if (!map.rows.length) return '';
+  const endY = Object.fromEntries(map.ends.map((e) => [e.end, e.y]));
+  const lines = map.rows.flatMap((r) => r.dots.map((d) => `<line x1="${d.x}" y1="${r.y}" x2="${END_X}" y2="${endY[d.end]}"/>`)).join('');
+  const dots = map.rows.flatMap((r) => r.dots.map((d) => `<g class="fd" data-id="${esc(d.id)}">${dotShapes(d, DOT, d.x - DOT / 2, r.y - DOT / 2)}</g>`)).join('');
+  const rings = map.ends.map((e) => `<circle class="end" cx="${END_X}" cy="${e.y}" r="14"/><text class="count" x="${END_X}" y="${e.y + 4}">${e.count}</text><text class="end-name" x="${END_X}" y="${e.y + 31}">${esc(e.label)}</text>`).join('');
+  const names = map.rows.map((r) => `<text class="shelf-name" x="0" y="${r.y - 20}">${esc(r.shelf.toUpperCase())}${r.more ? ` +${r.more}` : ''}</text>`).join('');
+  return `<svg class="route-map" viewBox="0 0 ${MAP_W} ${map.height}" width="${MAP_W}" height="${map.height}" aria-hidden="true"><g class="lines">${lines}</g>${dots}${rings}${names}</svg>`;
+}
+
+const dayOf = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+
+export function routesHtml(scraps) {
+  const moved = (scraps ?? []).filter((s) => s.movedOn).sort((a, b) => b.movedOn.localeCompare(a.movedOn));
+  if (!moved.length) return '<p class="wall-empty">Nothing has moved on yet. Open a scrap, say what it became, and press Done. Its route shows up here.</p>';
+  const first = moved[moved.length - 1].movedOn;
+  const row = (s) => `<button type="button" class="row route-row" data-id="${esc(s.id)}" aria-label="${esc(`${titleOf(s.text) || 'Empty scrap'}, ${endLabel(endOf(s)).toLowerCase()}`)}">${dotSvg({ color: dotColor(s.shelf), cut: cutOf(s.kind) }, 18)}<span class="link"></span>${ringSvg(18)}<span class="t">${esc(titleOf(s.text) || 'Empty scrap')}</span><span class="m">${esc(endLabel(endOf(s)).toLowerCase())}</span></button>`;
+  return `<div class="route-wrap">${routeSvg(routeMap(scraps))}</div>
+    <p class="route-sum"><b>${moved.length} moved on</b> since ${esc(dayOf(first))}</p>
+    <h3 class="sh">Latest</h3>${moved.slice(0, 8).map(row).join('')}`;
 }
