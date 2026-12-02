@@ -1,7 +1,7 @@
 // THE PHONE'S OWN SHELF (IndexedDB): every scrap is kept here first, so capture is instant and works offline, and the
 // sync sends it on. Two stores: scraps (by id) and meta (small values: the versions GitHub last had, what waits to send).
 
-const NAME = 'bandwagon';
+const NAME = 'bandwagon'; // its first name, kept: a new name would leave the scraps already on his phone behind
 
 function open() {
   return new Promise((done, fail) => {

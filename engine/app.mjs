@@ -23,7 +23,7 @@ export function makeApp({ store, sync = null, mother, opener, checkKey, demo = f
   }
 
   const routes = {
-    'GET /api/hello': () => ({ ok: true, app: 'bandwagon', mode: demo ? 'demo' : 'mac', folder: store.dir, syncs: !!sync, mother: mother.connected() }),
+    'GET /api/hello': () => ({ ok: true, app: 'stkrs', mode: demo ? 'demo' : 'mac', folder: store.dir, syncs: !!sync, mother: mother.connected() }),
     'GET /api/scraps': () => ({ ok: true, version: store.version(), scraps: store.list() }),
     'GET /api/version': () => ({ ok: true, version: store.version(), sync: sync?.state() ?? null }),
     'GET /api/status': () => ({ ok: true, ...status() }),
@@ -66,7 +66,7 @@ export async function checkKeyOnGitHub(key, repo, fetcher = fetch) {
   try {
     const res = await fetcher(`https://api.github.com/repos/${repo}`, { headers: { Authorization: `Bearer ${key}`, Accept: 'application/vnd.github+json' } });
     if (res.status === 401) return { ok: false, why: 'GitHub turned that key down. Copy all of it, or make a new one.' };
-    if (!res.ok) return { ok: false, why: `That key can't see ${repo}. When you make it, pick "Only select repositories" and choose bandwagon-scraps.` };
+    if (!res.ok) return { ok: false, why: `That key can't see ${repo}. When you make it, pick "Only select repositories" and choose stkrs-scraps.` };
     const info = await res.json();
     if (info.private !== true) return { ok: false, why: `${repo} is not private. Your notes only sync to a private repo.` };
     if (info.permissions && info.permissions.push !== true) return { ok: false, why: 'That key can read but not write. Give it Contents: Read and write.' };

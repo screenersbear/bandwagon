@@ -6,7 +6,7 @@ const b = cfg.budgets;
 module.exports = {
   ci: {
     collect: {
-      startServerCommand: `node bin/bandwagon-engine.mjs --demo --port ${cfg.port}`,
+      startServerCommand: `node bin/stkrs-engine.mjs --demo --port ${cfg.port}`,
       startServerReadyPattern: "READY",
       url: cfg.pages.map((p) => `http://127.0.0.1:${cfg.port}${p}`),
       numberOfRuns: 3,

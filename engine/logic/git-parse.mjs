@@ -1,4 +1,4 @@
-// READING WHAT GIT SAYS about the notes folder (a clone of his private bandwagon-scraps repo). Pure.
+// READING WHAT GIT SAYS about the notes folder (a clone of his private stkrs-scraps repo). Pure.
 
 // `git status --porcelain` -> the paths that changed on this Mac (by the app, by him in another editor, or by Mother).
 export function changedPaths(porcelain) {

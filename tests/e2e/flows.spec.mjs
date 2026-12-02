@@ -6,7 +6,7 @@ import { pairLink } from '../../ui/logic/pair.mjs';
 import { watch } from './_helpers.mjs';
 
 const KEY = `github_pat_${'A'.repeat(70)}`;
-const REPO = 'screenersbear/bandwagon-scraps';
+const REPO = 'screenersbear/stkrs-scraps';
 const b64 = (s) => Buffer.from(s, 'utf8').toString('base64');
 
 test('on the Mac: jot, open, became a video, check off, see the route', async ({ page, baseURL }) => {

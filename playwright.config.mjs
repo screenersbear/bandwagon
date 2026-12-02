@@ -34,7 +34,7 @@ export default defineConfig({
     { name: 'iphone', use: { ...devices['iPhone 14'], ...borrow, ...(localChromium ? { defaultBrowserType: 'chromium' } : {}) } },
   ],
   webServer: {
-    command: `node bin/bandwagon-engine.mjs --demo --port ${cfg.port}`,
+    command: `node bin/stkrs-engine.mjs --demo --port ${cfg.port}`,
     cwd: appDir,
     url: baseURL,
     reuseExistingServer: !process.env.CI,

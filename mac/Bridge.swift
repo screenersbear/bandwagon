@@ -1,4 +1,4 @@
-// What the page asks of the app (window.webkit.messageHandlers.bandwagon):
+// What the page asks of the app (window.webkit.messageHandlers.stkrs):
 //   { window: "close" | "hide" | "full" | "zoom" | "state" }   the four ring buttons and the bar (mac/MainWindow.swift)
 //   { compact: true | false }   the small form (mac/CompactWindow.swift)
 //   { drag: true }              a press on the bar moves the window

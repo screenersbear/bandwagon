@@ -9,7 +9,7 @@ final class CompactWindow: NSPanel {
 }
 
 final class CompactMode: NSObject, NSWindowDelegate {
-    static let placeKey = "BandwagonSmallForm"
+    static let placeKey = "STKRSSmallForm"
     static let size = NSSize(width: 380, height: 620)
     private(set) var on = false
     private(set) var panel: CompactWindow?

@@ -1,5 +1,5 @@
 // THE DEMO: made-up scraps of the kind a photographer keeps in Keep, kept in memory, with stand-ins for everything that
-// would touch the Mac. The browser tests and screenshots use it (node bin/bandwagon-engine.mjs --demo). Nothing is
+// would touch the Mac. The browser tests and screenshots use it (node bin/stkrs-engine.mjs --demo). Nothing is
 // written, opened or sent.
 import { makeMemoryStore } from './folder-store.mjs';
 import { newScrap } from '../ui/logic/ids.mjs';

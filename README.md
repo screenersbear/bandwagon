@@ -1,6 +1,6 @@
 # STKRS
 
-(The repo, the notes repo and the notes folder keep their first name, Bandwagon; everything he sees is STKRS.)
+(Its first name was Bandwagon; since 2 December 2026 it is STKRS everywhere.)
 
 One place for loose thoughts. Every scrap is a dot (a line, a list, a page) and can grow into a full page. It sorts
 itself onto a shelf, remembers what it turned into (a shoot, a video, a newsletter, a client job), and gets checked off
@@ -21,16 +21,16 @@ once it has moved on. It replaces Google Keep and OneNote for loose ideas.
 
 ## Where the notes live (and where they never go)
 
-Every scrap is a plain markdown file in `~/Documents/Bandwagon/scraps/`, which is a copy of the **private** repo
-`screenersbear/bandwagon-scraps`. This repo (`bandwagon`) is public and holds **code only**. No note is ever
+Every scrap is a plain markdown file in `~/Documents/STKRS/scraps/`, which is a copy of the **private** repo
+`screenersbear/stkrs-scraps`. This repo (`stkrs`) is public and holds **code only**. No note is ever
 committed here, and the reference pictures stay in Drive. How the phone and the Mac stay in step: [docs/SYNC.md](docs/SYNC.md).
 
 ## On the Mac
 
 Double-click `Setup.command` (App Hub runs it by itself after every merged change). It:
 
-1. Makes `~/Documents/Bandwagon` a private copy of `bandwagon-scraps` (any scraps already there are kept and joined).
-2. Copies the engine and the screens to `~/Library/Application Support/bandwagon/app`.
+1. Makes `~/Documents/STKRS` a private copy of `stkrs-scraps` (any scraps already there are kept and joined).
+2. Copies the engine and the screens to `~/Library/Application Support/stkrs/app` (moving any folders still under the first name, Bandwagon).
 3. Builds `/Applications/STKRS.app` (and takes away the old `Bandwagon.app`), only when the Swift shell changed, signed with this Mac's own certificate.
 4. Opens STKRS.
 
@@ -39,7 +39,7 @@ login and keeps syncing). You need the Command Line Tools (`swiftc`), Node 22 or
 
 ## On the phone
 
-Open https://screenersbear.github.io/bandwagon/ and add it to the Home Screen. Pair it once: on the Mac, Options >
+Open https://screenersbear.github.io/stkrs/ and add it to the Home Screen. Pair it once: on the Mac, Options >
 Make a phone key on GitHub, paste the key back, then scan the code with the phone (or open the link). After that every
 scrap goes up by itself, with nothing to tap, and the Mac has it within seconds.
 
@@ -48,7 +48,7 @@ scrap goes up by itself, with nothing to tap, and the Mac has it within seconds.
 | Folder | What it holds |
 | --- | --- |
 | `mac/` | The Swift shell: window, small form, menu bar, Control-Option-N, login item. It starts the engine and shows its page. |
-| `bin/bandwagon-engine.mjs` | Starts the engine. `--demo` uses made-up scraps and writes, opens and sends nothing (tests and screenshots). |
+| `bin/stkrs-engine.mjs` | Starts the engine. `--demo` uses made-up scraps and writes, opens and sends nothing (tests and screenshots). |
 | `engine/` | The Mac side: the notes folder, the git beat that syncs it, Mother's connected folder, the little server. |
 | `engine/logic/`, `ui/logic/` | Plain rules with no side effects: the scrap file format, sorting, what it became, merging, routes, pairing. 100% tested. |
 | `ui/` | The page, the same on the Mac and the phone. `ui/data/` talks to the engine (Mac) or to GitHub (phone). |

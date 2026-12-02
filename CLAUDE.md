@@ -1,14 +1,16 @@
-# STKRS (repo name: bandwagon)
+# STKRS
 
 Loose thoughts that grow into finished work: a Swift shell in `mac/`, a Node engine (no runtime dependencies) in
 `engine/` and `bin/`, and one page in `ui/` that runs on the Mac (through the engine) and on the phone (GitHub Pages).
 See README.md, docs/SYNC.md, docs/MOTHER.md and docs/DESIGN.md.
 
-- **Visible name: STKRS** (Starky, 2026-12-02). The app, the page, the icon and the menu bar say STKRS; the repos, the
-  notes folder `~/Documents/Bandwagon`, the engine's folder and the App Hub id stay `bandwagon` so nothing breaks.
+- **The name is STKRS everywhere** (Starky, 2026-12-02): the app, the repos (`screenersbear/stkrs`, private
+  `screenersbear/stkrs-scraps`), `~/Documents/STKRS`, `~/Library/Application Support/stkrs`, the App Hub and Mother id
+  `stkrs`. Its first name was Bandwagon: Setup moves the old folders once, and only the phone's private storage
+  (`ui/data/idb.js`) keeps that name so the scraps already on his phone stay.
 
 - **This repo is public and holds code only.** Never commit a note, a scrap, a pairing key, or the reference images.
-  His notes live in the private repo `screenersbear/bandwagon-scraps` and in `~/Documents/Bandwagon`. Test data is
+  His notes live in the private repo `screenersbear/stkrs-scraps` and in `~/Documents/STKRS`. Test data is
   made up (`engine/demo.mjs`, the unit tests).
 - One job per file, no file over 300 lines, written so a beginner can follow it.
 - Logic goes in `engine/logic/` or `ui/logic/` (pure, 100% tested). Anything that touches the Mac goes in `engine/io/`.
@@ -16,7 +18,7 @@ See README.md, docs/SYNC.md, docs/MOTHER.md and docs/DESIGN.md.
   Mother; add header fields, never rename them.
 - A shelf with `sorted_by: mother` or `you` is never moved by the rules.
 - Free tools only: no paid services, no Vercel or Netlify, no AI calls from the app.
-- `node bin/bandwagon-engine.mjs --demo --port 4380` runs the page with made-up scraps (the browser tests use it).
+- `node bin/stkrs-engine.mjs --demo --port 4380` runs the page with made-up scraps (the browser tests use it).
   Each browser gets its own made-up world, so tests never change each other's scraps.
 - Push after each finished change. Merge to main once the full checks pass. App Hub then installs it on the Mac.
 

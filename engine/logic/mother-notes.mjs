@@ -1,8 +1,8 @@
-// WHAT BANDWAGON TELLS MOTHER (her connected-apps format, shakusky-brain engine/connected.mjs): who it is, and one short
+// WHAT STKRS TELLS MOTHER (her connected-apps format, shakusky-brain engine/connected.mjs): who it is, and one short
 // lesson each time a scrap becomes something or moves on. Only the shelf and what it became, never his words: she reads
 // the words herself from the notes folder (docs/MOTHER.md). Pure.
 
-export const APP = Object.freeze({ id: 'bandwagon', name: 'STKRS',
+export const APP = Object.freeze({ id: 'stkrs', name: 'STKRS',
   blurb: 'Loose thoughts that grow into finished work: what each scrap became, by shelf.' });
 
 const shelfWords = (shelf) => (shelf ? `the ${shelf} shelf` : 'the ideas');

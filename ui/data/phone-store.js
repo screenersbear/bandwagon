@@ -1,5 +1,5 @@
 // THE PHONE VERSION'S STORE (docs/SYNC.md). A scrap is kept on the phone first (instant, works offline), then sent
-// straight to his private bandwagon-scraps repo; the Mac picks it up from there within seconds. Nothing to tap: a save
+// straight to his private stkrs-scraps repo; the Mac picks it up from there within seconds. Nothing to tap: a save
 // sends itself, and while the app is open it looks for the Mac's changes on its own. Until the phone is paired, scraps
 // simply stay on the phone and go up the moment it is.
 import { allScraps, dropScrap, getMeta, getScrap, putScrap, setMeta } from './idb.js';
@@ -8,14 +8,18 @@ import { idOfPath, pathOf, readScrap, tidy, writeScrap } from '../logic/scrap-fo
 import { mergeCopies } from '../logic/merge.mjs';
 import { newId } from '../logic/ids.mjs';
 import { nextLookMs, planPull, syncLine } from '../logic/sync-plan.mjs';
-import { readPair, validRepo, looksLikeKey } from '../logic/pair.mjs';
+import { readPair, renamedRepo, validRepo, looksLikeKey } from '../logic/pair.mjs';
 
-const PAIR = 'bandwagon-pair';
+const PAIR = 'stkrs-pair';
+const OLD_PAIR = 'bandwagon-pair'; // where a phone paired before the rename (2 December 2026) kept it
 export function readConfig() {
-  try { const c = JSON.parse(localStorage.getItem(PAIR) ?? 'null'); return c && looksLikeKey(c.key) && validRepo(c.repo) ? c : null; } catch { return null; }
+  try {
+    const c = JSON.parse(localStorage.getItem(PAIR) ?? localStorage.getItem(OLD_PAIR) ?? 'null');
+    return c && looksLikeKey(c.key) && validRepo(c.repo) ? { ...c, repo: renamedRepo(c.repo) } : null;
+  } catch { return null; }
 }
-export function saveConfig(cfg) { try { localStorage.setItem(PAIR, JSON.stringify(cfg)); } catch { /* private mode: pairing lasts this visit */ } }
-export function forgetConfig() { try { localStorage.removeItem(PAIR); } catch { /* nothing kept */ } }
+export function saveConfig(cfg) { try { localStorage.setItem(PAIR, JSON.stringify(cfg)); localStorage.removeItem(OLD_PAIR); } catch { /* private mode: pairing lasts this visit */ } }
+export function forgetConfig() { try { localStorage.removeItem(PAIR); localStorage.removeItem(OLD_PAIR); } catch { /* nothing kept */ } }
 
 // A pairing link in the address: keep the key, and take it out of the address once the app is on the home screen.
 export function pairFromAddress(loc = location, hist = history) {

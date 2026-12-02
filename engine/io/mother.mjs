@@ -1,16 +1,16 @@
-// THE TWO FILES BANDWAGON KEEPS FOR OTHERS ON THIS MAC, both outside the notes folder:
-//   Mother's connected folder: ~/Library/Application Support/shakusky-brain/connected/bandwagon/
+// THE TWO FILES STKRS KEEPS FOR OTHERS ON THIS MAC, both outside the notes folder:
+//   Mother's connected folder: ~/Library/Application Support/shakusky-brain/connected/stkrs/
 //     app.json (who it is) and notes.jsonl (one short lesson a line: what scraps became). Only written when Mother is
 //     installed on this Mac (her connected folder is there); her own pause switch decides whether she reads it.
-//   Its own status file: ~/Library/Application Support/bandwagon/status.json (counts and the last sync, for App Hub).
+//   Its own status file: ~/Library/Application Support/stkrs/status.json (counts and the last sync, for App Hub).
 import { appendFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { APP } from '../logic/mother-notes.mjs';
 
 export const SUPPORT = join(homedir(), 'Library', 'Application Support');
-export const CONNECTED = process.env.BANDWAGON_CONNECTED_DIR ?? join(SUPPORT, 'shakusky-brain', 'connected');
-export const OWN = process.env.BANDWAGON_SUPPORT_DIR ?? join(SUPPORT, 'bandwagon');
+export const CONNECTED = process.env.STKRS_CONNECTED_DIR ?? join(SUPPORT, 'shakusky-brain', 'connected');
+export const OWN = process.env.STKRS_SUPPORT_DIR ?? join(SUPPORT, 'stkrs');
 
 export function makeMother({ connected = CONNECTED, own = OWN } = {}) {
   const mine = join(connected, APP.id);

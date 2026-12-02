@@ -19,8 +19,8 @@ function ring(id) {
 // onCompact(on): the page switches its small form (the app is told too). Gives { setFull, setSmall }.
 export function makeWindowBar({ doc = document, win = window, onCompact }) {
   const root = doc.documentElement;
-  const inApp = !!win.webkit?.messageHandlers?.bandwagon;
-  const post = (message) => win.webkit?.messageHandlers?.bandwagon?.postMessage(message);
+  const inApp = !!win.webkit?.messageHandlers?.stkrs;
+  const post = (message) => win.webkit?.messageHandlers?.stkrs?.postMessage(message);
   root.classList.toggle('in-app', inApp);
   const holder = doc.getElementById('win-buttons');
   const buttons = {};
