@@ -11,7 +11,7 @@ export const RING = 'M8 1.5 A6.5 6.5 0 1 1 7.99 1.5';
 
 // What each button says (its tooltip and its name for VoiceOver), given whether the window is full screen or small.
 export function wordsFor(id, { full = false, small = false } = {}) {
-  if (id === 'close') return 'Close (Bandwagon stays in the menu bar)';
+  if (id === 'close') return 'Close (STKRS stays in the menu bar)';
   if (id === 'hide') return 'Hide';
   if (id === 'compact') return small ? 'Back to the full window' : 'Small window';
   return full ? 'Leave full screen' : 'Full screen';

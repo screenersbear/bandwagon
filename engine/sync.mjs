@@ -17,7 +17,7 @@ const SCRAPS = ':(glob)scraps/*.md';
 // onSynced(): after a beat that pulled or pushed (the app refreshes its status file then).
 export function makeGitSync({ dir, store, log = () => {}, onSynced = () => {}, git = realGit, now = () => new Date() }) {
   const state = { lastPull: null, lastPush: null, lastLook: null, error: '', quiet: 0, busy: false };
-  const who = ['-c', 'user.name=Bandwagon on the Mac', '-c', 'user.email=bandwagon@users.noreply.github.com'];
+  const who = ['-c', 'user.name=STKRS on the Mac', '-c', 'user.email=bandwagon@users.noreply.github.com'];
 
   async function commitHere() {
     const status = await git(dir, ['status', '--porcelain', '--', SCRAPS]);

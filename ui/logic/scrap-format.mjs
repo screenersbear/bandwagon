@@ -13,17 +13,22 @@
 //   became: video, newsletter   what it turned into
 //   became_note: Dec reel
 //   from: phone                 phone, mac or keep
+//   sticker: pill               its shape (ui/logic/stickers.mjs), or empty: chosen for it
+//   color: yellow               its colour, or empty
+//   edge: white                 its cut: white, dark, both or none, or empty
 //   ---
 //   His words.
 //
 // Mother, Claude or any other tool may read these files and may change shelf and sorted_by (see docs/MOTHER.md).
+
+import { isColor, isEdge, isShape } from './stickers.mjs';
 
 export const KINDS = ['note', 'list', 'page'];
 export const SORTERS = ['app', 'mother', 'you'];
 export const FROMS = ['phone', 'mac', 'keep'];
 export const FOLDER = 'scraps';
 const ID = /^[0-9]{8}-[0-9]{6}-[a-z0-9]{4}$/;
-const ORDER = ['id', 'made', 'changed', 'kind', 'shelf', 'sorted_by', 'pinned', 'moved_on', 'became', 'became_note', 'from'];
+const ORDER = ['id', 'made', 'changed', 'kind', 'shelf', 'sorted_by', 'pinned', 'moved_on', 'became', 'became_note', 'from', 'sticker', 'color', 'edge'];
 
 export const isId = (id) => typeof id === 'string' && ID.test(id);
 export const pathOf = (id) => `${FOLDER}/${id}.md`;
@@ -54,6 +59,9 @@ export function tidy(raw) {
     became: [...new Set((Array.isArray(raw.became) ? raw.became : listOf(raw.became)).map((w) => one(w).toLowerCase()).filter(Boolean))].slice(0, 8),
     becameNote: one(raw.becameNote).slice(0, 200),
     from: pick(raw.from, FROMS, 'mac'),
+    sticker: isShape(raw.sticker) ? raw.sticker : '',
+    color: isColor(raw.color) ? raw.color : '',
+    edge: isEdge(raw.edge) ? raw.edge : '',
     text: String(raw.text ?? '').replace(/\r\n?/g, '\n'),
   };
 }
@@ -63,7 +71,8 @@ export function writeScrap(raw) {
   const s = tidy(raw);
   if (!s) throw new Error('A scrap needs an id.');
   const values = { id: s.id, made: s.made, changed: s.changed, kind: s.kind, shelf: s.shelf, sorted_by: s.sortedBy,
-    pinned: String(s.pinned), moved_on: s.movedOn, became: s.became.join(', '), became_note: s.becameNote, from: s.from };
+    pinned: String(s.pinned), moved_on: s.movedOn, became: s.became.join(', '), became_note: s.becameNote, from: s.from,
+    sticker: s.sticker, color: s.color, edge: s.edge };
   const head = ORDER.map((key) => (values[key] ? `${key}: ${values[key]}` : `${key}:`)).join('\n');
   return `---\n${head}\n---\n${s.text}${s.text.endsWith('\n') || !s.text ? '' : '\n'}`;
 }
@@ -82,5 +91,5 @@ export function readScrap(text, idFromName = null) {
   const body = m[2].endsWith('\n') ? m[2].slice(0, -1) : m[2];
   return tidy({ id: head.id || idFromName, made: head.made, changed: head.changed, kind: head.kind, shelf: head.shelf,
     sortedBy: head.sorted_by, pinned: head.pinned === 'true', movedOn: head.moved_on, became: head.became,
-    becameNote: head.became_note, from: head.from, text: body });
+    becameNote: head.became_note, from: head.from, sticker: head.sticker, color: head.color, edge: head.edge, text: body });
 }

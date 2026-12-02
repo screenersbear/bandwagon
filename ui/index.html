@@ -1,22 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-wall="paint" data-texture="halftone">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#313D45">
+  <meta name="theme-color" content="#1B1B1B">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Bandwagon">
-  <meta name="description" content="Loose thoughts that grow into finished work.">
-  <title>Bandwagon</title>
+  <meta name="apple-mobile-web-app-title" content="STKRS">
+  <meta name="description" content="Loose thoughts stuck on a wall, growing into finished work.">
+  <title>STKRS</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/frame.css">
   <link rel="stylesheet" href="styles/capture.css">
-  <link rel="stylesheet" href="styles/van.css">
+  <link rel="stylesheet" href="styles/stickers.css">
+  <link rel="stylesheet" href="styles/walls.css">
+  <link rel="stylesheet" href="styles/wall.css">
   <link rel="stylesheet" href="styles/scrap.css">
   <link rel="stylesheet" href="styles/routes.css">
   <link rel="stylesheet" href="styles/settings.css">
@@ -25,9 +27,9 @@
   <div class="win-frame" aria-hidden="true"></div>
   <header class="win-bar">
     <div class="win-buttons" id="win-buttons"></div>
-    <h1 class="wordmark" id="wordmark"><span class="visually-hidden">Bandwagon</span></h1>
+    <h1 class="wordmark" id="wordmark"><span class="visually-hidden">STKRS</span></h1>
     <nav class="tabs" aria-label="Views">
-      <button type="button" class="tab" data-view="van" aria-current="page">The van</button>
+      <button type="button" class="tab" data-view="wall" aria-current="page">The wall</button>
       <button type="button" class="tab" data-view="routes">Routes</button>
     </nav>
     <div class="bar-end">
@@ -47,7 +49,7 @@
       <label class="visually-hidden" for="find-text">Find</label>
       <input id="find-text" type="search" placeholder="Find a scrap, a shelf, what it became" enterkeyhint="search">
     </div>
-    <section class="view van" id="view-van" aria-label="The van: every loose scrap, sorted"></section>
+    <section class="view wall" id="view-wall" aria-label="The wall: every loose scrap, stuck up by shelf"></section>
     <section class="view routes" id="view-routes" aria-label="Routes: what your scraps became" hidden></section>
   </main>
   <div id="sheet-root"></div>

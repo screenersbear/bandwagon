@@ -1,13 +1,21 @@
-# Bandwagon
+# STKRS
 
-One place for loose thoughts. A scrap starts as a sticky note (a line, a list, a pin) and can grow into a full page.
+(The repo, the notes repo and the notes folder keep their first name, Bandwagon; everything he sees is STKRS.)
+
+One place for loose thoughts. A scrap starts as a sticker on a wall (a line, a list, a pin) and can grow into a full page.
 It sorts itself onto a shelf, remembers what it turned into (a shoot, a video, a newsletter, a client job), and gets
 checked off once it has moved on. It replaces Google Keep and OneNote for loose ideas.
 
-- **The van.** Every loose scrap, on benches by shelf: Clients & calls, Shoots & looks, Video, Writing, Apps,
-  Lists & errands, Ideas. Pinned scraps sit up front. Type in the jot box and press Return: it is kept and sorted.
+- **The wall.** Every loose scrap is a sticker, stuck up under its shelf's strip of label-maker tape: Clients & calls,
+  Shoots & looks, Video, Writing, Apps, Lists & errands, Ideas. Pinned scraps sit up front with tape across the top.
+  Type in the jot box and press Return: it is kept and sorted.
+- **Stickers.** Each scrap picks its own sticker (a line is a pill, a list a ticket, a page a badge, coloured by its
+  shelf), and he can restick it: six shapes that grow with the words (pill, label, oval, ticket, cloud, badge), twelve
+  print colours, and an edge (white die-cut, dark line, both, or none). The picks are saved in the scrap's header.
+- **Walls and print.** Settings picks the wall (painted wall, locker, notebook, corkboard, cardboard, concrete) and the
+  print texture on the stickers (halftone, paper grain, smooth), per device.
 - **A scrap.** Opens as a sheet. Write, tick a list, pin it, grow it into a page (with a reading view), move it to
-  another shelf, say what it became, check it off, or throw it away (press twice).
+  another shelf, restick it, say what it became, check it off, or throw it away (press twice).
 - **Routes.** Bands run from each shelf to what its scraps became, and the scraps checked off are listed under them.
 - **Sorting.** Plain word rules (`ui/logic/sort.mjs`), no AI. A shelf picked by you or by Mother is never moved again.
 - **Google Keep.** Settings (Mac or phone) takes a Google Takeout Keep folder and brings every note in, once.
@@ -24,10 +32,10 @@ Double-click `Setup.command` (App Hub runs it by itself after every merged chang
 
 1. Makes `~/Documents/Bandwagon` a private copy of `bandwagon-scraps` (any scraps already there are kept and joined).
 2. Copies the engine and the screens to `~/Library/Application Support/bandwagon/app`.
-3. Builds `/Applications/Bandwagon.app`, only when the Swift shell changed, signed with this Mac's own certificate.
-4. Opens Bandwagon.
+3. Builds `/Applications/STKRS.app` (and takes away the old `Bandwagon.app`), only when the Swift shell changed, signed with this Mac's own certificate.
+4. Opens STKRS.
 
-Control-Option-N from any app brings up the jot box. Closing the window leaves Bandwagon in the menu bar (it opens at
+Control-Option-N from any app brings up the jot box. Closing the window leaves STKRS in the menu bar (it opens at
 login and keeps syncing). You need the Command Line Tools (`swiftc`), Node 22 or newer, git, and `gh` signed in.
 
 ## On the phone

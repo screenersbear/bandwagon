@@ -1,4 +1,4 @@
-// Bandwagon, the Mac app: a window with the van (every loose scrap, sorted), a menu bar icon that is always there, and
+// STKRS, the Mac app: a window with the wall (every loose scrap, stuck up by shelf), a menu bar icon that is always there, and
 // Control-Option-N from any app to jot. Closing the window keeps it running in the menu bar, so the phone's scraps keep
 // arriving; quitting is only from the menu bar. Built by Setup.command with swiftc (no Xcode project).
 import AppKit
@@ -45,7 +45,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func makeWindow() {
         window = MainWindow(size: NSSize(width: 1180, height: 820))
-        window.title = "Bandwagon"
+        window.title = "STKRS"
         window.minSize = NSSize(width: 340, height: 380)
         window.isReleasedWhenClosed = false
         window.delegate = self
@@ -103,7 +103,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func applicationWillTerminate(_ note: Notification) { engine.stop() }
 
     // Quitting is only from the menu bar. Cmd-Q, the Dock and other apps asking close the window instead; a restart,
-    // shut down or log out still quits, and so does Setup when it updates Bandwagon (it stops the app directly).
+    // shut down or log out still quits, and so does Setup when it updates STKRS (it stops the app directly).
     func applicationShouldTerminate(_ app: NSApplication) -> NSApplication.TerminateReply {
         if MenuBar.quitting || AppDelegate.poweringOff { return .terminateNow }
         noteQuitAsk()
@@ -112,7 +112,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
     static var poweringOff = false
 
-    // Who asked Bandwagon to quit (another program's Apple Event, or Cmd-Q), kept in logs/quit-asks.log.
+    // Who asked STKRS to quit (another program's Apple Event, or Cmd-Q), kept in logs/quit-asks.log.
     func noteQuitAsk() {
         let pid = NSAppleEventManager.shared().currentAppleEvent?.attributeDescriptor(forKeyword: keySenderPIDAttr)?.int32Value ?? 0
         let who = pid > 0 ? (NSRunningApplication(processIdentifier: pid)?.localizedName ?? "process \(pid)") : "this app (Cmd-Q)"
@@ -124,8 +124,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func missing() {
         let alert = NSAlert()
-        alert.messageText = "Bandwagon needs Node and its engine"
-        alert.informativeText = "Double-click Setup in the bandwagon folder (or let App Hub install it), then open Bandwagon again."
+        alert.messageText = "STKRS needs Node and its engine"
+        alert.informativeText = "Double-click Setup in the bandwagon folder (or let App Hub install it), then open STKRS again."
         alert.runModal()
         NSApp.terminate(nil)
     }
@@ -135,7 +135,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let appItem = NSMenuItem()
         main.addItem(appItem)
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "Close Window (Bandwagon stays in the menu bar)", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Close Window (STKRS stays in the menu bar)", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
         let editItem = NSMenuItem()
         main.addItem(editItem)

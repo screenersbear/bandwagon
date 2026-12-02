@@ -13,3 +13,9 @@
 .field-error { color: var(--red); font-weight: 700; }
 .file-btn { position: relative; overflow: hidden; }
 .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+/* The wall picks: a small square of each wall, and the print texture as plain choices. */
+.walls { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin: 10px 0 14px; }
+.wall-pick { display: flex; flex-direction: column; gap: 6px; align-items: stretch; font-size: 13px; text-align: left; padding: 4px; border-radius: 12px; }
+.wall-pick .wall-swatch { height: 64px; border-radius: 8px; border: 1.5px solid rgba(0, 0, 0, .2); }
+.wall-pick[aria-pressed="true"] { background: var(--ink); color: var(--paper); font-weight: 700; }

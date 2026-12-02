@@ -1,4 +1,4 @@
-// Bandwagon starts here. On the Mac the page is served by the engine (bin/bandwagon-engine.mjs) and keeps the notes
+// STKRS starts here. On the Mac the page is served by the engine (bin/bandwagon-engine.mjs) and keeps the notes
 // folder through it; anywhere else (the phone, from GitHub Pages) it keeps scraps on the phone and syncs them with the
 // private repo. Same screens either way.
 import { makeEngineStore } from './data/engine-store.js';
@@ -8,7 +8,7 @@ import { wireCapture } from './components/capture.js';
 import { drawWordmark } from './components/wordmark.js';
 import { toast } from './components/toast.js';
 import { sheetOpen } from './components/sheet.js';
-import { renderVan } from './pages/van.js';
+import { renderWall } from './pages/wall.js';
 import { renderRoutes } from './pages/routes.js';
 import { openScrap } from './pages/scrap.js';
 import { openSettings } from './pages/settings.js';
@@ -16,12 +16,14 @@ import { newId, newScrap } from './logic/ids.mjs';
 import { toggleItem } from './logic/words.mjs';
 import { fromKeepFiles } from './logic/keep-import.mjs';
 import { ringIcon } from './logic/icons.mjs';
+import { applyLook, loadLook } from './data/look-store.js';
 
 const params = new URLSearchParams(location.search);
 const local = ['127.0.0.1', 'localhost'].includes(location.hostname) && !params.has('phone');
 const root = document.documentElement;
-const state = { scraps: [], view: 'van', query: '', store: null, mode: 'phone' };
+const state = { scraps: [], view: 'wall', query: '', store: null, mode: 'phone' };
 const $ = (id) => document.getElementById(id);
+applyLook(loadLook());
 
 async function pickStore() {
   if (local) {
@@ -35,11 +37,11 @@ async function pickStore() {
 
 function render() {
   root.dataset.view = state.view;
-  $('view-van').hidden = state.view !== 'van';
+  $('view-wall').hidden = state.view !== 'wall';
   $('view-routes').hidden = state.view !== 'routes';
   for (const tab of document.querySelectorAll('.tab')) tab.setAttribute('aria-current', tab.dataset.view === state.view ? 'page' : 'false');
-  if (state.view === 'van') {
-    renderVan($('view-van'), { scraps: state.scraps, query: state.query, paired: state.mode !== 'phone' || state.store.paired(),
+  if (state.view === 'wall') {
+    renderWall($('view-wall'), { scraps: state.scraps, query: state.query, paired: state.mode !== 'phone' || state.store.paired(),
       onOpen: open, onTick: tick, onPair: settings });
   } else {
     renderRoutes($('view-routes'), state.scraps, open);
@@ -108,7 +110,7 @@ async function start() {
   if (state.mode !== 'phone') {
     const bar = makeWindowBar({ onCompact: (on) => { bar.setSmall(on); bar.post({ compact: on }); toast(on ? 'Small window.' : 'Full window.'); } });
     window.bwCompact = (on) => bar.setSmall(on);
-    window.bwCapture = () => { state.view = 'van'; render(); capture.focus(); };
+    window.bwCapture = () => { state.view = 'wall'; render(); capture.focus(); };
   } else if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
@@ -124,7 +126,7 @@ async function start() {
     $('search-btn').setAttribute('aria-expanded', String(!find.hidden));
     if (find.hidden) { state.query = ''; $('find-text').value = ''; render(); } else $('find-text').focus();
   });
-  $('find-text').addEventListener('input', (event) => { state.query = event.target.value; state.view = 'van'; render(); });
+  $('find-text').addEventListener('input', (event) => { state.query = event.target.value; state.view = 'wall'; render(); });
   $('settings-btn').addEventListener('click', settings);
   document.addEventListener('keydown', (event) => {
     if ((event.metaKey || event.ctrlKey) && event.key === 'f') { event.preventDefault(); if ($('find').hidden) $('search-btn').click(); else $('find-text').focus(); }

@@ -1,7 +1,7 @@
 // The exact markup of every screen part, pinned. A change to any of it shows up here as a diff to look at and accept
 // on purpose (npx vitest run -u), so no word, class or icon changes by accident. Made-up scraps only.
 import { describe, expect, it } from 'vitest';
-import { cardHtml, vanHtml } from '../../ui/logic/van-html.mjs';
+import { cardHtml, wallHtml } from '../../ui/logic/wall-html.mjs';
 import { routesHtml } from '../../ui/logic/routes-html.mjs';
 import { scrapHtml } from '../../ui/logic/scrap-html.mjs';
 import { macSettingsHtml, phoneSettingsHtml } from '../../ui/logic/settings-html.mjs';
@@ -18,13 +18,14 @@ const LIST = [
   mk(3, { kind: 'page', shelf: 'Writing', text: `# Manifesto\n${'word '.repeat(200)}`, became: ['newsletter'] }),
   mk(4, { shelf: 'Shoots & looks', became: ['shoot', 'zine'], movedOn: '2026-12-02T12:00:00.000Z', from: 'keep' }),
   mk(5, { shelf: 'Clients & calls', became: ['client job'] }),
+  mk(6, { shelf: 'Zines', text: 'Short line', sticker: 'oval', color: 'lime', edge: 'both' }),
 ];
 
 describe('pinned markup', () => {
-  it('cards and the van', () => {
+  it('stickers and the wall', () => {
     expect(LIST.map((s) => cardHtml(s, NOW))).toMatchSnapshot();
-    expect(vanHtml(LIST, { now: NOW, paired: true })).toMatchSnapshot();
-    expect(vanHtml(LIST, { now: NOW, paired: false, searching: true })).toMatchSnapshot();
+    expect(wallHtml(LIST, { now: NOW, paired: true })).toMatchSnapshot();
+    expect(wallHtml(LIST, { now: NOW, paired: false, searching: true })).toMatchSnapshot();
   });
   it('routes', () => {
     expect(routesHtml(LIST, NOW)).toMatchSnapshot();
@@ -34,10 +35,11 @@ describe('pinned markup', () => {
       expect(scrapHtml(s)).toMatchSnapshot();
       expect(scrapHtml(s, { open: 'shelf', reading: true, armed: true })).toMatchSnapshot();
       expect(scrapHtml(s, { open: 'became' })).toMatchSnapshot();
+      expect(scrapHtml(s, { open: 'sticker' })).toMatchSnapshot();
     }
   });
   it('settings', () => {
-    expect(macSettingsHtml({ folder: '/Users/x/Documents/Bandwagon', mother: true, line: 'Synced just now.' })).toMatchSnapshot();
+    expect(macSettingsHtml({ folder: '/Users/x/Documents/Bandwagon', mother: true, line: 'Synced just now.', look: { wall: 'notebook', texture: 'none' } })).toMatchSnapshot();
     expect(macSettingsHtml({ folder: '/x', mother: false, line: '', pairLink: 'https://l', qr: '<svg></svg>', pairError: '' })).toMatchSnapshot();
     expect(phoneSettingsHtml({ paired: false, standalone: false, line: '' })).toMatchSnapshot();
     expect(phoneSettingsHtml({ paired: true, standalone: true, line: 'Synced.' })).toMatchSnapshot();

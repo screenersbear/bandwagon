@@ -1,4 +1,4 @@
-// Starts Bandwagon's engine (bin/bandwagon-engine.mjs, run with Node, on this Mac only) and keeps it running: if it ever stops
+// Starts STKRS' engine (bin/bandwagon-engine.mjs, run with Node, on this Mac only) and keeps it running: if it ever stops
 // by itself it is started again a few seconds later, so the window never stays empty.
 import Foundation
 

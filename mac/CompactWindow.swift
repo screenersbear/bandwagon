@@ -26,7 +26,7 @@ final class CompactMode: NSObject, NSWindowDelegate {
     private func make() -> CompactWindow {
         let made = CompactWindow(contentRect: NSRect(origin: .zero, size: CompactMode.size),
                                  styleMask: [.borderless, .resizable, .nonactivatingPanel], backing: .buffered, defer: false)
-        made.title = "Bandwagon"
+        made.title = "STKRS"
         made.isOpaque = false
         made.backgroundColor = .clear
         made.hasShadow = true

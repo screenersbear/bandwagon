@@ -34,4 +34,4 @@ export function readPair(hash) {
 export const masked = (key) => (looksLikeKey(key) ? `${key.slice(0, 13)}…${key.slice(-4)}` : '');
 
 // GitHub's page for a new key, filled in as far as GitHub allows (he still picks the one repo and presses Generate).
-export const NEW_KEY_URL = 'https://github.com/settings/personal-access-tokens/new?name=Bandwagon%20phone&description=Lets%20the%20Bandwagon%20phone%20app%20read%20and%20write%20bandwagon-scraps%20only&target_name=screenersbear&expires_in=none&contents=write';
+export const NEW_KEY_URL = 'https://github.com/settings/personal-access-tokens/new?name=STKRS%20phone&description=Lets%20the%20STKRS%20phone%20app%20read%20and%20write%20bandwagon-scraps%20only&target_name=screenersbear&expires_in=none&contents=write';

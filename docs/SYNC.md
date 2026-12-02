@@ -20,7 +20,7 @@ served from a public repo and the notes stay private.
 
 The phone needs a key that can reach only the notes repo:
 
-1. Mac > Settings > **Make a phone key on GitHub** opens GitHub's fine-grained token page, filled in: name "Bandwagon
+1. Mac > Settings > **Make a phone key on GitHub** opens GitHub's fine-grained token page, filled in: name "STKRS
    phone", only `bandwagon-scraps`, Contents read and write, no expiry. He presses Generate and copies it.
 2. He pastes it into Settings. The engine checks it against GitHub (the repo must be private and the key must be able
    to write) and shows a code and a link. The key is never stored on the Mac.

@@ -1,19 +1,28 @@
-# How Bandwagon looks
+# How STKRS looks
 
-Read with `Claude/taste.md` and `Claude/taste-references.md` in Drive, and the four pictures in
-`Claude/loose-thoughts-refs` (they stay in Drive; none are copied here).
+Starky's pick, 2026-12-02, from eight sticker references (a Miffy oval stamp, a die-cut logo sheet, yellow halftone
+pills, Risograph cards, football stickers, pill tape, a scalloped white die-cut with a dark line, letter stickers). The
+pictures stay with him; none are copied here.
 
-- **Stripe bands are the graphic language.** Three tape stripes (mustard, orange, red) from the 70s van, used on the
-  shelf benches, the active tab, the porthole count, card edges and the wordmark. On Routes they become Olivetti-style
-  bands that run level from a shelf and bend at 45 degrees into what the scrap became.
-- **Pictograms in black circles** (bold white marks, `ui/logic/icons.mjs`) name a scrap's kind (note, list, page, pin)
-  and what it became (shoot, video, newsletter, post, client job, app change, page).
-- **Palette**: paper `#FAFAF7`, ink `#313D45`, orange `#EE8A3C`, aqua `#7CC5BB`, mustard `#E9B23B`, red `#C9452E`,
-  cream `#F3E6C8`, brown `#7A4E2D`. No blue with pink, and never magenta next to aqua or blue.
-- **Type**: Helvetica for everything (the Olivetti side); the wordmark is outlined Letraset-style stripe lettering
-  drawn in SVG.
-- **The van interior** for the open spaces: a cream floor with a light shag texture (a tiny inline SVG, no images),
-  a porthole holding the count of loose scraps, shelves as benches.
-- **Inspired, not costume.** Clean and fast on the phone: no big images, the whole page is a few small files.
-- **Windowed on the Mac**: the app draws its own ink bar with four ring buttons and a thin ink edge (taste.md). The
-  phone gets the bar only.
+- **Every scrap is a sticker on a wall.** Shape, colour and edge live in `ui/logic/stickers.mjs` and are saved in the
+  scrap's header (`sticker`, `color`, `edge`); anything he leaves alone is chosen from the shelf (colour) and kind
+  (shape). `ui/styles/stickers.css` draws them in three layers: the tilt, the cut, the printed face.
+- **Shapes are soft and grow with the words**: pill, label, oval, ticket (a notch each side, a perforation), cloud (a
+  scalloped edge of even bumps at any size), badge (a dashed stamp line inside). Nothing as dramatic as the references,
+  so text always fits.
+- **Edges**: a thick white die-cut, a thin dark line, both, or none, drawn as hard outlines that follow any shape.
+  Never a blur or a glow; one hairline lift under each sticker.
+- **Print**: flat inks (yellow `#F2C230`, tomato `#E8432B`, orange, pink, lime, green, cobalt `#2343C4`, sky, brown,
+  cream, white, black). Halftone dots gather toward one corner, or paper grain, or smooth: his pick per device.
+- **Walls** (`ui/styles/walls.css`), his pick per device: painted wall (the default), locker, notebook, corkboard,
+  cardboard, concrete. All CSS gradients plus one tiny inline noise picture; no image files.
+- **Shelves** are strips of label-maker tape in the shelf's colour, raised letters, zigzag ends. The count of loose
+  scraps is a round tomato sticker. Pinned scraps get a piece of masking tape across the top.
+- **Type**: a heavy rounded face (the Mac's own rounded system font) for anything printed on a sticker; Helvetica for
+  reading. No font files are downloaded.
+- **Chrome**: a black bar, the STKRS wordmark as a yellow pill sticker stuck on at a slant. The open scrap and Settings
+  are warm white paper. Routes keeps its Olivetti bands in the sticker inks.
+- **Icon**: three stickers stuck on each other (cobalt scalloped badge, yellow pill, tomato dot) on black, the same
+  drawing in `ui/icon.svg` and `mac/Glyph.swift`. The menu bar shows the pill with the dot.
+- **Windowed on the Mac**: the app draws its own black bar with four ring buttons and a thin edge (taste.md). The phone
+  gets the bar only.

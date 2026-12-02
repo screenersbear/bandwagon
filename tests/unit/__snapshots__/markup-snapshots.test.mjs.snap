@@ -252,107 +252,6 @@ exports[`pinned geometry > routes going down, up and level, from several shelves
 
 exports[`pinned markup > a long page 1`] = `"<h2>A</h2><h3>B</h3><h4>C</h4><p>text <strong>bold</strong> <em>it</em> <a href="https://x.y" target="_blank" rel="noopener">l</a></p><ul><li class="todo">a</li><li class="done">b</li><li>c</li></ul><ol><li>one</li><li>two</li></ol><p>end</p>"`;
 
-exports[`pinned markup > cards and the van 1`] = `
-[
-  "<article class="card" data-shelf="Pinned" data-id="20261202-140001-aaaa" tabindex="0" role="button" aria-label="Open: Reel 1">
-    <div class="card-top"><h4 class="card-title">Reel 1</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Pinned"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M9 5.5h6l-1 4.5 2.5 2.5h-9L10 10z" fill="#FAFAF7"/><path d="M12 12.5v6" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg></div>
-    <p class="card-rest">more words</p>
-    
-    <div class="card-foot">1 h ago · from your phone</div>
-  </article>",
-  "<article class="card" data-shelf="Lists &amp; errands" data-id="20261202-140002-aaaa" tabindex="0" role="button" aria-label="Open: Gaffer tape">
-    <div class="card-top"><h4 class="card-title">Gaffer tape</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="List"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><circle cx="7.6" cy="8" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="12" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="16" r="1.4" fill="#FAFAF7"/><path d="M10.5 8h6.5M10.5 12h6.5M10.5 16h6.5" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg></div>
-    
-    <ul class="items"><li class=""><button type="button" class="tick" data-tick="1" aria-pressed="false" aria-label="Tick black"></button><span>black</span></li><li class="done"><button type="button" class="tick" data-tick="2" aria-pressed="true" aria-label="Untick white"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>white</span></li></ul>
-    <div class="card-foot">1 of 2 · 1 h ago</div>
-  </article>",
-  "<article class="card" data-shelf="Writing" data-id="20261202-140003-aaaa" tabindex="0" role="button" aria-label="Open: Manifesto">
-    <div class="card-top"><h4 class="card-title">Manifesto</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Page"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-    <p class="card-rest">word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word…</p>
-    
-    <div class="card-foot">Became a newsletter · 1 h ago</div>
-  </article>",
-  "<article class="card" data-shelf="Shoots &amp; looks" data-id="20261202-140004-aaaa" tabindex="0" role="button" aria-label="Open: Reel 4">
-    <div class="card-top"><h4 class="card-title">Reel 4</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Note"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg></div>
-    <p class="card-rest">more words</p>
-    
-    <div class="card-foot">Became a shoot and zine · 1 h ago</div>
-  </article>",
-  "<article class="card" data-shelf="Clients &amp; calls" data-id="20261202-140005-aaaa" tabindex="0" role="button" aria-label="Open: Reel 5">
-    <div class="card-top"><h4 class="card-title">Reel 5</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Note"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg></div>
-    <p class="card-rest">more words</p>
-    
-    <div class="card-foot">Became a client job · 1 h ago</div>
-  </article>",
-]
-`;
-
-exports[`pinned markup > cards and the van 2`] = `
-"<div class="porthole"><div class="porthole-ring" aria-hidden="true"><span class="porthole-count">4</span></div>
-    <div class="porthole-words"><h2>4 loose scraps</h2><p>Sorted onto shelves for you. Open one to grow it, pin it, or say what it became.</p></div></div><section class="bench" data-shelf="Pinned" aria-label="Pinned">
-    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Pinned</h3><span class="count">1</span></div>
-    <div class="cards"><article class="card" data-shelf="Pinned" data-id="20261202-140001-aaaa" tabindex="0" role="button" aria-label="Open: Reel 1">
-    <div class="card-top"><h4 class="card-title">Reel 1</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Pinned"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M9 5.5h6l-1 4.5 2.5 2.5h-9L10 10z" fill="#FAFAF7"/><path d="M12 12.5v6" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg></div>
-    <p class="card-rest">more words</p>
-    
-    <div class="card-foot">1 h ago · from your phone</div>
-  </article></div></section><section class="bench" data-shelf="Clients &amp; calls" aria-label="Clients &amp; calls">
-    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Clients &amp; calls</h3><span class="count">1</span></div>
-    <div class="cards"><article class="card" data-shelf="Clients &amp; calls" data-id="20261202-140005-aaaa" tabindex="0" role="button" aria-label="Open: Reel 5">
-    <div class="card-top"><h4 class="card-title">Reel 5</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Note"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg></div>
-    <p class="card-rest">more words</p>
-    
-    <div class="card-foot">Became a client job · 1 h ago</div>
-  </article></div></section><section class="bench" data-shelf="Writing" aria-label="Writing">
-    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Writing</h3><span class="count">1</span></div>
-    <div class="cards"><article class="card" data-shelf="Writing" data-id="20261202-140003-aaaa" tabindex="0" role="button" aria-label="Open: Manifesto">
-    <div class="card-top"><h4 class="card-title">Manifesto</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Page"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-    <p class="card-rest">word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word…</p>
-    
-    <div class="card-foot">Became a newsletter · 1 h ago</div>
-  </article></div></section><section class="bench" data-shelf="Lists &amp; errands" aria-label="Lists &amp; errands">
-    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Lists &amp; errands</h3><span class="count">1</span></div>
-    <div class="cards"><article class="card" data-shelf="Lists &amp; errands" data-id="20261202-140002-aaaa" tabindex="0" role="button" aria-label="Open: Gaffer tape">
-    <div class="card-top"><h4 class="card-title">Gaffer tape</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="List"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><circle cx="7.6" cy="8" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="12" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="16" r="1.4" fill="#FAFAF7"/><path d="M10.5 8h6.5M10.5 12h6.5M10.5 16h6.5" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg></div>
-    
-    <ul class="items"><li class=""><button type="button" class="tick" data-tick="1" aria-pressed="false" aria-label="Tick black"></button><span>black</span></li><li class="done"><button type="button" class="tick" data-tick="2" aria-pressed="true" aria-label="Untick white"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>white</span></li></ul>
-    <div class="card-foot">1 of 2 · 1 h ago</div>
-  </article></div></section>"
-`;
-
-exports[`pinned markup > cards and the van 3`] = `
-"<div class="paired-note"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8.5" y="5" width="7" height="14" rx="1.6" fill="#FAFAF7"/><circle cx="12" cy="16.6" r=".9" fill="#313D45"/></svg><span>These scraps are only on this phone. Pair it with Bandwagon on your Mac and they go there by themselves.</span><button type="button" data-pair>Pair</button></div><div class="porthole"><div class="porthole-ring" aria-hidden="true"><span class="porthole-count">4</span></div>
-    <div class="porthole-words"><h2>4 loose scraps</h2><p>Matching what you typed.</p></div></div><section class="bench" data-shelf="Pinned" aria-label="Pinned">
-    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Pinned</h3><span class="count">1</span></div>
-    <div class="cards"><article class="card" data-shelf="Pinned" data-id="20261202-140001-aaaa" tabindex="0" role="button" aria-label="Open: Reel 1">
-    <div class="card-top"><h4 class="card-title">Reel 1</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Pinned"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M9 5.5h6l-1 4.5 2.5 2.5h-9L10 10z" fill="#FAFAF7"/><path d="M12 12.5v6" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg></div>
-    <p class="card-rest">more words</p>
-    
-    <div class="card-foot">1 h ago · from your phone</div>
-  </article></div></section><section class="bench" data-shelf="Clients &amp; calls" aria-label="Clients &amp; calls">
-    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Clients &amp; calls</h3><span class="count">1</span></div>
-    <div class="cards"><article class="card" data-shelf="Clients &amp; calls" data-id="20261202-140005-aaaa" tabindex="0" role="button" aria-label="Open: Reel 5">
-    <div class="card-top"><h4 class="card-title">Reel 5</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Note"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg></div>
-    <p class="card-rest">more words</p>
-    
-    <div class="card-foot">Became a client job · 1 h ago</div>
-  </article></div></section><section class="bench" data-shelf="Writing" aria-label="Writing">
-    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Writing</h3><span class="count">1</span></div>
-    <div class="cards"><article class="card" data-shelf="Writing" data-id="20261202-140003-aaaa" tabindex="0" role="button" aria-label="Open: Manifesto">
-    <div class="card-top"><h4 class="card-title">Manifesto</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Page"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-    <p class="card-rest">word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word…</p>
-    
-    <div class="card-foot">Became a newsletter · 1 h ago</div>
-  </article></div></section><section class="bench" data-shelf="Lists &amp; errands" aria-label="Lists &amp; errands">
-    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Lists &amp; errands</h3><span class="count">1</span></div>
-    <div class="cards"><article class="card" data-shelf="Lists &amp; errands" data-id="20261202-140002-aaaa" tabindex="0" role="button" aria-label="Open: Gaffer tape">
-    <div class="card-top"><h4 class="card-title">Gaffer tape</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="List"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><circle cx="7.6" cy="8" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="12" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="16" r="1.4" fill="#FAFAF7"/><path d="M10.5 8h6.5M10.5 12h6.5M10.5 16h6.5" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg></div>
-    
-    <ul class="items"><li class=""><button type="button" class="tick" data-tick="1" aria-pressed="false" aria-label="Tick black"></button><span>black</span></li><li class="done"><button type="button" class="tick" data-tick="2" aria-pressed="true" aria-label="Untick white"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>white</span></li></ul>
-    <div class="card-foot">1 of 2 · 1 h ago</div>
-  </article></div></section>"
-`;
-
 exports[`pinned markup > every pictogram and ring icon 1`] = `
 {
   "app change": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8" y="5" width="8" height="14" rx="1.6" fill="#FAFAF7"/><path d="M10.5 9.5l-1.3 1.5 1.3 1.5M13.5 9.5l1.3 1.5-1.3 1.5" stroke="#313D45" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>",
@@ -392,7 +291,7 @@ exports[`pinned markup > every pictogram and ring icon 2`] = `
 
 exports[`pinned markup > one scrap, every row open 1`] = `
 "<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
     <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
     <span class="spacer"></span>
     
@@ -400,6 +299,7 @@ exports[`pinned markup > one scrap, every row open 1`] = `
   </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
     <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 1
 more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">Cobalt label, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Video<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
     
     <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
@@ -414,7 +314,7 @@ more words</textarea><div class="rows">
 
 exports[`pinned markup > one scrap, every row open 2`] = `
 "<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
     <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
     <span class="spacer"></span>
     
@@ -422,6 +322,7 @@ exports[`pinned markup > one scrap, every row open 2`] = `
   </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
     <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 1
 more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">Cobalt label, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="true"><span class="label">Shelf</span><span class="now">Video<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
     <div class="row-panel"><div class="choices"><button type="button" class="choice plain" data-shelf="Clients &amp; calls" aria-pressed="false">Clients &amp; calls</button><button type="button" class="choice plain" data-shelf="Shoots &amp; looks" aria-pressed="false">Shoots &amp; looks</button><button type="button" class="choice plain" data-shelf="Video" aria-pressed="true">Video</button><button type="button" class="choice plain" data-shelf="Writing" aria-pressed="false">Writing</button><button type="button" class="choice plain" data-shelf="Apps" aria-pressed="false">Apps</button><button type="button" class="choice plain" data-shelf="Lists &amp; errands" aria-pressed="false">Lists &amp; errands</button><button type="button" class="choice plain" data-shelf="Ideas" aria-pressed="false">Ideas</button></div>
       <form class="own" data-own="shelf"><label class="visually-hidden" for="own-shelf">Something else</label><input id="own-shelf" placeholder="Something else: name a shelf" maxlength="40"><button type="submit">Move</button></form>
@@ -438,7 +339,7 @@ more words</textarea><div class="rows">
 
 exports[`pinned markup > one scrap, every row open 3`] = `
 "<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
     <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
     <span class="spacer"></span>
     
@@ -446,6 +347,7 @@ exports[`pinned markup > one scrap, every row open 3`] = `
   </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
     <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 1
 more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">Cobalt label, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Video<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
     
     <button type="button" class="row-btn" data-row="became" aria-expanded="true"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
@@ -462,7 +364,34 @@ more words</textarea><div class="rows">
 
 exports[`pinned markup > one scrap, every row open 4`] = `
 "<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="true" aria-label="Unpin" title="Unpin"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 1
+more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="true"><span class="label">Sticker</span><span class="now">Cobalt label, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button><div class="row-panel sticker-panel">
+    <p class="label">Shape</p><div class="picks"><button type="button" class="pick pick-shape" data-shape="pill" aria-pressed="false" aria-label="Pill"><span class="sticker s-pill c-cobalt e-white"><span class="st-cut"><span class="st-body">Pill</span></span></span></button><button type="button" class="pick pick-shape" data-shape="label" aria-pressed="true" aria-label="Label"><span class="sticker s-label c-cobalt e-white"><span class="st-cut"><span class="st-body">Label</span></span></span></button><button type="button" class="pick pick-shape" data-shape="oval" aria-pressed="false" aria-label="Oval"><span class="sticker s-oval c-cobalt e-white"><span class="st-cut"><span class="st-body">Oval</span></span></span></button><button type="button" class="pick pick-shape" data-shape="ticket" aria-pressed="false" aria-label="Ticket"><span class="sticker s-ticket c-cobalt e-white"><span class="st-cut"><span class="st-body">Ticket</span></span></span></button><button type="button" class="pick pick-shape" data-shape="cloud" aria-pressed="false" aria-label="Cloud"><span class="sticker s-cloud c-cobalt e-white"><span class="st-cut"><span class="st-body">Cloud</span></span></span></button><button type="button" class="pick pick-shape" data-shape="badge" aria-pressed="false" aria-label="Badge"><span class="sticker s-badge c-cobalt e-white"><span class="st-cut"><span class="st-body">Badge</span></span></span></button></div>
+    <p class="label">Colour</p><div class="picks swatches"><button type="button" class="swatch c-yellow" data-color="yellow" aria-pressed="false" aria-label="Yellow" title="Yellow"></button><button type="button" class="swatch c-tomato" data-color="tomato" aria-pressed="false" aria-label="Tomato" title="Tomato"></button><button type="button" class="swatch c-orange" data-color="orange" aria-pressed="false" aria-label="Orange" title="Orange"></button><button type="button" class="swatch c-pink" data-color="pink" aria-pressed="false" aria-label="Pink" title="Pink"></button><button type="button" class="swatch c-lime" data-color="lime" aria-pressed="false" aria-label="Lime" title="Lime"></button><button type="button" class="swatch c-green" data-color="green" aria-pressed="false" aria-label="Green" title="Green"></button><button type="button" class="swatch c-cobalt" data-color="cobalt" aria-pressed="true" aria-label="Cobalt" title="Cobalt"></button><button type="button" class="swatch c-sky" data-color="sky" aria-pressed="false" aria-label="Sky" title="Sky"></button><button type="button" class="swatch c-brown" data-color="brown" aria-pressed="false" aria-label="Brown" title="Brown"></button><button type="button" class="swatch c-cream" data-color="cream" aria-pressed="false" aria-label="Cream" title="Cream"></button><button type="button" class="swatch c-white" data-color="white" aria-pressed="false" aria-label="White" title="White"></button><button type="button" class="swatch c-black" data-color="black" aria-pressed="false" aria-label="Black" title="Black"></button></div>
+    <p class="label">Edge</p><div class="picks"><button type="button" class="pick pick-edge" data-edge="white" aria-pressed="true" aria-label="White cut"><span class="sticker s-pill c-cobalt e-white"><span class="st-cut"><span class="st-body">White cut</span></span></span></button><button type="button" class="pick pick-edge" data-edge="dark" aria-pressed="false" aria-label="Dark line"><span class="sticker s-pill c-cobalt e-dark"><span class="st-cut"><span class="st-body">Dark line</span></span></span></button><button type="button" class="pick pick-edge" data-edge="both" aria-pressed="false" aria-label="White cut, dark line"><span class="sticker s-pill c-cobalt e-both"><span class="st-cut"><span class="st-body">White cut, dark line</span></span></span></button><button type="button" class="pick pick-edge" data-edge="none" aria-pressed="false" aria-label="No edge"><span class="sticker s-pill c-cobalt e-none"><span class="st-cut"><span class="st-body">No edge</span></span></span></button></div>
+    </div>
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Video<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your phone. Kept as scraps/20261202-140001-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 5`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
     <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><circle cx="7.6" cy="8" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="12" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="16" r="1.4" fill="#FAFAF7"/><path d="M10.5 8h6.5M10.5 12h6.5M10.5 16h6.5" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg>List</span>
     <span class="spacer"></span>
     
@@ -471,6 +400,7 @@ exports[`pinned markup > one scrap, every row open 4`] = `
     <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Gaffer tape
 - [ ] black
 - [x] white</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">White ticket, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Lists &amp; errands<small>It is a list.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
     
     <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
@@ -483,9 +413,9 @@ exports[`pinned markup > one scrap, every row open 4`] = `
   <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140002-aaaa.md</p></div>"
 `;
 
-exports[`pinned markup > one scrap, every row open 5`] = `
+exports[`pinned markup > one scrap, every row open 6`] = `
 "<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
     <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><circle cx="7.6" cy="8" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="12" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="16" r="1.4" fill="#FAFAF7"/><path d="M10.5 8h6.5M10.5 12h6.5M10.5 16h6.5" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg>List</span>
     <span class="spacer"></span>
     
@@ -494,6 +424,7 @@ exports[`pinned markup > one scrap, every row open 5`] = `
     <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Gaffer tape
 - [ ] black
 - [x] white</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">White ticket, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="true"><span class="label">Shelf</span><span class="now">Lists &amp; errands<small>It is a list.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
     <div class="row-panel"><div class="choices"><button type="button" class="choice plain" data-shelf="Clients &amp; calls" aria-pressed="false">Clients &amp; calls</button><button type="button" class="choice plain" data-shelf="Shoots &amp; looks" aria-pressed="false">Shoots &amp; looks</button><button type="button" class="choice plain" data-shelf="Video" aria-pressed="false">Video</button><button type="button" class="choice plain" data-shelf="Writing" aria-pressed="false">Writing</button><button type="button" class="choice plain" data-shelf="Apps" aria-pressed="false">Apps</button><button type="button" class="choice plain" data-shelf="Lists &amp; errands" aria-pressed="true">Lists &amp; errands</button><button type="button" class="choice plain" data-shelf="Ideas" aria-pressed="false">Ideas</button></div>
       <form class="own" data-own="shelf"><label class="visually-hidden" for="own-shelf">Something else</label><input id="own-shelf" placeholder="Something else: name a shelf" maxlength="40"><button type="submit">Move</button></form>
@@ -508,9 +439,9 @@ exports[`pinned markup > one scrap, every row open 5`] = `
   <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140002-aaaa.md</p></div>"
 `;
 
-exports[`pinned markup > one scrap, every row open 6`] = `
+exports[`pinned markup > one scrap, every row open 7`] = `
 "<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
     <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><circle cx="7.6" cy="8" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="12" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="16" r="1.4" fill="#FAFAF7"/><path d="M10.5 8h6.5M10.5 12h6.5M10.5 16h6.5" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg>List</span>
     <span class="spacer"></span>
     
@@ -519,6 +450,7 @@ exports[`pinned markup > one scrap, every row open 6`] = `
     <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Gaffer tape
 - [ ] black
 - [x] white</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">White ticket, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Lists &amp; errands<small>It is a list.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
     
     <button type="button" class="row-btn" data-row="became" aria-expanded="true"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
@@ -533,9 +465,37 @@ exports[`pinned markup > one scrap, every row open 6`] = `
   <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140002-aaaa.md</p></div>"
 `;
 
-exports[`pinned markup > one scrap, every row open 7`] = `
+exports[`pinned markup > one scrap, every row open 8`] = `
 "<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><circle cx="7.6" cy="8" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="12" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="16" r="1.4" fill="#FAFAF7"/><path d="M10.5 8h6.5M10.5 12h6.5M10.5 16h6.5" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg>List</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><ul class="checklist"><li class=""><button type="button" class="tick" data-tick="1" aria-pressed="false" aria-label="Tick black"></button><span>black</span></li><li class="done"><button type="button" class="tick" data-tick="2" aria-pressed="true" aria-label="Untick white"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>white</span></li></ul><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Gaffer tape
+- [ ] black
+- [x] white</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="true"><span class="label">Sticker</span><span class="now">White ticket, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button><div class="row-panel sticker-panel">
+    <p class="label">Shape</p><div class="picks"><button type="button" class="pick pick-shape" data-shape="pill" aria-pressed="false" aria-label="Pill"><span class="sticker s-pill c-white e-white"><span class="st-cut"><span class="st-body">Pill</span></span></span></button><button type="button" class="pick pick-shape" data-shape="label" aria-pressed="false" aria-label="Label"><span class="sticker s-label c-white e-white"><span class="st-cut"><span class="st-body">Label</span></span></span></button><button type="button" class="pick pick-shape" data-shape="oval" aria-pressed="false" aria-label="Oval"><span class="sticker s-oval c-white e-white"><span class="st-cut"><span class="st-body">Oval</span></span></span></button><button type="button" class="pick pick-shape" data-shape="ticket" aria-pressed="true" aria-label="Ticket"><span class="sticker s-ticket c-white e-white"><span class="st-cut"><span class="st-body">Ticket</span></span></span></button><button type="button" class="pick pick-shape" data-shape="cloud" aria-pressed="false" aria-label="Cloud"><span class="sticker s-cloud c-white e-white"><span class="st-cut"><span class="st-body">Cloud</span></span></span></button><button type="button" class="pick pick-shape" data-shape="badge" aria-pressed="false" aria-label="Badge"><span class="sticker s-badge c-white e-white"><span class="st-cut"><span class="st-body">Badge</span></span></span></button></div>
+    <p class="label">Colour</p><div class="picks swatches"><button type="button" class="swatch c-yellow" data-color="yellow" aria-pressed="false" aria-label="Yellow" title="Yellow"></button><button type="button" class="swatch c-tomato" data-color="tomato" aria-pressed="false" aria-label="Tomato" title="Tomato"></button><button type="button" class="swatch c-orange" data-color="orange" aria-pressed="false" aria-label="Orange" title="Orange"></button><button type="button" class="swatch c-pink" data-color="pink" aria-pressed="false" aria-label="Pink" title="Pink"></button><button type="button" class="swatch c-lime" data-color="lime" aria-pressed="false" aria-label="Lime" title="Lime"></button><button type="button" class="swatch c-green" data-color="green" aria-pressed="false" aria-label="Green" title="Green"></button><button type="button" class="swatch c-cobalt" data-color="cobalt" aria-pressed="false" aria-label="Cobalt" title="Cobalt"></button><button type="button" class="swatch c-sky" data-color="sky" aria-pressed="false" aria-label="Sky" title="Sky"></button><button type="button" class="swatch c-brown" data-color="brown" aria-pressed="false" aria-label="Brown" title="Brown"></button><button type="button" class="swatch c-cream" data-color="cream" aria-pressed="false" aria-label="Cream" title="Cream"></button><button type="button" class="swatch c-white" data-color="white" aria-pressed="true" aria-label="White" title="White"></button><button type="button" class="swatch c-black" data-color="black" aria-pressed="false" aria-label="Black" title="Black"></button></div>
+    <p class="label">Edge</p><div class="picks"><button type="button" class="pick pick-edge" data-edge="white" aria-pressed="true" aria-label="White cut"><span class="sticker s-pill c-white e-white"><span class="st-cut"><span class="st-body">White cut</span></span></span></button><button type="button" class="pick pick-edge" data-edge="dark" aria-pressed="false" aria-label="Dark line"><span class="sticker s-pill c-white e-dark"><span class="st-cut"><span class="st-body">Dark line</span></span></span></button><button type="button" class="pick pick-edge" data-edge="both" aria-pressed="false" aria-label="White cut, dark line"><span class="sticker s-pill c-white e-both"><span class="st-cut"><span class="st-body">White cut, dark line</span></span></span></button><button type="button" class="pick pick-edge" data-edge="none" aria-pressed="false" aria-label="No edge"><span class="sticker s-pill c-white e-none"><span class="st-cut"><span class="st-body">No edge</span></span></span></button></div>
+    </div>
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Lists &amp; errands<small>It is a list.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140002-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 9`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
     <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Page</span>
     <span class="spacer"></span>
     <button type="button" class="icon-btn" data-act="read" aria-pressed="false" aria-label="Read it as a page" title="Read it as a page"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.8 5.4h6.4M4.8 8h6.4M4.8 10.6h3.6"/></svg></button>
@@ -543,6 +503,7 @@ exports[`pinned markup > one scrap, every row open 7`] = `
   </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
     <textarea class="words" id="words" placeholder="Write as much or as little as you like."># Manifesto
 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word </textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">Cream badge, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Writing<small>It says &quot;manifesto&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
     
     <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Became a newsletter<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
@@ -555,14 +516,15 @@ word word word word word word word word word word word word word word word word 
   <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140003-aaaa.md</p></div>"
 `;
 
-exports[`pinned markup > one scrap, every row open 8`] = `
+exports[`pinned markup > one scrap, every row open 10`] = `
 "<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
     <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Page</span>
     <span class="spacer"></span>
     <button type="button" class="icon-btn" data-act="read" aria-pressed="true" aria-label="Write" title="Write"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.8 5.4h6.4M4.8 8h6.4M4.8 10.6h3.6"/></svg></button>
     <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
   </div><div class="sheet-body"><div class="page-read"><h2>Manifesto</h2><p>word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word </p></div><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">Cream badge, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="true"><span class="label">Shelf</span><span class="now">Writing<small>It says &quot;manifesto&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
     <div class="row-panel"><div class="choices"><button type="button" class="choice plain" data-shelf="Clients &amp; calls" aria-pressed="false">Clients &amp; calls</button><button type="button" class="choice plain" data-shelf="Shoots &amp; looks" aria-pressed="false">Shoots &amp; looks</button><button type="button" class="choice plain" data-shelf="Video" aria-pressed="false">Video</button><button type="button" class="choice plain" data-shelf="Writing" aria-pressed="true">Writing</button><button type="button" class="choice plain" data-shelf="Apps" aria-pressed="false">Apps</button><button type="button" class="choice plain" data-shelf="Lists &amp; errands" aria-pressed="false">Lists &amp; errands</button><button type="button" class="choice plain" data-shelf="Ideas" aria-pressed="false">Ideas</button></div>
       <form class="own" data-own="shelf"><label class="visually-hidden" for="own-shelf">Something else</label><input id="own-shelf" placeholder="Something else: name a shelf" maxlength="40"><button type="submit">Move</button></form>
@@ -577,9 +539,9 @@ exports[`pinned markup > one scrap, every row open 8`] = `
   <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140003-aaaa.md</p></div>"
 `;
 
-exports[`pinned markup > one scrap, every row open 9`] = `
+exports[`pinned markup > one scrap, every row open 11`] = `
 "<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
     <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Page</span>
     <span class="spacer"></span>
     <button type="button" class="icon-btn" data-act="read" aria-pressed="false" aria-label="Read it as a page" title="Read it as a page"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.8 5.4h6.4M4.8 8h6.4M4.8 10.6h3.6"/></svg></button>
@@ -587,6 +549,7 @@ exports[`pinned markup > one scrap, every row open 9`] = `
   </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
     <textarea class="words" id="words" placeholder="Write as much or as little as you like."># Manifesto
 word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word </textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">Cream badge, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Writing<small>It says &quot;manifesto&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
     
     <button type="button" class="row-btn" data-row="became" aria-expanded="true"><span class="label">Became</span><span class="now">Became a newsletter<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
@@ -601,9 +564,36 @@ word word word word word word word word word word word word word word word word 
   <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140003-aaaa.md</p></div>"
 `;
 
-exports[`pinned markup > one scrap, every row open 10`] = `
+exports[`pinned markup > one scrap, every row open 12`] = `
 "<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Page</span>
+    <span class="spacer"></span>
+    <button type="button" class="icon-btn" data-act="read" aria-pressed="false" aria-label="Read it as a page" title="Read it as a page"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.8 5.4h6.4M4.8 8h6.4M4.8 10.6h3.6"/></svg></button>
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like."># Manifesto
+word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word </textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="true"><span class="label">Sticker</span><span class="now">Cream badge, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button><div class="row-panel sticker-panel">
+    <p class="label">Shape</p><div class="picks"><button type="button" class="pick pick-shape" data-shape="pill" aria-pressed="false" aria-label="Pill"><span class="sticker s-pill c-cream e-white"><span class="st-cut"><span class="st-body">Pill</span></span></span></button><button type="button" class="pick pick-shape" data-shape="label" aria-pressed="false" aria-label="Label"><span class="sticker s-label c-cream e-white"><span class="st-cut"><span class="st-body">Label</span></span></span></button><button type="button" class="pick pick-shape" data-shape="oval" aria-pressed="false" aria-label="Oval"><span class="sticker s-oval c-cream e-white"><span class="st-cut"><span class="st-body">Oval</span></span></span></button><button type="button" class="pick pick-shape" data-shape="ticket" aria-pressed="false" aria-label="Ticket"><span class="sticker s-ticket c-cream e-white"><span class="st-cut"><span class="st-body">Ticket</span></span></span></button><button type="button" class="pick pick-shape" data-shape="cloud" aria-pressed="false" aria-label="Cloud"><span class="sticker s-cloud c-cream e-white"><span class="st-cut"><span class="st-body">Cloud</span></span></span></button><button type="button" class="pick pick-shape" data-shape="badge" aria-pressed="true" aria-label="Badge"><span class="sticker s-badge c-cream e-white"><span class="st-cut"><span class="st-body">Badge</span></span></span></button></div>
+    <p class="label">Colour</p><div class="picks swatches"><button type="button" class="swatch c-yellow" data-color="yellow" aria-pressed="false" aria-label="Yellow" title="Yellow"></button><button type="button" class="swatch c-tomato" data-color="tomato" aria-pressed="false" aria-label="Tomato" title="Tomato"></button><button type="button" class="swatch c-orange" data-color="orange" aria-pressed="false" aria-label="Orange" title="Orange"></button><button type="button" class="swatch c-pink" data-color="pink" aria-pressed="false" aria-label="Pink" title="Pink"></button><button type="button" class="swatch c-lime" data-color="lime" aria-pressed="false" aria-label="Lime" title="Lime"></button><button type="button" class="swatch c-green" data-color="green" aria-pressed="false" aria-label="Green" title="Green"></button><button type="button" class="swatch c-cobalt" data-color="cobalt" aria-pressed="false" aria-label="Cobalt" title="Cobalt"></button><button type="button" class="swatch c-sky" data-color="sky" aria-pressed="false" aria-label="Sky" title="Sky"></button><button type="button" class="swatch c-brown" data-color="brown" aria-pressed="false" aria-label="Brown" title="Brown"></button><button type="button" class="swatch c-cream" data-color="cream" aria-pressed="true" aria-label="Cream" title="Cream"></button><button type="button" class="swatch c-white" data-color="white" aria-pressed="false" aria-label="White" title="White"></button><button type="button" class="swatch c-black" data-color="black" aria-pressed="false" aria-label="Black" title="Black"></button></div>
+    <p class="label">Edge</p><div class="picks"><button type="button" class="pick pick-edge" data-edge="white" aria-pressed="true" aria-label="White cut"><span class="sticker s-pill c-cream e-white"><span class="st-cut"><span class="st-body">White cut</span></span></span></button><button type="button" class="pick pick-edge" data-edge="dark" aria-pressed="false" aria-label="Dark line"><span class="sticker s-pill c-cream e-dark"><span class="st-cut"><span class="st-body">Dark line</span></span></span></button><button type="button" class="pick pick-edge" data-edge="both" aria-pressed="false" aria-label="White cut, dark line"><span class="sticker s-pill c-cream e-both"><span class="st-cut"><span class="st-body">White cut, dark line</span></span></span></button><button type="button" class="pick pick-edge" data-edge="none" aria-pressed="false" aria-label="No edge"><span class="sticker s-pill c-cream e-none"><span class="st-cut"><span class="st-body">No edge</span></span></span></button></div>
+    </div>
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Writing<small>It says &quot;manifesto&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Became a newsletter<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140003-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 13`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
     <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
     <span class="spacer"></span>
     
@@ -611,6 +601,7 @@ exports[`pinned markup > one scrap, every row open 10`] = `
   </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
     <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 4
 more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">Yellow label, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Shoots &amp; looks<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
     
     <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Became a shoot and zine<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
@@ -623,9 +614,9 @@ more words</textarea><div class="rows">
   <p class="meta">Made Dec 1, 2026, 10:00 AM on Google Keep. Checked off Dec 2, 2026, 12:00 PM. Kept as scraps/20261202-140004-aaaa.md</p></div>"
 `;
 
-exports[`pinned markup > one scrap, every row open 11`] = `
+exports[`pinned markup > one scrap, every row open 14`] = `
 "<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
     <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
     <span class="spacer"></span>
     
@@ -633,6 +624,7 @@ exports[`pinned markup > one scrap, every row open 11`] = `
   </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
     <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 4
 more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">Yellow label, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="true"><span class="label">Shelf</span><span class="now">Shoots &amp; looks<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
     <div class="row-panel"><div class="choices"><button type="button" class="choice plain" data-shelf="Clients &amp; calls" aria-pressed="false">Clients &amp; calls</button><button type="button" class="choice plain" data-shelf="Shoots &amp; looks" aria-pressed="true">Shoots &amp; looks</button><button type="button" class="choice plain" data-shelf="Video" aria-pressed="false">Video</button><button type="button" class="choice plain" data-shelf="Writing" aria-pressed="false">Writing</button><button type="button" class="choice plain" data-shelf="Apps" aria-pressed="false">Apps</button><button type="button" class="choice plain" data-shelf="Lists &amp; errands" aria-pressed="false">Lists &amp; errands</button><button type="button" class="choice plain" data-shelf="Ideas" aria-pressed="false">Ideas</button></div>
       <form class="own" data-own="shelf"><label class="visually-hidden" for="own-shelf">Something else</label><input id="own-shelf" placeholder="Something else: name a shelf" maxlength="40"><button type="submit">Move</button></form>
@@ -647,9 +639,9 @@ more words</textarea><div class="rows">
   <p class="meta">Made Dec 1, 2026, 10:00 AM on Google Keep. Checked off Dec 2, 2026, 12:00 PM. Kept as scraps/20261202-140004-aaaa.md</p></div>"
 `;
 
-exports[`pinned markup > one scrap, every row open 12`] = `
+exports[`pinned markup > one scrap, every row open 15`] = `
 "<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
     <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
     <span class="spacer"></span>
     
@@ -657,6 +649,7 @@ exports[`pinned markup > one scrap, every row open 12`] = `
   </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
     <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 4
 more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">Yellow label, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Shoots &amp; looks<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
     
     <button type="button" class="row-btn" data-row="became" aria-expanded="true"><span class="label">Became</span><span class="now">Became a shoot and zine<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
@@ -671,9 +664,36 @@ more words</textarea><div class="rows">
   <p class="meta">Made Dec 1, 2026, 10:00 AM on Google Keep. Checked off Dec 2, 2026, 12:00 PM. Kept as scraps/20261202-140004-aaaa.md</p></div>"
 `;
 
-exports[`pinned markup > one scrap, every row open 13`] = `
+exports[`pinned markup > one scrap, every row open 16`] = `
 "<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 4
+more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="true"><span class="label">Sticker</span><span class="now">Yellow label, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button><div class="row-panel sticker-panel">
+    <p class="label">Shape</p><div class="picks"><button type="button" class="pick pick-shape" data-shape="pill" aria-pressed="false" aria-label="Pill"><span class="sticker s-pill c-yellow e-white"><span class="st-cut"><span class="st-body">Pill</span></span></span></button><button type="button" class="pick pick-shape" data-shape="label" aria-pressed="true" aria-label="Label"><span class="sticker s-label c-yellow e-white"><span class="st-cut"><span class="st-body">Label</span></span></span></button><button type="button" class="pick pick-shape" data-shape="oval" aria-pressed="false" aria-label="Oval"><span class="sticker s-oval c-yellow e-white"><span class="st-cut"><span class="st-body">Oval</span></span></span></button><button type="button" class="pick pick-shape" data-shape="ticket" aria-pressed="false" aria-label="Ticket"><span class="sticker s-ticket c-yellow e-white"><span class="st-cut"><span class="st-body">Ticket</span></span></span></button><button type="button" class="pick pick-shape" data-shape="cloud" aria-pressed="false" aria-label="Cloud"><span class="sticker s-cloud c-yellow e-white"><span class="st-cut"><span class="st-body">Cloud</span></span></span></button><button type="button" class="pick pick-shape" data-shape="badge" aria-pressed="false" aria-label="Badge"><span class="sticker s-badge c-yellow e-white"><span class="st-cut"><span class="st-body">Badge</span></span></span></button></div>
+    <p class="label">Colour</p><div class="picks swatches"><button type="button" class="swatch c-yellow" data-color="yellow" aria-pressed="true" aria-label="Yellow" title="Yellow"></button><button type="button" class="swatch c-tomato" data-color="tomato" aria-pressed="false" aria-label="Tomato" title="Tomato"></button><button type="button" class="swatch c-orange" data-color="orange" aria-pressed="false" aria-label="Orange" title="Orange"></button><button type="button" class="swatch c-pink" data-color="pink" aria-pressed="false" aria-label="Pink" title="Pink"></button><button type="button" class="swatch c-lime" data-color="lime" aria-pressed="false" aria-label="Lime" title="Lime"></button><button type="button" class="swatch c-green" data-color="green" aria-pressed="false" aria-label="Green" title="Green"></button><button type="button" class="swatch c-cobalt" data-color="cobalt" aria-pressed="false" aria-label="Cobalt" title="Cobalt"></button><button type="button" class="swatch c-sky" data-color="sky" aria-pressed="false" aria-label="Sky" title="Sky"></button><button type="button" class="swatch c-brown" data-color="brown" aria-pressed="false" aria-label="Brown" title="Brown"></button><button type="button" class="swatch c-cream" data-color="cream" aria-pressed="false" aria-label="Cream" title="Cream"></button><button type="button" class="swatch c-white" data-color="white" aria-pressed="false" aria-label="White" title="White"></button><button type="button" class="swatch c-black" data-color="black" aria-pressed="false" aria-label="Black" title="Black"></button></div>
+    <p class="label">Edge</p><div class="picks"><button type="button" class="pick pick-edge" data-edge="white" aria-pressed="true" aria-label="White cut"><span class="sticker s-pill c-yellow e-white"><span class="st-cut"><span class="st-body">White cut</span></span></span></button><button type="button" class="pick pick-edge" data-edge="dark" aria-pressed="false" aria-label="Dark line"><span class="sticker s-pill c-yellow e-dark"><span class="st-cut"><span class="st-body">Dark line</span></span></span></button><button type="button" class="pick pick-edge" data-edge="both" aria-pressed="false" aria-label="White cut, dark line"><span class="sticker s-pill c-yellow e-both"><span class="st-cut"><span class="st-body">White cut, dark line</span></span></span></button><button type="button" class="pick pick-edge" data-edge="none" aria-pressed="false" aria-label="No edge"><span class="sticker s-pill c-yellow e-none"><span class="st-cut"><span class="st-body">No edge</span></span></span></button></div>
+    </div>
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Shoots &amp; looks<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Became a shoot and zine<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big" data-act="back"><svg class="ring" viewBox="0 0 16 16" width="34" height="34" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6 6.4H9.2a2 2 0 0 1 0 4H6.6M7.6 4.9 6 6.4l1.6 1.5"/></svg>Bring it back</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on Google Keep. Checked off Dec 2, 2026, 12:00 PM. Kept as scraps/20261202-140004-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 17`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
     <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
     <span class="spacer"></span>
     
@@ -681,6 +701,7 @@ exports[`pinned markup > one scrap, every row open 13`] = `
   </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
     <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 5
 more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">Tomato label, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Clients &amp; calls<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
     
     <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Became a client job<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
@@ -693,9 +714,9 @@ more words</textarea><div class="rows">
   <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140005-aaaa.md</p></div>"
 `;
 
-exports[`pinned markup > one scrap, every row open 14`] = `
+exports[`pinned markup > one scrap, every row open 18`] = `
 "<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
     <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
     <span class="spacer"></span>
     
@@ -703,6 +724,7 @@ exports[`pinned markup > one scrap, every row open 14`] = `
   </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
     <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 5
 more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">Tomato label, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="true"><span class="label">Shelf</span><span class="now">Clients &amp; calls<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
     <div class="row-panel"><div class="choices"><button type="button" class="choice plain" data-shelf="Clients &amp; calls" aria-pressed="true">Clients &amp; calls</button><button type="button" class="choice plain" data-shelf="Shoots &amp; looks" aria-pressed="false">Shoots &amp; looks</button><button type="button" class="choice plain" data-shelf="Video" aria-pressed="false">Video</button><button type="button" class="choice plain" data-shelf="Writing" aria-pressed="false">Writing</button><button type="button" class="choice plain" data-shelf="Apps" aria-pressed="false">Apps</button><button type="button" class="choice plain" data-shelf="Lists &amp; errands" aria-pressed="false">Lists &amp; errands</button><button type="button" class="choice plain" data-shelf="Ideas" aria-pressed="false">Ideas</button></div>
       <form class="own" data-own="shelf"><label class="visually-hidden" for="own-shelf">Something else</label><input id="own-shelf" placeholder="Something else: name a shelf" maxlength="40"><button type="submit">Move</button></form>
@@ -717,9 +739,9 @@ more words</textarea><div class="rows">
   <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140005-aaaa.md</p></div>"
 `;
 
-exports[`pinned markup > one scrap, every row open 15`] = `
+exports[`pinned markup > one scrap, every row open 19`] = `
 "<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
     <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
     <span class="spacer"></span>
     
@@ -727,6 +749,7 @@ exports[`pinned markup > one scrap, every row open 15`] = `
   </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
     <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 5
 more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">Tomato label, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Clients &amp; calls<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
     
     <button type="button" class="row-btn" data-row="became" aria-expanded="true"><span class="label">Became</span><span class="now">Became a client job<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
@@ -741,6 +764,129 @@ more words</textarea><div class="rows">
   <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140005-aaaa.md</p></div>"
 `;
 
+exports[`pinned markup > one scrap, every row open 20`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 5
+more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="true"><span class="label">Sticker</span><span class="now">Tomato label, white cut<small>Chosen for you from its shelf. Pick your own.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button><div class="row-panel sticker-panel">
+    <p class="label">Shape</p><div class="picks"><button type="button" class="pick pick-shape" data-shape="pill" aria-pressed="false" aria-label="Pill"><span class="sticker s-pill c-tomato e-white"><span class="st-cut"><span class="st-body">Pill</span></span></span></button><button type="button" class="pick pick-shape" data-shape="label" aria-pressed="true" aria-label="Label"><span class="sticker s-label c-tomato e-white"><span class="st-cut"><span class="st-body">Label</span></span></span></button><button type="button" class="pick pick-shape" data-shape="oval" aria-pressed="false" aria-label="Oval"><span class="sticker s-oval c-tomato e-white"><span class="st-cut"><span class="st-body">Oval</span></span></span></button><button type="button" class="pick pick-shape" data-shape="ticket" aria-pressed="false" aria-label="Ticket"><span class="sticker s-ticket c-tomato e-white"><span class="st-cut"><span class="st-body">Ticket</span></span></span></button><button type="button" class="pick pick-shape" data-shape="cloud" aria-pressed="false" aria-label="Cloud"><span class="sticker s-cloud c-tomato e-white"><span class="st-cut"><span class="st-body">Cloud</span></span></span></button><button type="button" class="pick pick-shape" data-shape="badge" aria-pressed="false" aria-label="Badge"><span class="sticker s-badge c-tomato e-white"><span class="st-cut"><span class="st-body">Badge</span></span></span></button></div>
+    <p class="label">Colour</p><div class="picks swatches"><button type="button" class="swatch c-yellow" data-color="yellow" aria-pressed="false" aria-label="Yellow" title="Yellow"></button><button type="button" class="swatch c-tomato" data-color="tomato" aria-pressed="true" aria-label="Tomato" title="Tomato"></button><button type="button" class="swatch c-orange" data-color="orange" aria-pressed="false" aria-label="Orange" title="Orange"></button><button type="button" class="swatch c-pink" data-color="pink" aria-pressed="false" aria-label="Pink" title="Pink"></button><button type="button" class="swatch c-lime" data-color="lime" aria-pressed="false" aria-label="Lime" title="Lime"></button><button type="button" class="swatch c-green" data-color="green" aria-pressed="false" aria-label="Green" title="Green"></button><button type="button" class="swatch c-cobalt" data-color="cobalt" aria-pressed="false" aria-label="Cobalt" title="Cobalt"></button><button type="button" class="swatch c-sky" data-color="sky" aria-pressed="false" aria-label="Sky" title="Sky"></button><button type="button" class="swatch c-brown" data-color="brown" aria-pressed="false" aria-label="Brown" title="Brown"></button><button type="button" class="swatch c-cream" data-color="cream" aria-pressed="false" aria-label="Cream" title="Cream"></button><button type="button" class="swatch c-white" data-color="white" aria-pressed="false" aria-label="White" title="White"></button><button type="button" class="swatch c-black" data-color="black" aria-pressed="false" aria-label="Black" title="Black"></button></div>
+    <p class="label">Edge</p><div class="picks"><button type="button" class="pick pick-edge" data-edge="white" aria-pressed="true" aria-label="White cut"><span class="sticker s-pill c-tomato e-white"><span class="st-cut"><span class="st-body">White cut</span></span></span></button><button type="button" class="pick pick-edge" data-edge="dark" aria-pressed="false" aria-label="Dark line"><span class="sticker s-pill c-tomato e-dark"><span class="st-cut"><span class="st-body">Dark line</span></span></span></button><button type="button" class="pick pick-edge" data-edge="both" aria-pressed="false" aria-label="White cut, dark line"><span class="sticker s-pill c-tomato e-both"><span class="st-cut"><span class="st-body">White cut, dark line</span></span></span></button><button type="button" class="pick pick-edge" data-edge="none" aria-pressed="false" aria-label="No edge"><span class="sticker s-pill c-tomato e-none"><span class="st-cut"><span class="st-body">No edge</span></span></span></button></div>
+    </div>
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Clients &amp; calls<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Became a client job<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140005-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 21`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Short line</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">Lime oval, white cut, dark line<small>Your pick.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Zines<small>No shelf words yet, so it waits with the ideas.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140006-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 22`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Short line</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">Lime oval, white cut, dark line<small>Your pick.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="true"><span class="label">Shelf</span><span class="now">Zines<small>No shelf words yet, so it waits with the ideas.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    <div class="row-panel"><div class="choices"><button type="button" class="choice plain" data-shelf="Clients &amp; calls" aria-pressed="false">Clients &amp; calls</button><button type="button" class="choice plain" data-shelf="Shoots &amp; looks" aria-pressed="false">Shoots &amp; looks</button><button type="button" class="choice plain" data-shelf="Video" aria-pressed="false">Video</button><button type="button" class="choice plain" data-shelf="Writing" aria-pressed="false">Writing</button><button type="button" class="choice plain" data-shelf="Apps" aria-pressed="false">Apps</button><button type="button" class="choice plain" data-shelf="Lists &amp; errands" aria-pressed="false">Lists &amp; errands</button><button type="button" class="choice plain" data-shelf="Ideas" aria-pressed="false">Ideas</button><button type="button" class="choice plain" aria-pressed="true" data-shelf="Zines">Zines</button></div>
+      <form class="own" data-own="shelf"><label class="visually-hidden" for="own-shelf">Something else</label><input id="own-shelf" placeholder="Something else: name a shelf" maxlength="40"><button type="submit">Move</button></form>
+      </div>
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet armed" data-act="bin">Press again to throw it away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140006-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 23`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Short line</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="false"><span class="label">Sticker</span><span class="now">Lime oval, white cut, dark line<small>Your pick.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Zines<small>No shelf words yet, so it waits with the ideas.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="true"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    <div class="row-panel"><div class="choices"><button type="button" class="choice" data-became="shoot" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M5.5 9h3l1.5-2h4l1.5 2h3v8.5h-13z" fill="#FAFAF7"/><circle cx="12" cy="13" r="2.6" fill="#313D45"/><circle cx="12" cy="13" r="1.3" fill="#FAFAF7"/></svg>shoot</button><button type="button" class="choice" data-became="video" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="8" width="10" height="8" rx="1.2" fill="#FAFAF7"/><path d="M15.5 11l4-2.2v6.4l-4-2.2z" fill="#FAFAF7"/></svg>video</button><button type="button" class="choice" data-became="newsletter" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="7.5" width="14" height="9.5" rx="1" fill="#FAFAF7"/><path d="M5.6 8.2 12 13l6.4-4.8" stroke="#313D45" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>newsletter</button><button type="button" class="choice" data-became="post" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M6 7h12v8h-7l-3.5 3v-3H6z" fill="#FAFAF7"/></svg>post</button><button type="button" class="choice" data-became="client job" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5.5" y="9" width="13" height="8.5" rx="1.2" fill="#FAFAF7"/><path d="M9.5 9V7.2h5V9" stroke="#FAFAF7" stroke-width="1.8" fill="none"/><path d="M5.5 12.5h13" stroke="#313D45" stroke-width="1.3"/></svg>client job</button><button type="button" class="choice" data-became="app change" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8" y="5" width="8" height="14" rx="1.6" fill="#FAFAF7"/><path d="M10.5 9.5l-1.3 1.5 1.3 1.5M13.5 9.5l1.3 1.5-1.3 1.5" stroke="#313D45" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>app change</button><button type="button" class="choice" data-became="page" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>full page</button></div>
+      <form class="own" data-own="became"><label class="visually-hidden" for="own-became">Something else</label><input id="own-became" placeholder="Something else: say what it became" maxlength="40"><button type="submit">Add</button></form>
+      <form class="own" data-own="note"><label class="visually-hidden" for="became-note">Where it is</label><input id="became-note" placeholder="Where it lives now (a link, a file, a date)" maxlength="200" value=""><button type="submit">Keep</button></form></div>
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140006-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 24`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Short line</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="sticker" aria-expanded="true"><span class="label">Sticker</span><span class="now">Lime oval, white cut, dark line<small>Your pick.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button><div class="row-panel sticker-panel">
+    <p class="label">Shape</p><div class="picks"><button type="button" class="pick pick-shape" data-shape="pill" aria-pressed="false" aria-label="Pill"><span class="sticker s-pill c-lime e-both"><span class="st-cut"><span class="st-body">Pill</span></span></span></button><button type="button" class="pick pick-shape" data-shape="label" aria-pressed="false" aria-label="Label"><span class="sticker s-label c-lime e-both"><span class="st-cut"><span class="st-body">Label</span></span></span></button><button type="button" class="pick pick-shape" data-shape="oval" aria-pressed="true" aria-label="Oval"><span class="sticker s-oval c-lime e-both"><span class="st-cut"><span class="st-body">Oval</span></span></span></button><button type="button" class="pick pick-shape" data-shape="ticket" aria-pressed="false" aria-label="Ticket"><span class="sticker s-ticket c-lime e-both"><span class="st-cut"><span class="st-body">Ticket</span></span></span></button><button type="button" class="pick pick-shape" data-shape="cloud" aria-pressed="false" aria-label="Cloud"><span class="sticker s-cloud c-lime e-both"><span class="st-cut"><span class="st-body">Cloud</span></span></span></button><button type="button" class="pick pick-shape" data-shape="badge" aria-pressed="false" aria-label="Badge"><span class="sticker s-badge c-lime e-both"><span class="st-cut"><span class="st-body">Badge</span></span></span></button></div>
+    <p class="label">Colour</p><div class="picks swatches"><button type="button" class="swatch c-yellow" data-color="yellow" aria-pressed="false" aria-label="Yellow" title="Yellow"></button><button type="button" class="swatch c-tomato" data-color="tomato" aria-pressed="false" aria-label="Tomato" title="Tomato"></button><button type="button" class="swatch c-orange" data-color="orange" aria-pressed="false" aria-label="Orange" title="Orange"></button><button type="button" class="swatch c-pink" data-color="pink" aria-pressed="false" aria-label="Pink" title="Pink"></button><button type="button" class="swatch c-lime" data-color="lime" aria-pressed="true" aria-label="Lime" title="Lime"></button><button type="button" class="swatch c-green" data-color="green" aria-pressed="false" aria-label="Green" title="Green"></button><button type="button" class="swatch c-cobalt" data-color="cobalt" aria-pressed="false" aria-label="Cobalt" title="Cobalt"></button><button type="button" class="swatch c-sky" data-color="sky" aria-pressed="false" aria-label="Sky" title="Sky"></button><button type="button" class="swatch c-brown" data-color="brown" aria-pressed="false" aria-label="Brown" title="Brown"></button><button type="button" class="swatch c-cream" data-color="cream" aria-pressed="false" aria-label="Cream" title="Cream"></button><button type="button" class="swatch c-white" data-color="white" aria-pressed="false" aria-label="White" title="White"></button><button type="button" class="swatch c-black" data-color="black" aria-pressed="false" aria-label="Black" title="Black"></button></div>
+    <p class="label">Edge</p><div class="picks"><button type="button" class="pick pick-edge" data-edge="white" aria-pressed="false" aria-label="White cut"><span class="sticker s-pill c-lime e-white"><span class="st-cut"><span class="st-body">White cut</span></span></span></button><button type="button" class="pick pick-edge" data-edge="dark" aria-pressed="false" aria-label="Dark line"><span class="sticker s-pill c-lime e-dark"><span class="st-cut"><span class="st-body">Dark line</span></span></span></button><button type="button" class="pick pick-edge" data-edge="both" aria-pressed="true" aria-label="White cut, dark line"><span class="sticker s-pill c-lime e-both"><span class="st-cut"><span class="st-body">White cut, dark line</span></span></span></button><button type="button" class="pick pick-edge" data-edge="none" aria-pressed="false" aria-label="No edge"><span class="sticker s-pill c-lime e-none"><span class="st-cut"><span class="st-body">No edge</span></span></span></button></div>
+    <button type="button" class="big quiet" data-act="unstick">Let STKRS choose again</button></div>
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Zines<small>No shelf words yet, so it waits with the ideas.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140006-aaaa.md</p></div>"
+`;
+
 exports[`pinned markup > routes 1`] = `
 "<div class="routes-head"><h2>Where your scraps went</h2><p>3 scraps have become something. Each band runs from its shelf to what it became.</p></div><div class="route-wrap"><svg class="route-svg" viewBox="0 0 503 232" width="503" height="232" role="group" aria-label="Where your scraps went"><path class="band-edge" d="M0 40 L173 40 L269 136 L333 136"/>
     <path class="band orange" d="M0 40 L173 40 L269 136 L333 136" data-id="20261202-140005-aaaa"><title>Reel 5</title></path><path class="band-edge" d="M0 88 L156 88 L204 40 L333 40"/>
@@ -750,11 +896,12 @@ exports[`pinned markup > routes 1`] = `
 `;
 
 exports[`pinned markup > settings 1`] = `
-"<div class="sheet-head"><button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
-  <span class="kind"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M6.4 5v2.4M9.6 8.6V11"/></svg>Settings</span><span class="spacer"></span></div><div class="sheet-body">
+"<div class="sheet-head"><button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+  <span class="kind"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M6.4 5v2.4M9.6 8.6V11"/></svg>Settings</span><span class="spacer"></span></div><div class="sheet-body"><div class="set-block"><h3>The wall</h3><p>What your stickers are stuck to, and how they are printed. Just for this device.</p>
+    <div class="walls"><button type="button" class="wall-pick" data-wall="paint" aria-pressed="false"><span class="wall-swatch w-paint"></span>Painted wall</button><button type="button" class="wall-pick" data-wall="locker" aria-pressed="false"><span class="wall-swatch w-locker"></span>Locker</button><button type="button" class="wall-pick" data-wall="notebook" aria-pressed="true"><span class="wall-swatch w-notebook"></span>Notebook</button><button type="button" class="wall-pick" data-wall="cork" aria-pressed="false"><span class="wall-swatch w-cork"></span>Corkboard</button><button type="button" class="wall-pick" data-wall="kraft" aria-pressed="false"><span class="wall-swatch w-kraft"></span>Cardboard</button><button type="button" class="wall-pick" data-wall="concrete" aria-pressed="false"><span class="wall-swatch w-concrete"></span>Concrete</button></div><div class="choices"><button type="button" class="choice plain" data-texture="halftone" aria-pressed="false">Halftone print</button><button type="button" class="choice plain" data-texture="grain" aria-pressed="false">Paper grain</button><button type="button" class="choice plain" data-texture="none" aria-pressed="true">Smooth</button></div></div>
     <div class="set-block"><h3>Your phone</h3><p>Synced just now.</p><ol class="steps"><li><p>Make a key that can only reach your private notes. GitHub opens with it filled in: under Repository access choose <strong>Only select repositories</strong> and pick <strong>bandwagon-scraps</strong>, then Generate token and copy it.</p>
         <button type="button" class="big" data-act="new-key"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8.5" y="5" width="7" height="14" rx="1.6" fill="#FAFAF7"/><circle cx="12" cy="16.6" r=".9" fill="#313D45"/></svg>Make a phone key on GitHub</button></li>
-      <li><p>Paste the key here. Bandwagon checks it, then shows a code. The key is never kept on this Mac.</p>
+      <li><p>Paste the key here. STKRS checks it, then shows a code. The key is never kept on this Mac.</p>
         <form class="own" data-own="key"><label class="visually-hidden" for="phone-key">Phone key</label><input id="phone-key" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false"><button type="submit">Check it</button></form>
         </li></ol></div>
     <div class="set-block"><h3>Your notes</h3><p>Every scrap is one plain markdown file, here and in your private repo bandwagon-scraps. Mother, Claude or any app can read them.</p>
@@ -767,9 +914,10 @@ exports[`pinned markup > settings 1`] = `
 `;
 
 exports[`pinned markup > settings 2`] = `
-"<div class="sheet-head"><button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
-  <span class="kind"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M6.4 5v2.4M9.6 8.6V11"/></svg>Settings</span><span class="spacer"></span></div><div class="sheet-body">
-    <div class="set-block"><h3>Your phone</h3><p>Your phone sends scraps to your private notes repo; this Mac picks them up by itself.</p><ol class="steps"><li><p><strong>Scan this with your iPhone's camera.</strong> Bandwagon opens. Tap Share, then Add to Home Screen. From then on, anything you type there is on this Mac in seconds.</p>
+"<div class="sheet-head"><button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+  <span class="kind"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M6.4 5v2.4M9.6 8.6V11"/></svg>Settings</span><span class="spacer"></span></div><div class="sheet-body"><div class="set-block"><h3>The wall</h3><p>What your stickers are stuck to, and how they are printed. Just for this device.</p>
+    <div class="walls"><button type="button" class="wall-pick" data-wall="paint" aria-pressed="true"><span class="wall-swatch w-paint"></span>Painted wall</button><button type="button" class="wall-pick" data-wall="locker" aria-pressed="false"><span class="wall-swatch w-locker"></span>Locker</button><button type="button" class="wall-pick" data-wall="notebook" aria-pressed="false"><span class="wall-swatch w-notebook"></span>Notebook</button><button type="button" class="wall-pick" data-wall="cork" aria-pressed="false"><span class="wall-swatch w-cork"></span>Corkboard</button><button type="button" class="wall-pick" data-wall="kraft" aria-pressed="false"><span class="wall-swatch w-kraft"></span>Cardboard</button><button type="button" class="wall-pick" data-wall="concrete" aria-pressed="false"><span class="wall-swatch w-concrete"></span>Concrete</button></div><div class="choices"><button type="button" class="choice plain" data-texture="halftone" aria-pressed="true">Halftone print</button><button type="button" class="choice plain" data-texture="grain" aria-pressed="false">Paper grain</button><button type="button" class="choice plain" data-texture="none" aria-pressed="false">Smooth</button></div></div>
+    <div class="set-block"><h3>Your phone</h3><p>Your phone sends scraps to your private notes repo; this Mac picks them up by itself.</p><ol class="steps"><li><p><strong>Scan this with your iPhone's camera.</strong> STKRS opens. Tap Share, then Add to Home Screen. From then on, anything you type there is on this Mac in seconds.</p>
         <div class="qr" aria-label="Pairing code for your phone"><svg></svg></div>
         <p><button type="button" class="big quiet" data-act="copy-link">No camera handy? Copy the link and paste it in Safari on the phone</button></p></li></ol></div>
     <div class="set-block"><h3>Your notes</h3><p>Every scrap is one plain markdown file, here and in your private repo bandwagon-scraps. Mother, Claude or any app can read them.</p>
@@ -777,22 +925,177 @@ exports[`pinned markup > settings 2`] = `
     <div class="set-block"><h3>Bring in Google Keep</h3>
   <p>At takeout.google.com choose only Keep, download it and open the zip. Then choose every .json file in its Keep folder here. Pinned stays pinned, archived notes come in already checked off, and each one is sorted for you.</p>
   <label class="big file-btn"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Choose Keep files<input type="file" id="keep-files" accept=".json,application/json" multiple></label></div>
-    <div class="set-block"><h3>Mother</h3><p>Mother is not on this Mac yet. When she is, Bandwagon tells her what your scraps become.</p></div>
+    <div class="set-block"><h3>Mother</h3><p>Mother is not on this Mac yet. When she is, STKRS tells her what your scraps become.</p></div>
   </div>"
 `;
 
 exports[`pinned markup > settings 3`] = `
-"<div class="sheet-head"><button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
-  <span class="kind"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M6.4 5v2.4M9.6 8.6V11"/></svg>Settings</span><span class="spacer"></span></div><div class="sheet-body"><div class="set-block"><h3>Sync with your Mac</h3><p>Open Bandwagon on your Mac, go to Settings, and scan the code it shows with this phone's camera. Or paste the link from your Mac here.</p>
-       <form class="own" data-own="link"><label class="visually-hidden" for="pair-link">Pairing link</label><input id="pair-link" placeholder="Paste the link from your Mac" autocomplete="off" spellcheck="false"><button type="submit">Pair</button></form></div><div class="set-block"><h3>On your home screen</h3><p>In Safari tap Share, then Add to Home Screen. Bandwagon then opens like an app, straight to the box to type in.</p></div><div class="set-block"><h3>Bring in Google Keep</h3>
+"<div class="sheet-head"><button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+  <span class="kind"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M6.4 5v2.4M9.6 8.6V11"/></svg>Settings</span><span class="spacer"></span></div><div class="sheet-body"><div class="set-block"><h3>The wall</h3><p>What your stickers are stuck to, and how they are printed. Just for this device.</p>
+    <div class="walls"><button type="button" class="wall-pick" data-wall="paint" aria-pressed="true"><span class="wall-swatch w-paint"></span>Painted wall</button><button type="button" class="wall-pick" data-wall="locker" aria-pressed="false"><span class="wall-swatch w-locker"></span>Locker</button><button type="button" class="wall-pick" data-wall="notebook" aria-pressed="false"><span class="wall-swatch w-notebook"></span>Notebook</button><button type="button" class="wall-pick" data-wall="cork" aria-pressed="false"><span class="wall-swatch w-cork"></span>Corkboard</button><button type="button" class="wall-pick" data-wall="kraft" aria-pressed="false"><span class="wall-swatch w-kraft"></span>Cardboard</button><button type="button" class="wall-pick" data-wall="concrete" aria-pressed="false"><span class="wall-swatch w-concrete"></span>Concrete</button></div><div class="choices"><button type="button" class="choice plain" data-texture="halftone" aria-pressed="true">Halftone print</button><button type="button" class="choice plain" data-texture="grain" aria-pressed="false">Paper grain</button><button type="button" class="choice plain" data-texture="none" aria-pressed="false">Smooth</button></div></div><div class="set-block"><h3>Sync with your Mac</h3><p>Open STKRS on your Mac, go to Settings, and scan the code it shows with this phone's camera. Or paste the link from your Mac here.</p>
+       <form class="own" data-own="link"><label class="visually-hidden" for="pair-link">Pairing link</label><input id="pair-link" placeholder="Paste the link from your Mac" autocomplete="off" spellcheck="false"><button type="submit">Pair</button></form></div><div class="set-block"><h3>On your home screen</h3><p>In Safari tap Share, then Add to Home Screen. STKRS then opens like an app, straight to the box to type in.</p></div><div class="set-block"><h3>Bring in Google Keep</h3>
   <p>At takeout.google.com choose only Keep, download it and open the zip. Then choose every .json file in its Keep folder here. Pinned stays pinned, archived notes come in already checked off, and each one is sorted for you.</p>
   <label class="big file-btn"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Choose Keep files<input type="file" id="keep-files" accept=".json,application/json" multiple></label></div></div>"
 `;
 
 exports[`pinned markup > settings 4`] = `
-"<div class="sheet-head"><button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
-  <span class="kind"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M6.4 5v2.4M9.6 8.6V11"/></svg>Settings</span><span class="spacer"></span></div><div class="sheet-body"><div class="set-block"><h3>Sync with your Mac</h3><p>Synced.</p><button type="button" class="big" data-act="sync"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8.5" y="5" width="7" height="14" rx="1.6" fill="#FAFAF7"/><circle cx="12" cy="16.6" r=".9" fill="#313D45"/></svg>Sync now</button>
+"<div class="sheet-head"><button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+  <span class="kind"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M6.4 5v2.4M9.6 8.6V11"/></svg>Settings</span><span class="spacer"></span></div><div class="sheet-body"><div class="set-block"><h3>The wall</h3><p>What your stickers are stuck to, and how they are printed. Just for this device.</p>
+    <div class="walls"><button type="button" class="wall-pick" data-wall="paint" aria-pressed="true"><span class="wall-swatch w-paint"></span>Painted wall</button><button type="button" class="wall-pick" data-wall="locker" aria-pressed="false"><span class="wall-swatch w-locker"></span>Locker</button><button type="button" class="wall-pick" data-wall="notebook" aria-pressed="false"><span class="wall-swatch w-notebook"></span>Notebook</button><button type="button" class="wall-pick" data-wall="cork" aria-pressed="false"><span class="wall-swatch w-cork"></span>Corkboard</button><button type="button" class="wall-pick" data-wall="kraft" aria-pressed="false"><span class="wall-swatch w-kraft"></span>Cardboard</button><button type="button" class="wall-pick" data-wall="concrete" aria-pressed="false"><span class="wall-swatch w-concrete"></span>Concrete</button></div><div class="choices"><button type="button" class="choice plain" data-texture="halftone" aria-pressed="true">Halftone print</button><button type="button" class="choice plain" data-texture="grain" aria-pressed="false">Paper grain</button><button type="button" class="choice plain" data-texture="none" aria-pressed="false">Smooth</button></div></div><div class="set-block"><h3>Sync with your Mac</h3><p>Synced.</p><button type="button" class="big" data-act="sync"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8.5" y="5" width="7" height="14" rx="1.6" fill="#FAFAF7"/><circle cx="12" cy="16.6" r=".9" fill="#313D45"/></svg>Sync now</button>
        <p><button type="button" class="big quiet" data-act="forget">Unpair this phone</button></p></div><div class="set-block"><h3>Bring in Google Keep</h3>
   <p>At takeout.google.com choose only Keep, download it and open the zip. Then choose every .json file in its Keep folder here. Pinned stays pinned, archived notes come in already checked off, and each one is sorted for you.</p>
   <label class="big file-btn"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Choose Keep files<input type="file" id="keep-files" accept=".json,application/json" multiple></label></div></div>"
+`;
+
+exports[`pinned markup > stickers and the wall 1`] = `
+[
+  "<article class="card sticker s-label c-cobalt e-white" style="--tilt:-1.1deg" data-shelf="Pinned" data-id="20261202-140001-aaaa" tabindex="0" role="button" aria-label="Open: Reel 1">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Reel 1</h4>
+    <p class="card-rest">more words</p>
+    
+    <div class="card-foot">1 h ago · from your phone</div>
+    </div></div><span class="st-tape" aria-hidden="true"></span>
+  </article>",
+  "<article class="card sticker s-ticket c-white e-white" style="--tilt:0.8deg" data-shelf="Lists &amp; errands" data-id="20261202-140002-aaaa" tabindex="0" role="button" aria-label="Open: Gaffer tape">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Gaffer tape</h4>
+    
+    <ul class="items"><li class=""><button type="button" class="tick" data-tick="1" aria-pressed="false" aria-label="Tick black"></button><span>black</span></li><li class="done"><button type="button" class="tick" data-tick="2" aria-pressed="true" aria-label="Untick white"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>white</span></li></ul>
+    <div class="card-foot">1 of 2 · 1 h ago</div>
+    </div></div>
+  </article>",
+  "<article class="card sticker s-badge c-cream e-white" style="--tilt:-2.2deg" data-shelf="Writing" data-id="20261202-140003-aaaa" tabindex="0" role="button" aria-label="Open: Manifesto">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Manifesto</h4>
+    <p class="card-rest">word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word…</p>
+    
+    <div class="card-foot">Became a newsletter · 1 h ago</div>
+    </div></div>
+  </article>",
+  "<article class="card sticker s-label c-yellow e-white" style="--tilt:-0.3deg" data-shelf="Shoots &amp; looks" data-id="20261202-140004-aaaa" tabindex="0" role="button" aria-label="Open: Reel 4">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Reel 4</h4>
+    <p class="card-rest">more words</p>
+    
+    <div class="card-foot">Became a shoot and zine · 1 h ago</div>
+    </div></div>
+  </article>",
+  "<article class="card sticker s-label c-tomato e-white" style="--tilt:1.6deg" data-shelf="Clients &amp; calls" data-id="20261202-140005-aaaa" tabindex="0" role="button" aria-label="Open: Reel 5">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Reel 5</h4>
+    <p class="card-rest">more words</p>
+    
+    <div class="card-foot">Became a client job · 1 h ago</div>
+    </div></div>
+  </article>",
+  "<article class="card sticker s-oval c-lime e-both" style="--tilt:-1.4deg" data-shelf="Zines" data-id="20261202-140006-aaaa" tabindex="0" role="button" aria-label="Open: Short line">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Short line</h4>
+    
+    
+    <div class="card-foot">1 h ago</div>
+    </div></div>
+  </article>",
+]
+`;
+
+exports[`pinned markup > stickers and the wall 2`] = `
+"<div class="wall-head"><div class="count-sticker sticker s-oval c-tomato e-white" aria-hidden="true"><div class="st-cut"><div class="st-body"><b>5</b><small>loose</small></div></div></div>
+    <div class="wall-words"><h2>5 loose scraps</h2><p>Stuck up by shelf. Open one to grow it, restick it, or say what it became.</p></div></div><div class="shelves"><section class="shelf" data-shelf="Pinned" aria-label="Pinned">
+    <div class="shelf-head"><h3 class="dymo c-black" style="--tilt:-0.75deg">Pinned</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card sticker s-label c-cobalt e-white" style="--tilt:-1.1deg" data-shelf="Pinned" data-id="20261202-140001-aaaa" tabindex="0" role="button" aria-label="Open: Reel 1">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Reel 1</h4>
+    <p class="card-rest">more words</p>
+    
+    <div class="card-foot">1 h ago · from your phone</div>
+    </div></div><span class="st-tape" aria-hidden="true"></span>
+  </article></div></section><section class="shelf" data-shelf="Clients &amp; calls" aria-label="Clients &amp; calls">
+    <div class="shelf-head"><h3 class="dymo c-tomato" style="--tilt:0.3deg">Clients &amp; calls</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card sticker s-label c-tomato e-white" style="--tilt:1.6deg" data-shelf="Clients &amp; calls" data-id="20261202-140005-aaaa" tabindex="0" role="button" aria-label="Open: Reel 5">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Reel 5</h4>
+    <p class="card-rest">more words</p>
+    
+    <div class="card-foot">Became a client job · 1 h ago</div>
+    </div></div>
+  </article></div></section><section class="shelf" data-shelf="Writing" aria-label="Writing">
+    <div class="shelf-head"><h3 class="dymo c-cream" style="--tilt:-0.1deg">Writing</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card sticker s-badge c-cream e-white" style="--tilt:-2.2deg" data-shelf="Writing" data-id="20261202-140003-aaaa" tabindex="0" role="button" aria-label="Open: Manifesto">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Manifesto</h4>
+    <p class="card-rest">word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word…</p>
+    
+    <div class="card-foot">Became a newsletter · 1 h ago</div>
+    </div></div>
+  </article></div></section><section class="shelf" data-shelf="Lists &amp; errands" aria-label="Lists &amp; errands">
+    <div class="shelf-head"><h3 class="dymo c-white" style="--tilt:0deg">Lists &amp; errands</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card sticker s-ticket c-white e-white" style="--tilt:0.8deg" data-shelf="Lists &amp; errands" data-id="20261202-140002-aaaa" tabindex="0" role="button" aria-label="Open: Gaffer tape">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Gaffer tape</h4>
+    
+    <ul class="items"><li class=""><button type="button" class="tick" data-tick="1" aria-pressed="false" aria-label="Tick black"></button><span>black</span></li><li class="done"><button type="button" class="tick" data-tick="2" aria-pressed="true" aria-label="Untick white"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>white</span></li></ul>
+    <div class="card-foot">1 of 2 · 1 h ago</div>
+    </div></div>
+  </article></div></section><section class="shelf" data-shelf="Zines" aria-label="Zines">
+    <div class="shelf-head"><h3 class="dymo c-brown" style="--tilt:-0.65deg">Zines</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card sticker s-oval c-lime e-both" style="--tilt:-1.4deg" data-shelf="Zines" data-id="20261202-140006-aaaa" tabindex="0" role="button" aria-label="Open: Short line">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Short line</h4>
+    
+    
+    <div class="card-foot">1 h ago</div>
+    </div></div>
+  </article></div></section></div>"
+`;
+
+exports[`pinned markup > stickers and the wall 3`] = `
+"<div class="paired-note"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8.5" y="5" width="7" height="14" rx="1.6" fill="#FAFAF7"/><circle cx="12" cy="16.6" r=".9" fill="#313D45"/></svg><span>These scraps are only on this phone. Pair it with STKRS on your Mac and they go there by themselves.</span><button type="button" data-pair>Pair</button></div><div class="wall-head"><div class="count-sticker sticker s-oval c-tomato e-white" aria-hidden="true"><div class="st-cut"><div class="st-body"><b>5</b><small>loose</small></div></div></div>
+    <div class="wall-words"><h2>5 loose scraps</h2><p>Matching what you typed.</p></div></div><div class="shelves"><section class="shelf" data-shelf="Pinned" aria-label="Pinned">
+    <div class="shelf-head"><h3 class="dymo c-black" style="--tilt:-0.75deg">Pinned</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card sticker s-label c-cobalt e-white" style="--tilt:-1.1deg" data-shelf="Pinned" data-id="20261202-140001-aaaa" tabindex="0" role="button" aria-label="Open: Reel 1">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Reel 1</h4>
+    <p class="card-rest">more words</p>
+    
+    <div class="card-foot">1 h ago · from your phone</div>
+    </div></div><span class="st-tape" aria-hidden="true"></span>
+  </article></div></section><section class="shelf" data-shelf="Clients &amp; calls" aria-label="Clients &amp; calls">
+    <div class="shelf-head"><h3 class="dymo c-tomato" style="--tilt:0.3deg">Clients &amp; calls</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card sticker s-label c-tomato e-white" style="--tilt:1.6deg" data-shelf="Clients &amp; calls" data-id="20261202-140005-aaaa" tabindex="0" role="button" aria-label="Open: Reel 5">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Reel 5</h4>
+    <p class="card-rest">more words</p>
+    
+    <div class="card-foot">Became a client job · 1 h ago</div>
+    </div></div>
+  </article></div></section><section class="shelf" data-shelf="Writing" aria-label="Writing">
+    <div class="shelf-head"><h3 class="dymo c-cream" style="--tilt:-0.1deg">Writing</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card sticker s-badge c-cream e-white" style="--tilt:-2.2deg" data-shelf="Writing" data-id="20261202-140003-aaaa" tabindex="0" role="button" aria-label="Open: Manifesto">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Manifesto</h4>
+    <p class="card-rest">word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word…</p>
+    
+    <div class="card-foot">Became a newsletter · 1 h ago</div>
+    </div></div>
+  </article></div></section><section class="shelf" data-shelf="Lists &amp; errands" aria-label="Lists &amp; errands">
+    <div class="shelf-head"><h3 class="dymo c-white" style="--tilt:0deg">Lists &amp; errands</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card sticker s-ticket c-white e-white" style="--tilt:0.8deg" data-shelf="Lists &amp; errands" data-id="20261202-140002-aaaa" tabindex="0" role="button" aria-label="Open: Gaffer tape">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Gaffer tape</h4>
+    
+    <ul class="items"><li class=""><button type="button" class="tick" data-tick="1" aria-pressed="false" aria-label="Tick black"></button><span>black</span></li><li class="done"><button type="button" class="tick" data-tick="2" aria-pressed="true" aria-label="Untick white"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>white</span></li></ul>
+    <div class="card-foot">1 of 2 · 1 h ago</div>
+    </div></div>
+  </article></div></section><section class="shelf" data-shelf="Zines" aria-label="Zines">
+    <div class="shelf-head"><h3 class="dymo c-brown" style="--tilt:-0.65deg">Zines</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card sticker s-oval c-lime e-both" style="--tilt:-1.4deg" data-shelf="Zines" data-id="20261202-140006-aaaa" tabindex="0" role="button" aria-label="Open: Short line">
+    <div class="st-cut"><div class="st-body">
+    <h4 class="card-title">Short line</h4>
+    
+    
+    <div class="card-foot">1 h ago</div>
+    </div></div>
+  </article></div></section></div>"
 `;

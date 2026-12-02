@@ -7,6 +7,7 @@ import { edited } from '../logic/ids.mjs';
 import { toggleItem, titleOf, asChecklist } from '../logic/words.mjs';
 import { moveTo } from '../logic/sort.mjs';
 import { addBecame, bringBack, dropBecame, labelOf, moveOn } from '../logic/became.mjs';
+import { restick, unstick, SHAPES, COLORS, EDGES } from '../logic/stickers.mjs';
 
 export function openScrap(id, ctx) {
   let scrap = ctx.get(id);
@@ -67,21 +68,26 @@ export function openScrap(id, ctx) {
     if (act !== 'bin') view.armed = false;
     if (hit.dataset.tick !== undefined) return keep({ ...scrap, text: toggleItem(scrap.text, Number(hit.dataset.tick)), changed: iso() });
     if (hit.dataset.row) { view.open = view.open === hit.dataset.row ? '' : hit.dataset.row; return paint(); }
-    if (hit.dataset.shelf !== undefined) return keep(moveTo(scrap, hit.dataset.shelf), hit.dataset.shelf ? `Moved to ${hit.dataset.shelf}.` : 'Bandwagon sorts it again.');
+    for (const [part, list] of [['shape', SHAPES], ['color', COLORS], ['edge', EDGES]]) {
+      const id = hit.dataset[part];
+      if (id) return keep(restick(scrap, part, id, iso()), `Restuck: ${list.find((x) => x.id === id).label.toLowerCase()}.`);
+    }
+    if (act === 'unstick') return keep(unstick(scrap, iso()), 'STKRS chooses its sticker again.');
+    if (hit.dataset.shelf !== undefined) return keep(moveTo(scrap, hit.dataset.shelf), hit.dataset.shelf ? `Moved to ${hit.dataset.shelf}.` : 'STKRS sorts it again.');
     if (hit.dataset.became) {
       const what = hit.dataset.became;
       const had = scrap.became.includes(what);
       return keep(had ? dropBecame(scrap, what, iso()) : addBecame(scrap, what, iso()), had ? `Took off ${labelOf(what).toLowerCase()}.` : `Noted: it became ${labelOf(what).toLowerCase()}.`);
     }
     if (act === 'close') return sheet.close();
-    if (act === 'pin') return keep({ ...scrap, pinned: !scrap.pinned, changed: iso() }, scrap.pinned ? 'Unpinned.' : 'Pinned to the top of the van.');
+    if (act === 'pin') return keep({ ...scrap, pinned: !scrap.pinned, changed: iso() }, scrap.pinned ? 'Unpinned.' : 'Pinned to the top of the wall.');
     if (act === 'read') { view.reading = !view.reading; return paint(); }
     if (act === 'grow') {
       view.reading = false;
       return keep({ ...scrap, kind: 'page', text: scrap.text, changed: iso() }, 'It is a page now. Write as much as you like.');
     }
     if (act === 'moved') { await keep(moveOn(scrap, iso()), 'Checked off. It lives on in Routes.'); return sheet.close(); }
-    if (act === 'back') return keep(bringBack(scrap, iso()), 'Back in the van.');
+    if (act === 'back') return keep(bringBack(scrap, iso()), 'Back on the wall.');
     if (act === 'bin') {
       if (!view.armed) { view.armed = true; paint(); return toast('Press again to throw it away for good.'); }
       sheet.close();

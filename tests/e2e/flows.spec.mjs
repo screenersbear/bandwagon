@@ -70,3 +70,31 @@ test('on the phone, unpaired: scraps stay on the phone and nothing is sent', asy
   await expect(page.locator('.card', { hasText: 'Only here for now' })).toBeVisible();
   expect(calls).toBe(0);
 });
+
+test('stickers: restick a scrap, then change the wall and the print', async ({ page, baseURL }) => {
+  const problems = watch(page, new URL(baseURL).origin);
+  await page.goto('/');
+  await page.locator('#capture-text').fill('Rent the smoke machine');
+  await page.locator('#capture .capture-go').click();
+  const card = page.locator('.card', { hasText: 'Rent the smoke machine' });
+  await expect(card).toHaveClass(/s-pill/);
+  await expect(card).toHaveClass(/e-white/);
+  await card.click();
+  await page.locator('[data-row="sticker"]').click();
+  await page.locator('[data-shape="cloud"]').click();
+  await page.locator('[data-color="lime"]').click();
+  await page.locator('[data-edge="dark"]').click();
+  await expect(page.locator('[data-edge="dark"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(card).toHaveClass(/sticker s-cloud c-lime e-dark/);
+  await page.locator('[data-act="unstick"]').click();
+  await expect(card).toHaveClass(/sticker s-pill c-\w+ e-white/);
+  await page.locator('[data-act="close"]').click();
+  await page.locator('#settings-btn').click();
+  await page.locator('[data-wall="cork"]').click();
+  await page.locator('[data-texture="grain"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-wall', 'cork');
+  await expect(page.locator('html')).toHaveAttribute('data-texture', 'grain');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-wall', 'cork');
+  expect(problems).toEqual([]);
+});
