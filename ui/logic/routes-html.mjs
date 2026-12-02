@@ -5,7 +5,7 @@ import { pathOf, routeOf, STEP } from './route.mjs';
 import { titleOf } from './words.mjs';
 import { labelOf, isKnown } from './became.mjs';
 import { picto } from './icons.mjs';
-import { whenWords } from './van-html.mjs';
+import { whenWords } from './wall-html.mjs';
 
 export function routesSvg(scraps) {
   const r = routeOf(scraps.filter((s) => s.became.length), (s) => titleOf(s.text, 60));

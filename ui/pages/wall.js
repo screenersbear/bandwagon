@@ -1,11 +1,11 @@
-// The van: every loose scrap, on its shelf. A press on a card opens it; a press on a list item ticks it right there.
-import { vanHtml } from '../logic/van-html.mjs';
+// The wall: every loose scrap, stuck up on its shelf. A press on a sticker opens it; a press on a list item ticks it there.
+import { wallHtml } from '../logic/wall-html.mjs';
 import { findIn } from '../logic/search.mjs';
 
 // ctx: { scraps, query, paired, onOpen(id), onTick(id, line), onPair() }
-export function renderVan(el, ctx) {
+export function renderWall(el, ctx) {
   const shown = ctx.query ? findIn(ctx.scraps, ctx.query) : ctx.scraps;
-  el.innerHTML = vanHtml(shown, { paired: ctx.paired, searching: !!ctx.query });
+  el.innerHTML = wallHtml(shown, { paired: ctx.paired, searching: !!ctx.query });
   el.onclick = (event) => {
     const tick = event.target.closest('[data-tick]');
     const card = event.target.closest('.card');

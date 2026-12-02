@@ -1,5 +1,5 @@
 // The menu bar icon and its short list: how sync is doing on top, then New scrap (also Control-Option-N from any app),
-// Open Bandwagon, Small window, Open at login and Quit. Quitting is only here: closing the window keeps Bandwagon
+// Open STKRS, Small window, Open at login and Quit. Quitting is only here: closing the window keeps STKRS
 // running, so the phone's scraps keep landing in the notes folder and the shortcut always works.
 import AppKit
 import ServiceManagement
@@ -17,7 +17,7 @@ final class MenuBar: NSObject, NSMenuDelegate {
     override init() {
         super.init()
         item.button?.image = Glyph.menuBar(trouble: false)
-        item.button?.toolTip = "Bandwagon"
+        item.button?.toolTip = "STKRS"
         menu.delegate = self
         menu.autoenablesItems = false
         item.menu = menu
@@ -50,13 +50,13 @@ final class MenuBar: NSObject, NSMenuDelegate {
         let jot = action("New scrap", #selector(capture), key: "n")
         jot.keyEquivalentModifierMask = [.control, .option]
         menu.addItem(jot)
-        menu.addItem(action("Open Bandwagon", #selector(showApp)))
+        menu.addItem(action("Open STKRS", #selector(showApp)))
         menu.addItem(action("Small window", #selector(toggleCompact)))
         menu.addItem(.separator())
         let login = action("Open at login", #selector(toggleLogin))
         login.state = MenuBar.loginOn ? .on : .off
         menu.addItem(login)
-        menu.addItem(action("Quit Bandwagon", #selector(quitNow), key: "q"))
+        menu.addItem(action("Quit STKRS", #selector(quitNow), key: "q"))
     }
 
     static var quitting = false
@@ -65,10 +65,11 @@ final class MenuBar: NSObject, NSMenuDelegate {
     @objc private func capture() { onCapture?() }
     @objc private func toggleCompact() { onCompact?() }
 
-    // The very first run adds Bandwagon to the login items; after that this menu line turns it on and off.
+    // The very first run adds STKRS to the login items; after that this menu line turns it on and off. The key changed
+    // with the rename to STKRS (2026-12-02), so the renamed app asks once more and the login item points at STKRS.app.
     func firstRunLogin() {
-        guard !UserDefaults.standard.bool(forKey: "askedLogin") else { return }
-        UserDefaults.standard.set(true, forKey: "askedLogin")
+        guard !UserDefaults.standard.bool(forKey: "askedLoginSTKRS") else { return }
+        UserDefaults.standard.set(true, forKey: "askedLoginSTKRS")
         try? SMAppService.mainApp.register()
         build()
     }

@@ -1,4 +1,4 @@
-# Bandwagon and Mother
+# STKRS (Bandwagon) and Mother
 
 Mother (shakusky-brain) is the home AI on the Mac. Bandwagon works without her and gets better with her.
 
@@ -30,4 +30,4 @@ Building that reading on Mother's side is a separate change in shakusky-brain; i
 ## Scanned notebooks
 
 A scanned page goes to Mother as usual. When she turns it into text she can drop it in `scraps/` as a new file (any id
-in the form `YYYYMMDD-HHMMSS-abcd`, `from: mac`, `sorted_by: mother`). It shows up in the van like any other scrap.
+in the form `YYYYMMDD-HHMMSS-abcd`, `from: mac`, `sorted_by: mother`). It shows up on the wall like any other scrap.

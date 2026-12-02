@@ -1,14 +1,14 @@
-/* Bandwagon's colours and type (docs/DESIGN.md). Warm 70s: the Olivetti poster's orange and aqua, the van's tape
-   stripes (mustard, orange, red), his berry blade black for ink and his near-white paper. No magenta, no blue next to
-   pink. Type: Helvetica (the Olivetti poster's own) for everything people read, set quiet and left; the wordmark is
-   the only display type, drawn as stripes. No font files are downloaded. */
+/* STKRS' colours and type (docs/DESIGN.md). Stickers on a wall: flat print inks (stickers.css), rich black for
+   ink, warm white paper for the open note and Settings. The names below stay from the first look so every file keeps
+   working: aqua is now cobalt, mustard the sticker yellow, red the tomato. Type: a heavy rounded face for anything
+   printed on a sticker, Helvetica for reading. No font files are downloaded. */
 :root {
-  --paper: #FAFAF7; --ink: #313D45; --ink-2: #5C666D; --line: #D9D4C7;
-  --orange: #EE8A3C; --aqua: #7CC5BB; --mustard: #E9B23B; --red: #C9452E; --brown: #7A4E2D;
-  --cream: #F3E6C8; --shag: #E6D2A4; --seat: #EBD9B0;
+  --paper: #FFFDF8; --ink: #1B1B1B; --ink-2: #5A5650; --line: #DDD7CB;
+  --orange: #F08A24; --aqua: #2343C4; --mustard: #F2C230; --red: #E8432B; --brown: #4A2C2A; --cream: #F1ECE1;
   --bar: 52px; --edge: 2px; --frame-r: 12px; --ease: cubic-bezier(.2, .7, .2, 1);
   --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
   --round: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Helvetica Neue", Helvetica, sans-serif;
+  --display: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Arial Black", "Helvetica Neue", Helvetica, sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -16,7 +16,7 @@ html, body { margin: 0; height: 100%; }
 body { font: 15px/1.45 var(--sans); color: var(--ink); background: var(--ink); -webkit-font-smoothing: antialiased; overflow: hidden; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 input, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--aqua); outline-offset: 2px; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 [hidden] { display: none !important; }
 
@@ -26,9 +26,6 @@ input, textarea { font: inherit; color: inherit; }
 
 /* The quiet label style: small capitals, spaced. */
 .label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
-
-/* Tape: three thin stripes, the van's side stripes, used as dividers and card edges. One grid, colour swapped per shelf. */
-.tape { display: block; height: 11px; background: linear-gradient(var(--s1) 0 3px, transparent 3px 4px, var(--s2) 4px 7px, transparent 7px 8px, var(--s3) 8px 11px); }
 
 .toast {
   position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); max-width: min(560px, 90vw);

@@ -1,18 +1,19 @@
 #!/bin/bash
-# Bandwagon: puts the engine and the screens in place, makes sure the notes folder is a private copy of his
+# STKRS (first called Bandwagon): puts the engine and the screens in place, makes sure the notes folder is a private copy of his
 # bandwagon-scraps repo, and builds the app into Applications. Double-click this file, or let App Hub run it (it does,
 # by itself, whenever a change is merged). Run it again any time: it only changes what changed. Nothing is paid for, and
 # his notes never go anywhere but his own private repo.
 set -e
 cd "$(dirname "$0")"
 REPO="$(pwd)"
-APP="/Applications/Bandwagon.app"
+APP="/Applications/STKRS.app"
+OLD_APP="/Applications/Bandwagon.app" # the name before STKRS (2026-12-02): taken away once STKRS.app is in place
 SUPPORT="$HOME/Library/Application Support/bandwagon"
-NOTES="$HOME/Documents/Bandwagon"
+NOTES="$HOME/Documents/Bandwagon" # the notes keep their folder and repo names; only what he sees is called STKRS
 NOTES_REPO="screenersbear/bandwagon-scraps"
 export PATH="$HOME/.local/node/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
-# Stops Bandwagon for its update: the app (it only quits from its menu bar otherwise) and its engine.
-stop_app() { pkill -x Bandwagon 2>/dev/null || true; pkill -f "bandwagon/app/bin/bandwagon-engine.mjs" 2>/dev/null || true; sleep 2; }
+# Stops STKRS for its update: the app (it only quits from its menu bar otherwise), its old name, and its engine.
+stop_app() { pkill -x STKRS 2>/dev/null || true; pkill -x Bandwagon 2>/dev/null || true; pkill -f "bandwagon/app/bin/bandwagon-engine.mjs" 2>/dev/null || true; sleep 2; }
 say() { printf "\n\033[1m%s\033[0m\n" "$1"; }
 
 say "[1 of 4] Checking the tools"
@@ -47,7 +48,8 @@ cp "$REPO/package.json" "$SUPPORT/app/package.json"
 say "[4 of 4] Checking the app itself"
 STAMP="$(cat "$REPO"/mac/*.swift "$REPO/mac/Info.plist" | shasum -a 256 | cut -d' ' -f1)"
 WAS_OPEN=0
-pgrep -f "$APP/Contents/MacOS/Bandwagon" >/dev/null && WAS_OPEN=1
+pgrep -f "$APP/Contents/MacOS/STKRS" >/dev/null && WAS_OPEN=1
+pgrep -f "$OLD_APP/Contents/MacOS/Bandwagon" >/dev/null && WAS_OPEN=1
 SIGNING="$HOME/Library/Application Support/Bandwagon Signing"
 bash "$REPO/scripts/make-signing.sh" >/dev/null 2>&1 || true
 SIGN="-"
@@ -64,12 +66,12 @@ if [ "$ADHOC" = 0 ] && [ "$(cat "$APP/Contents/Resources/shell-stamp" 2>/dev/nul
 else
   echo "Building the app."
   BUILD="$(mktemp -d)"
-  NEW="$BUILD/Bandwagon.app"
+  NEW="$BUILD/STKRS.app"
   mkdir -p "$NEW/Contents/MacOS" "$NEW/Contents/Resources"
   swiftc -O -swift-version 5 "$REPO"/mac/*.swift -framework AppKit -framework WebKit -framework ServiceManagement -framework Carbon \
-    -o "$NEW/Contents/MacOS/Bandwagon"
-  "$NEW/Contents/MacOS/Bandwagon" --make-icon "$BUILD/Bandwagon.iconset"
-  iconutil -c icns "$BUILD/Bandwagon.iconset" -o "$NEW/Contents/Resources/Bandwagon.icns"
+    -o "$NEW/Contents/MacOS/STKRS"
+  "$NEW/Contents/MacOS/STKRS" --make-icon "$BUILD/STKRS.iconset"
+  iconutil -c icns "$BUILD/STKRS.iconset" -o "$NEW/Contents/Resources/STKRS.icns"
   cp "$REPO/mac/Info.plist" "$NEW/Contents/Info.plist"
   echo "$STAMP" > "$NEW/Contents/Resources/shell-stamp"
   bash "$REPO/scripts/sign-app.sh" "$NEW"
@@ -78,6 +80,11 @@ else
   mv "$NEW" "$APP"
   rm -rf "$BUILD"
 fi
+if [ -d "$OLD_APP" ]; then
+  echo "Taking away the old Bandwagon app (it is STKRS now)."
+  stop_app
+  rm -rf "$OLD_APP"
+fi
 
-say "Done. Opening Bandwagon."
+say "Done. Opening STKRS."
 open -g "$APP"

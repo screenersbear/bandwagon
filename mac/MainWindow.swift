@@ -1,4 +1,4 @@
-// Bandwagon's own window (taste.md, windowed mode): no macOS frame out of full screen. It is see-through with rounded
+// STKRS' own window (taste.md, windowed mode): no macOS frame out of full screen. It is see-through with rounded
 // corners, and the page draws its ink bar (the four ring buttons) and the thin ink edge. In full screen the corners go
 // square and the page drops its frame. Shrinking it past WindowForm.shrink turns it into the small form.
 import AppKit
@@ -48,7 +48,7 @@ extension AppDelegate {
         }
     }
 
-    // Closing the small form leaves Bandwagon in the menu bar, as closing the window does.
+    // Closing the small form leaves STKRS in the menu bar, as closing the window does.
     func closeSmall() {
         compact.panel?.orderOut(nil)
         NSApp.setActivationPolicy(.accessory)

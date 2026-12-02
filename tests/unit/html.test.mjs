@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { cardHtml, vanHtml, whenWords, ADD_ICON } from '../../ui/logic/van-html.mjs';
+import { cardHtml, stickerClass, wallHtml, whenWords } from '../../ui/logic/wall-html.mjs';
 import { routesHtml, routesSvg } from '../../ui/logic/routes-html.mjs';
 import { actionsHtml, checklistHtml, headHtml, rowsHtml, scrapHtml, wordsHtml } from '../../ui/logic/scrap-html.mjs';
-import { macSettingsHtml, phoneSettingsHtml } from '../../ui/logic/settings-html.mjs';
+import { lookHtml, macSettingsHtml, phoneSettingsHtml } from '../../ui/logic/settings-html.mjs';
 import { picto, ringIcon } from '../../ui/logic/icons.mjs';
 import { BUTTONS, ICONS, messageFor, pressOnBar, wordsFor } from '../../ui/logic/window-words.mjs';
 import { tidy } from '../../ui/logic/scrap-format.mjs';
@@ -23,7 +23,7 @@ describe('whenWords', () => {
   });
 });
 
-describe('the van', () => {
+describe('the wall', () => {
   it('a card escapes words and shows where it came from', () => {
     const html = cardHtml(mk(1, { text: '<b>hi</b>\nrest', from: 'phone', became: ['video'] }), NOW);
     expect(html).toContain('&lt;b&gt;hi&lt;/b&gt;');
@@ -42,17 +42,31 @@ describe('the van', () => {
     expect(cardHtml(mk(3, { pinned: true }), NOW)).toContain('data-shelf="Pinned"');
     expect(cardHtml(mk(4, { text: '' }), NOW)).toContain('Empty scrap');
   });
-  it('counts, benches, the pairing note and empty states', () => {
-    const html = vanHtml([mk(1), mk(2, { movedOn: '2026-12-02T00:00:00.000Z' })], { now: NOW, paired: false });
+  it('a card is a sticker: shape, colour, edge and a steady tilt', () => {
+    const html = cardHtml(mk(5, { text: 'one line', color: 'pink', edge: 'dark' }), NOW);
+    expect(html).toContain('class="card sticker s-pill c-pink e-dark"');
+    expect(html).toMatch(/style="--tilt:-?\d(\.\d)?deg"/);
+    expect(html).toContain('<div class="st-cut"><div class="st-body">');
+    expect(cardHtml(mk(5), NOW)).toContain('s-label c-cobalt e-white');
+    expect(cardHtml(mk(6, { pinned: true }), NOW)).toContain('class="st-tape"');
+    expect(cardHtml(mk(6), NOW)).not.toContain('st-tape');
+    expect(stickerClass(mk(1, { kind: 'list', sticker: 'cloud' }))).toBe('sticker s-cloud c-cobalt e-white');
+  });
+  it('a card with nothing to say underneath has no foot', () => {
+    expect(cardHtml({ ...mk(7), changed: 'never' }, NOW)).not.toContain('card-foot');
+    expect(cardHtml(mk(7), NOW)).toContain('card-foot');
+  });
+  it('counts, shelf tapes, the pairing note and empty states', () => {
+    const html = wallHtml([mk(1), mk(2, { movedOn: '2026-12-02T00:00:00.000Z' })], { now: NOW, paired: false });
     expect(html).toContain('1 loose scrap<');
     expect(html).toContain('data-pair');
-    expect(html).toContain('<h3>Video</h3>');
-    expect(vanHtml([mk(1), mk(2)], { now: NOW })).toContain('2 loose scraps');
-    expect(vanHtml([], {})).toContain('Nothing loose yet');
-    expect(vanHtml([], { searching: true })).toContain('Nothing matches');
-    expect(vanHtml([mk(1)], { searching: true })).toContain('Matching what you typed');
-    expect(vanHtml([])).toContain('porthole-count">0');
-    expect(ADD_ICON).toContain('<svg');
+    expect(html).toMatch(/<h3 class="dymo c-cobalt" style="--tilt:-?[\d.]+deg">Video<\/h3>/);
+    expect(html).toContain('<b>1</b><small>loose</small>');
+    expect(wallHtml([mk(1), mk(2)], { now: NOW })).toContain('2 loose scraps');
+    expect(wallHtml([], { searching: true })).toContain('Nothing matches');
+    expect(wallHtml([mk(1)], { searching: true })).toContain('Matching what you typed');
+    expect(wallHtml([])).toContain('<b>0</b>');
+    expect(wallHtml([])).toContain('The wall is bare');
   });
 });
 
@@ -109,7 +123,7 @@ describe('one scrap', () => {
     const shelf = rowsHtml(mk(1, { shelf: 'Zines', sortedBy: 'you' }), 'shelf');
     expect(shelf).toContain('Something else: name a shelf');
     expect(shelf).toContain('data-shelf="Zines"');
-    expect(shelf).toContain('Let Bandwagon sort it again');
+    expect(shelf).toContain('Let STKRS sort it again');
     expect(rowsHtml(mk(1), 'shelf')).not.toContain('sort it again');
     const became = rowsHtml(mk(1, { became: ['video', 'zine'], becameNote: 'on youtube' }), 'became');
     expect(became).toContain('data-became="video" aria-pressed="true"');
@@ -117,6 +131,8 @@ describe('one scrap', () => {
     expect(became).toContain('Something else: say what it became');
     expect(became).toContain('value="on youtube"');
     expect(rowsHtml(mk(1, { shelf: '' }))).toContain('>Ideas<');
+    expect(closed).toContain('data-row="sticker" aria-expanded="false"');
+    expect(rowsHtml(mk(1), 'sticker')).toContain('sticker-panel');
   });
   it('actions: grow, check off or bring back, and throw away twice', () => {
     expect(actionsHtml(mk(1))).toContain('Grow into a page');
@@ -142,6 +158,15 @@ describe('settings', () => {
     expect(code).toContain('Connected');
     expect(code).toContain('Syncing.');
   });
+  it('the wall block, on both, with his picks pressed', () => {
+    const mac = macSettingsHtml({ folder: '/x', look: { wall: 'cork', texture: 'grain' } });
+    expect(mac).toContain('data-wall="cork" aria-pressed="true"');
+    expect(mac).toContain('data-wall="paint" aria-pressed="false"');
+    expect(mac).toContain('data-texture="grain" aria-pressed="true"');
+    expect(mac).toContain('<span class="wall-swatch w-locker"></span>Locker');
+    expect(phoneSettingsHtml({ paired: false })).toContain('data-wall="paint" aria-pressed="true"');
+    expect(lookHtml({ wall: 'nope' })).toContain('data-texture="halftone" aria-pressed="true"');
+  });
   it('the phone: pair, or sync now', () => {
     expect(phoneSettingsHtml({ paired: false })).toContain('Paste the link from your Mac');
     expect(phoneSettingsHtml({ paired: true, line: 'Synced.', standalone: true })).toContain('Sync now');
@@ -162,7 +187,7 @@ describe('icons and the window bar', () => {
   it('the four buttons', () => {
     expect(BUTTONS).toEqual(['close', 'hide', 'compact', 'full']);
     expect(Object.keys(ICONS)).toEqual(BUTTONS);
-    expect(wordsFor('close')).toMatch(/Bandwagon/);
+    expect(wordsFor('close')).toBe('Close (STKRS stays in the menu bar)');
     expect(wordsFor('hide')).toBe('Hide');
     expect(wordsFor('compact')).toBe('Small window');
     expect(wordsFor('compact', { small: true })).toBe('Back to the full window');

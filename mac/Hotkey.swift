@@ -1,4 +1,4 @@
-// Control-Option-N from any app: Bandwagon comes forward with the jot box ready. A Carbon hot key, so it needs no
+// Control-Option-N from any app: STKRS comes forward with the jot box ready. A Carbon hot key, so it needs no
 // Accessibility permission and never reads other keys.
 import Carbon
 

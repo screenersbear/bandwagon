@@ -1,8 +1,11 @@
-# Bandwagon
+# STKRS (repo name: bandwagon)
 
 Loose thoughts that grow into finished work: a Swift shell in `mac/`, a Node engine (no runtime dependencies) in
 `engine/` and `bin/`, and one page in `ui/` that runs on the Mac (through the engine) and on the phone (GitHub Pages).
 See README.md, docs/SYNC.md, docs/MOTHER.md and docs/DESIGN.md.
+
+- **Visible name: STKRS** (Starky, 2026-12-02). The app, the page, the icon and the menu bar say STKRS; the repos, the
+  notes folder `~/Documents/Bandwagon`, the engine's folder and the App Hub id stay `bandwagon` so nothing breaks.
 
 - **This repo is public and holds code only.** Never commit a note, a scrap, a pairing key, or the reference images.
   His notes live in the private repo `screenersbear/bandwagon-scraps` and in `~/Documents/Bandwagon`. Test data is

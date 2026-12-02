@@ -17,7 +17,7 @@ async function call(cfg, path, { headers = {}, ...opts } = {}) {
 }
 
 function explain(res) {
-  if (res.status === 401) return new SyncError('GitHub turned the phone key down. Pair again from Bandwagon on your Mac.', 'key');
+  if (res.status === 401) return new SyncError('GitHub turned the phone key down. Pair again from STKRS on your Mac.', 'key');
   if (res.status === 403 && res.headers.get('x-ratelimit-remaining') === '0') return new SyncError('GitHub asked for a pause. Sync carries on in a few minutes.', 'server');
   if (res.status === 403 || res.status === 404) return new SyncError("The phone key can't reach your notes repo. Pair again from your Mac.", 'repo');
   return new SyncError(`GitHub answered with an error (${res.status}). It tries again by itself.`, 'server');

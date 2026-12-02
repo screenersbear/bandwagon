@@ -5,6 +5,7 @@ import { itemsOf } from './words.mjs';
 import { ALL_SHELVES, placedBy } from './sort.mjs';
 import { BECAME, becameLine, labelOf } from './became.mjs';
 import { picto, ringIcon } from './icons.mjs';
+import { stickerRowHtml } from './sticker-picker-html.mjs';
 
 const KIND = { note: 'Note', list: 'List', page: 'Page' };
 
@@ -12,7 +13,7 @@ const dayWords = (iso) => new Date(iso).toLocaleString('en-US', { month: 'short'
 
 export function headHtml(scrap, { reading = false } = {}) {
   return `<div class="sheet-head">
-    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van">${ringIcon('back', 26)}</button>
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the wall">${ringIcon('back', 26)}</button>
     <span class="kind">${picto(scrap.kind, { size: 26 })}${KIND[scrap.kind]}</span>
     <span class="spacer"></span>
     ${scrap.kind === 'page' ? `<button type="button" class="icon-btn" data-act="read" aria-pressed="${reading}" aria-label="${reading ? 'Write' : 'Read it as a page'}" title="${reading ? 'Write' : 'Read it as a page'}">${ringIcon('read', 26)}</button>` : ''}
@@ -32,17 +33,18 @@ export function wordsHtml(scrap, { reading = false } = {}) {
     <textarea class="words" id="words" placeholder="Write as much or as little as you like.">${esc(scrap.text)}</textarea>`;
 }
 
-// open: 'shelf', 'became' or '' (which row shows its choices).
+// open: 'sticker', 'shelf', 'became' or '' (which row shows its choices).
 export function rowsHtml(scrap, open = '') {
   const shelfChoices = ALL_SHELVES.map((s) => `<button type="button" class="choice plain" data-shelf="${esc(s)}" aria-pressed="${s === scrap.shelf}">${esc(s)}</button>`).join('');
   const own = ALL_SHELVES.includes(scrap.shelf) ? '' : `<button type="button" class="choice plain" aria-pressed="true" data-shelf="${esc(scrap.shelf)}">${esc(scrap.shelf)}</button>`;
   const became = BECAME.map((b) => `<button type="button" class="choice" data-became="${esc(b.id)}" aria-pressed="${scrap.became.includes(b.id)}">${picto(b.id, { size: 30 })}${esc(b.label.replace(/^(A|An) /, ''))}</button>`).join('');
   const theirs = scrap.became.filter((w) => !BECAME.some((b) => b.id === w)).map((w) => `<button type="button" class="choice" data-became="${esc(w)}" aria-pressed="true">${picto('other', { size: 30 })}${esc(labelOf(w))}</button>`).join('');
   return `<div class="rows">
+    ${stickerRowHtml(scrap, open === 'sticker')}
     <button type="button" class="row-btn" data-row="shelf" aria-expanded="${open === 'shelf'}"><span class="label">Shelf</span><span class="now">${esc(scrap.shelf || 'Ideas')}<small>${esc(placedBy(scrap))}</small></span>${ringIcon('shelf', 24)}</button>
     ${open === 'shelf' ? `<div class="row-panel"><div class="choices">${shelfChoices}${own}</div>
       <form class="own" data-own="shelf"><label class="visually-hidden" for="own-shelf">Something else</label><input id="own-shelf" placeholder="Something else: name a shelf" maxlength="40"><button type="submit">Move</button></form>
-      ${scrap.sortedBy === 'app' ? '' : '<button type="button" class="big quiet" data-shelf="">Let Bandwagon sort it again</button>'}</div>` : ''}
+      ${scrap.sortedBy === 'app' ? '' : '<button type="button" class="big quiet" data-shelf="">Let STKRS sort it again</button>'}</div>` : ''}
     <button type="button" class="row-btn" data-row="became" aria-expanded="${open === 'became'}"><span class="label">Became</span><span class="now">${esc(becameLine(scrap) || 'Nothing yet')}<small>${esc(scrap.becameNote || 'What did this turn into? Pick one or more.')}</small></span>${ringIcon('grow', 24)}</button>
     ${open === 'became' ? `<div class="row-panel"><div class="choices">${became}${theirs}</div>
       <form class="own" data-own="became"><label class="visually-hidden" for="own-became">Something else</label><input id="own-became" placeholder="Something else: say what it became" maxlength="40"><button type="submit">Add</button></form>

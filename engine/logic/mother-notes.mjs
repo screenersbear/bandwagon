@@ -2,7 +2,7 @@
 // lesson each time a scrap becomes something or moves on. Only the shelf and what it became, never his words: she reads
 // the words herself from the notes folder (docs/MOTHER.md). Pure.
 
-export const APP = Object.freeze({ id: 'bandwagon', name: 'Bandwagon',
+export const APP = Object.freeze({ id: 'bandwagon', name: 'STKRS',
   blurb: 'Loose thoughts that grow into finished work: what each scrap became, by shelf.' });
 
 const shelfWords = (shelf) => (shelf ? `the ${shelf} shelf` : 'the ideas');
