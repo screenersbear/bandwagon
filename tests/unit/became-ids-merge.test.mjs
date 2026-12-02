@@ -52,6 +52,16 @@ describe('ids', () => {
     expect(newScrap(null, { date: new Date(T) }).text).toBe('');
     expect(newScrap('a\r\nb', { date: new Date(T) }).from).toBe('mac');
   });
+  it('a scrap typed with List on is a list, even with one item', () => {
+    expect(newScrap('- [ ] call the lab', { date: new Date(T), kind: 'list' }).kind).toBe('list');
+    expect(newScrap('- [ ] call the lab', { date: new Date(T) }).kind).toBe('note');
+    expect(newScrap('', { date: new Date(T), kind: 'list' }).kind).toBe('note');
+    expect(newScrap('plain words', { date: new Date(T), kind: 'nonsense' }).kind).toBe('note');
+  });
+  it('a one-item list stays a list when ticked', () => {
+    const one = newScrap('Lab\n- [ ] call', { date: new Date(T), kind: 'list' });
+    expect(edited(one, 'Lab\n- [x] call', new Date(T)).kind).toBe('list');
+  });
   it('edits follow the words', () => {
     expect(edited(base, 'idea', new Date(T))).toBe(base);
     const e = edited(base, '- [ ] a\n- [ ] b', new Date('2026-12-03T00:00:00Z'));

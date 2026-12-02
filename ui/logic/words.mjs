@@ -27,9 +27,11 @@ export function itemsOf(text) {
 
 // note, list or page, from the words: a list when most lines are checkboxes, or when every line is a plain bullet
 // ("- milk" lines with no title: notes from a call with a title and bullets stay notes); a page when it is long
-// (more than 12 lines with words or 900 letters). A scrap he grew into a page stays a page (keep).
+// (more than 12 lines with words or 900 letters). A scrap he grew into a page stays a page, and one he made a list
+// stays a list while it has a checkbox left (keep).
 export function kindOf(text, keep = '') {
   if (keep === 'page') return 'page';
+  if (keep === 'list' && itemsOf(text).length) return 'list';
   const lines = String(text ?? '').split('\n').filter((l) => l.trim());
   if (!lines.length) return 'note';
   const boxes = lines.filter((l) => ITEM.test(l)).length;
@@ -41,6 +43,19 @@ export function kindOf(text, keep = '') {
 // Plain bullets ("- milk") become checkboxes ("- [ ] milk"), so a typed list can be ticked.
 export function asChecklist(text) {
   return String(text ?? '').split('\n').map((line) => (ITEM.test(line) ? line : line.replace(/^(\s*)[-*]\s+(.*)$/, '$1- [ ] $2'))).join('\n');
+}
+
+// The jot line's words when he turns List on: the first line is the title, every other line one thing to do
+// ("- [ ] milk"). One line alone is the list's first item. Marks he typed himself are not doubled; a ticked one stays.
+const asItem = (line) => {
+  const m = ITEM.exec(line);
+  return m ? `- [${m[1] === ' ' ? ' ' : 'x'}] ${m[2].trim()}` : `- [ ] ${line.replace(BULLET, '$1').trim()}`;
+};
+const bare = (line) => line.replace(ITEM, '$2').replace(BULLET, '$1').trim();
+export function jotAsList(text) {
+  const lines = String(text ?? '').split(/\r?\n/).filter((l) => bare(l));
+  if (lines.length < 2) return lines.length ? asItem(lines[0]) : '';
+  return [bare(lines[0]), ...lines.slice(1).map(asItem)].join('\n');
 }
 
 // The words with the item on line `index` ticked or unticked. Any other line is left exactly as it was.

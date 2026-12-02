@@ -15,11 +15,11 @@ export function newId(date, random = Math.random) {
   return `${stamp}-${tail}`;
 }
 
-// A scrap from words he just typed. from: phone or mac.
-export function newScrap(text, { date, random = Math.random, from = 'mac' }) {
+// A scrap from words he just typed. from: phone or mac. kind: 'list' when he turned List on as he typed.
+export function newScrap(text, { date, random = Math.random, from = 'mac', kind }) {
   const words = String(text ?? '').replace(/\r\n?/g, '\n').replace(/^\n+|\s+$/g, '');
   const at = date.toISOString();
-  return sorted({ id: newId(date, random), made: at, changed: at, kind: kindOf(words), shelf: '', sortedBy: 'app', pinned: false,
+  return sorted({ id: newId(date, random), made: at, changed: at, kind: kindOf(words, kind), shelf: '', sortedBy: 'app', pinned: false,
     movedOn: '', became: [], becameNote: '', from, text: words });
 }
 

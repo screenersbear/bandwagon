@@ -12,6 +12,12 @@
 .jot textarea:focus { outline: none; }
 .jot textarea::placeholder { color: var(--grey); opacity: 1; }
 .jot .ring-btn { border-width: 1px; }
+/* The List switch: a half dot (the list's cut) and the word in quiet capitals, underlined while it is on. */
+.jot-list { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 2px; font: 700 11.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+.jot-list svg { opacity: .55; }
+.jot-list:hover, .jot-list[aria-pressed="true"] { color: var(--ink); }
+.jot-list[aria-pressed="true"] svg { opacity: 1; }
+.jot-list[aria-pressed="true"] span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 7px; }
 html.mac .jot { margin-top: 14px; }
 .find { margin: 10px var(--gut) 0; }
 .find input { width: 100%; height: 40px; border: 0; border-bottom: 1px solid var(--grey); background: none; font: 500 15px var(--sans); padding: 0; }

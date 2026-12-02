@@ -30,7 +30,8 @@ are copied here.
 ## Screens
 
 1. **Wall.** The dot field (52px dots, clustered by shelf, shrinking past about 20 scraps so it stays one block),
-   "12 loose / 3 pinned / Wednesday / 2 December" in its bottom right corner. The jot line. Rows grouped under shelf
+   "12 loose / 3 pinned / Wednesday / 2 December" in its bottom right corner. The jot line, with a List switch beside the ring + (a half dot and LIST in quiet
+   capitals, underlined while on: the first line becomes the title, each line after it a ring to tick). Rows grouped under shelf
    names in small grey capitals: 20px dot, title 15px 500, a short grey note at the right, at least 44px tall. The key at
    the foot. An empty wall is an empty field with the jot line and one short line of words.
 2. **Open scrap.** A 96px dot (76px on the Mac) with small words beside it (kind, progress, where it came from, the

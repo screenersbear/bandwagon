@@ -10,7 +10,8 @@ once it has moved on. It replaces Google Keep and OneNote for loose ideas.
   Apps ink, Lists & errands mango, Ideas teal). The cut is the kind: a line is a full dot, a list a half dot, a page a
   thick ring. A pinned scrap has one ink hairline through it. The shelf's name is always written beside it too.
 - **The wall.** On top, the dot field: one dot per loose scrap, clustered by shelf, with the count and the day in its
-  corner. Then the jot line ("What's loose?", Return keeps it and sorts it), then the scraps as rows under their shelf's
+  corner. Then the jot line ("What's loose?", Return keeps it and sorts it; turn on List beside it and
+  the first line is the title, each line after it a thing to tick, Command-Return keeps it), then the scraps as rows under their shelf's
   name, and the key to the dots. On the Mac: three columns (the field and shelves, the wall, the open scrap).
 - **A scrap.** Its big dot, the words (a list's items are dots to tick), "What it became" as a path of rings, and the ring
   buttons: Pin, Grow (Read on a page), Move, Done, Bin (press twice).
