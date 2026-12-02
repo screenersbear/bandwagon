@@ -12,7 +12,7 @@ served from a public repo and the notes stay private.
   later. While the app is open it looks for the Mac's changes every 4 seconds, easing to 30 when nothing moves; a look
   that finds nothing new is answered "not modified" (an ETag), which costs nothing against GitHub's limits.
 - **The Mac** (`engine/sync.mjs`). `~/Documents/Bandwagon` is a git clone of the notes repo. Every 4 seconds (easing to
-  30) the engine asks GitHub whether `main` moved (`git ls-remote`, tiny), pulls when it did, and commits and pushes
+  8) the engine asks GitHub whether `main` moved (`git ls-remote`, tiny), pulls when it did, and commits and pushes
   whatever changed in `scraps/`. A save in the window pokes it at once. git signs in through `gh` (`gh auth setup-git`),
   so there is no password on the Mac.
 

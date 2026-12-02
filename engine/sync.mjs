@@ -6,7 +6,7 @@
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
 import { git as realGit } from './io/git.mjs';
-import { changedPaths, commitMessage, conflicted, nextLookMs, remoteHead } from './logic/git-parse.mjs';
+import { changedPaths, commitMessage, conflicted, gonePaths, nextLookMs, remoteHead } from './logic/git-parse.mjs';
 import { idOfPath, pathOf, readScrap, writeScrap } from '../ui/logic/scrap-format.mjs';
 import { mergeCopies } from '../ui/logic/merge.mjs';
 import { newId } from '../ui/logic/ids.mjs';
@@ -14,17 +14,19 @@ import { newId } from '../ui/logic/ids.mjs';
 // Only the scrap files themselves (never a half-written .tmp file).
 const SCRAPS = ':(glob)scraps/*.md';
 
-export function makeGitSync({ dir, store, log = () => {}, git = realGit, now = () => new Date() }) {
+// onSynced(): after a beat that pulled or pushed (the app refreshes its status file then).
+export function makeGitSync({ dir, store, log = () => {}, onSynced = () => {}, git = realGit, now = () => new Date() }) {
   const state = { lastPull: null, lastPush: null, lastLook: null, error: '', quiet: 0, busy: false };
   const who = ['-c', 'user.name=Bandwagon on the Mac', '-c', 'user.email=bandwagon@users.noreply.github.com'];
 
   async function commitHere() {
     const status = await git(dir, ['status', '--porcelain', '--', SCRAPS]);
     const paths = changedPaths(status.out);
-    if (!paths.length) return false;
+    if (!paths.length) return '';
     await git(dir, ['add', '-A', '--', SCRAPS]);
-    const done = await git(dir, [...who, 'commit', '-q', '-m', commitMessage(paths)]);
-    return done.code === 0;
+    const message = commitMessage(paths, 'the Mac', gonePaths(status.out));
+    const done = await git(dir, [...who, 'commit', '-q', '-m', message]);
+    return done.code === 0 ? message : '';
   }
 
   // Both sides changed the same files: settle each one, then finish the merge.
@@ -64,12 +66,14 @@ export function makeGitSync({ dir, store, log = () => {}, git = realGit, now = (
         if (merged.code !== 0 && !(await settle())) throw new Error('Could not join the phone\'s changes. Nothing was lost; it tries again.');
         pulled = true;
         state.lastPull = now().toISOString();
+        log(`pulled ${behind} change${behind === 1 ? '' : 's'} from GitHub`);
       }
       if (committed || ahead > 0 || (behind > 0 && ahead > 0)) {
         const sent = await git(dir, ['push', '-q', 'origin', 'HEAD:main'], { timeoutMs: 60_000 });
         if (sent.code !== 0) throw new Error('GitHub did not take the Mac\'s changes yet. They wait here and go next time.');
         pushed = true;
         state.lastPush = now().toISOString();
+        log(`pushed: ${committed || 'the Mac\'s waiting changes'}`);
       }
       state.error = '';
     } catch (error) {
@@ -81,6 +85,7 @@ export function makeGitSync({ dir, store, log = () => {}, git = realGit, now = (
     }
     if (pulled) store.rescan();
     state.quiet = pulled || pushed ? 0 : state.quiet + 1;
+    if (pulled || pushed) { try { onSynced(); } catch (error) { log(`after sync: ${error.message}`); } }
     return { pulled, pushed };
   }
 

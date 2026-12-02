@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changedPaths, commitMessage, conflicted, nextLookMs, remoteHead } from '../../engine/logic/git-parse.mjs';
+import { changedPaths, commitMessage, conflicted, gonePaths, nextLookMs, remoteHead } from '../../engine/logic/git-parse.mjs';
 import { APP, lessonsFor, statusOf } from '../../engine/logic/mother-notes.mjs';
 import { tidy } from '../../ui/logic/scrap-format.mjs';
 
@@ -23,17 +23,29 @@ describe('git-parse', () => {
     expect(conflicted('scraps/a.md\n\n  README.md \n')).toEqual(['scraps/a.md', 'README.md']);
     expect(conflicted(null)).toEqual([]);
   });
+  it('which paths were thrown away', () => {
+    expect(gonePaths(' D scraps/a.md\nD  scraps/b.md\n M scraps/c.md\n?? scraps/d.md\n D "scraps/e f.md"\n')).toEqual(['scraps/a.md', 'scraps/b.md', 'scraps/e f.md']);
+    expect(gonePaths('')).toEqual([]);
+    expect(gonePaths(undefined)).toEqual([]);
+  });
+  it('a commit message that tells a throw-away from a new scrap', () => {
+    expect(commitMessage(['scraps/a.md'], 'the Mac', ['scraps/a.md'])).toBe('From the Mac: 1 thrown away');
+    expect(commitMessage(['scraps/a.md', 'scraps/b.md', 'scraps/c.md'], 'the Mac', ['scraps/c.md'])).toBe('From the Mac: 2 scraps, 1 thrown away');
+    expect(commitMessage(['scraps/a.md', 'scraps/b.md'], 'the Mac', ['scraps/a.md', 'scraps/b.md'])).toBe('From the Mac: 2 thrown away');
+    expect(commitMessage(['scraps/a.md'], 'the Mac', ['README.md'])).toBe('From the Mac: 1 scrap');
+  });
   it('a commit message', () => {
     expect(commitMessage(['scraps/a.md'])).toBe('From the Mac: 1 scrap');
     expect(commitMessage(['scraps/a.md', 'scraps/b.md', 'README.md'], 'Mother')).toBe('From Mother: 2 scraps');
     expect(commitMessage(['README.md'])).toBe('From the Mac');
     expect(commitMessage(undefined)).toBe('From the Mac');
   });
-  it('looks every 4 seconds, easing to 30 when quiet', () => {
+  it('looks every 4 seconds, easing to 8 when quiet, so the phone\'s scrap lands within seconds', () => {
     expect(nextLookMs(0)).toBe(4000);
     expect(nextLookMs(5)).toBe(4000);
-    expect(nextLookMs(6)).toBe(6000);
-    expect(nextLookMs(100)).toBe(30_000);
+    expect(nextLookMs(6)).toBe(5000);
+    expect(nextLookMs(9)).toBe(8000);
+    expect(nextLookMs(100)).toBe(8000);
     expect(nextLookMs('x')).toBe(4000);
     expect(nextLookMs(-4)).toBe(4000);
   });
