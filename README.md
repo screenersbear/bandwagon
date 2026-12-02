@@ -35,7 +35,7 @@ Double-click `Setup.command` (App Hub runs it by itself after every merged chang
 4. Opens STKRS.
 
 Control-Option-N from any app brings up the jot box. Closing the window leaves STKRS in the menu bar (it opens at
-login and keeps syncing). You need the Command Line Tools (`swiftc`), Node 22 or newer, git, and `gh` signed in.
+login and keeps syncing); Cmd-Q, Option-Q, the Dock's Quit or the menu bar's Quit STKRS quit it. You need the Command Line Tools (`swiftc`), Node 22 or newer, git, and `gh` signed in.
 
 ## On the phone
 

@@ -1,5 +1,5 @@
 // The menu bar icon and its short list: how sync is doing on top, then New scrap (also Control-Option-N from any app),
-// Open STKRS, Small window, Open at login and Quit. Quitting is only here: closing the window keeps STKRS
+// Open STKRS, Small window, Open at login and Quit. Quit is here too (and Cmd-Q, Option-Q, the Dock): closing the window keeps STKRS
 // running, so the phone's scraps keep landing in the notes folder and the shortcut always works.
 import AppKit
 import ServiceManagement
