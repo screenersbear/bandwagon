@@ -1,0 +1,798 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`pinned geometry > routes going down, up and level, from several shelves to several outcomes 1`] = `
+{
+  "bands": [
+    {
+      "color": "orange",
+      "from": "Clients & calls",
+      "id": "20261202-140002-aaaa",
+      "key": "20261202-140002-aaaa:shoot",
+      "points": [
+        [
+          0,
+          40,
+        ],
+        [
+          191,
+          40,
+        ],
+        [
+          191,
+          40,
+        ],
+        [
+          354,
+          40,
+        ],
+      ],
+      "title": "Reel 2",
+      "to": "shoot",
+    },
+    {
+      "color": "aqua",
+      "from": "Clients & calls",
+      "id": "20261202-140001-aaaa",
+      "key": "20261202-140001-aaaa:video",
+      "points": [
+        [
+          0,
+          54,
+        ],
+        [
+          185,
+          54,
+        ],
+        [
+          233,
+          102,
+        ],
+        [
+          354,
+          102,
+        ],
+      ],
+      "title": "Reel 1",
+      "to": "video",
+    },
+    {
+      "color": "mustard",
+      "from": "Shoots & looks",
+      "id": "20261202-140003-aaaa",
+      "key": "20261202-140003-aaaa:shoot",
+      "points": [
+        [
+          0,
+          102,
+        ],
+        [
+          162,
+          102,
+        ],
+        [
+          210,
+          54,
+        ],
+        [
+          354,
+          54,
+        ],
+      ],
+      "title": "Reel 3",
+      "to": "shoot",
+    },
+    {
+      "color": "red",
+      "from": "Shoots & looks",
+      "id": "20261202-140003-aaaa",
+      "key": "20261202-140003-aaaa:post",
+      "points": [
+        [
+          0,
+          116,
+        ],
+        [
+          173,
+          116,
+        ],
+        [
+          255,
+          198,
+        ],
+        [
+          354,
+          198,
+        ],
+      ],
+      "title": "Reel 3",
+      "to": "post",
+    },
+    {
+      "color": "orange",
+      "from": "Writing",
+      "id": "20261202-140004-aaaa",
+      "key": "20261202-140004-aaaa:newsletter",
+      "points": [
+        [
+          0,
+          164,
+        ],
+        [
+          173,
+          164,
+        ],
+        [
+          187,
+          150,
+        ],
+        [
+          354,
+          150,
+        ],
+      ],
+      "title": "Reel 4",
+      "to": "newsletter",
+    },
+    {
+      "color": "aqua",
+      "from": "Apps",
+      "id": "20261202-140006-aaaa",
+      "key": "20261202-140006-aaaa:client job",
+      "points": [
+        [
+          0,
+          212,
+        ],
+        [
+          162,
+          212,
+        ],
+        [
+          196,
+          246,
+        ],
+        [
+          354,
+          246,
+        ],
+      ],
+      "title": "Reel 6",
+      "to": "client job",
+    },
+    {
+      "color": "mustard",
+      "from": "Zines",
+      "id": "20261202-140005-aaaa",
+      "key": "20261202-140005-aaaa:zine",
+      "points": [
+        [
+          0,
+          260,
+        ],
+        [
+          156,
+          260,
+        ],
+        [
+          190,
+          294,
+        ],
+        [
+          354,
+          294,
+        ],
+      ],
+      "title": "Reel 5",
+      "to": "zine",
+    },
+  ],
+  "height": 342,
+  "left": [
+    {
+      "count": 2,
+      "name": "Clients & calls",
+      "y": 40,
+    },
+    {
+      "count": 2,
+      "name": "Shoots & looks",
+      "y": 102,
+    },
+    {
+      "count": 1,
+      "name": "Writing",
+      "y": 164,
+    },
+    {
+      "count": 1,
+      "name": "Apps",
+      "y": 212,
+    },
+    {
+      "count": 1,
+      "name": "Zines",
+      "y": 260,
+    },
+  ],
+  "right": [
+    {
+      "count": 2,
+      "name": "shoot",
+      "y": 40,
+    },
+    {
+      "count": 1,
+      "name": "video",
+      "y": 102,
+    },
+    {
+      "count": 1,
+      "name": "newsletter",
+      "y": 150,
+    },
+    {
+      "count": 1,
+      "name": "post",
+      "y": 198,
+    },
+    {
+      "count": 1,
+      "name": "client job",
+      "y": 246,
+    },
+    {
+      "count": 1,
+      "name": "zine",
+      "y": 294,
+    },
+  ],
+  "width": 524,
+}
+`;
+
+exports[`pinned markup > a long page 1`] = `"<h2>A</h2><h3>B</h3><h4>C</h4><p>text <strong>bold</strong> <em>it</em> <a href="https://x.y" target="_blank" rel="noopener">l</a></p><ul><li class="todo">a</li><li class="done">b</li><li>c</li></ul><ol><li>one</li><li>two</li></ol><p>end</p>"`;
+
+exports[`pinned markup > cards and the van 1`] = `
+[
+  "<article class="card" data-shelf="Pinned" data-id="20261202-140001-aaaa" tabindex="0" role="button" aria-label="Open: Reel 1">
+    <div class="card-top"><h4 class="card-title">Reel 1</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Pinned"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M9 5.5h6l-1 4.5 2.5 2.5h-9L10 10z" fill="#FAFAF7"/><path d="M12 12.5v6" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    <p class="card-rest">more words</p>
+    
+    <div class="card-foot">1 h ago · from your phone</div>
+  </article>",
+  "<article class="card" data-shelf="Lists &amp; errands" data-id="20261202-140002-aaaa" tabindex="0" role="button" aria-label="Open: Gaffer tape">
+    <div class="card-top"><h4 class="card-title">Gaffer tape</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="List"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><circle cx="7.6" cy="8" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="12" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="16" r="1.4" fill="#FAFAF7"/><path d="M10.5 8h6.5M10.5 12h6.5M10.5 16h6.5" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    
+    <ul class="items"><li class=""><button type="button" class="tick" data-tick="1" aria-pressed="false" aria-label="Tick black"></button><span>black</span></li><li class="done"><button type="button" class="tick" data-tick="2" aria-pressed="true" aria-label="Untick white"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>white</span></li></ul>
+    <div class="card-foot">1 of 2 · 1 h ago</div>
+  </article>",
+  "<article class="card" data-shelf="Writing" data-id="20261202-140003-aaaa" tabindex="0" role="button" aria-label="Open: Manifesto">
+    <div class="card-top"><h4 class="card-title">Manifesto</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Page"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+    <p class="card-rest">word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word…</p>
+    
+    <div class="card-foot">Became a newsletter · 1 h ago</div>
+  </article>",
+  "<article class="card" data-shelf="Shoots &amp; looks" data-id="20261202-140004-aaaa" tabindex="0" role="button" aria-label="Open: Reel 4">
+    <div class="card-top"><h4 class="card-title">Reel 4</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Note"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg></div>
+    <p class="card-rest">more words</p>
+    
+    <div class="card-foot">Became a shoot and zine · 1 h ago</div>
+  </article>",
+  "<article class="card" data-shelf="Clients &amp; calls" data-id="20261202-140005-aaaa" tabindex="0" role="button" aria-label="Open: Reel 5">
+    <div class="card-top"><h4 class="card-title">Reel 5</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Note"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg></div>
+    <p class="card-rest">more words</p>
+    
+    <div class="card-foot">Became a client job · 1 h ago</div>
+  </article>",
+]
+`;
+
+exports[`pinned markup > cards and the van 2`] = `
+"<div class="porthole"><div class="porthole-ring" aria-hidden="true"><span class="porthole-count">4</span></div>
+    <div class="porthole-words"><h2>4 loose scraps</h2><p>Sorted onto shelves for you. Open one to grow it, pin it, or say what it became.</p></div></div><section class="bench" data-shelf="Pinned" aria-label="Pinned">
+    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Pinned</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card" data-shelf="Pinned" data-id="20261202-140001-aaaa" tabindex="0" role="button" aria-label="Open: Reel 1">
+    <div class="card-top"><h4 class="card-title">Reel 1</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Pinned"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M9 5.5h6l-1 4.5 2.5 2.5h-9L10 10z" fill="#FAFAF7"/><path d="M12 12.5v6" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    <p class="card-rest">more words</p>
+    
+    <div class="card-foot">1 h ago · from your phone</div>
+  </article></div></section><section class="bench" data-shelf="Clients &amp; calls" aria-label="Clients &amp; calls">
+    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Clients &amp; calls</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card" data-shelf="Clients &amp; calls" data-id="20261202-140005-aaaa" tabindex="0" role="button" aria-label="Open: Reel 5">
+    <div class="card-top"><h4 class="card-title">Reel 5</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Note"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg></div>
+    <p class="card-rest">more words</p>
+    
+    <div class="card-foot">Became a client job · 1 h ago</div>
+  </article></div></section><section class="bench" data-shelf="Writing" aria-label="Writing">
+    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Writing</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card" data-shelf="Writing" data-id="20261202-140003-aaaa" tabindex="0" role="button" aria-label="Open: Manifesto">
+    <div class="card-top"><h4 class="card-title">Manifesto</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Page"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+    <p class="card-rest">word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word…</p>
+    
+    <div class="card-foot">Became a newsletter · 1 h ago</div>
+  </article></div></section><section class="bench" data-shelf="Lists &amp; errands" aria-label="Lists &amp; errands">
+    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Lists &amp; errands</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card" data-shelf="Lists &amp; errands" data-id="20261202-140002-aaaa" tabindex="0" role="button" aria-label="Open: Gaffer tape">
+    <div class="card-top"><h4 class="card-title">Gaffer tape</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="List"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><circle cx="7.6" cy="8" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="12" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="16" r="1.4" fill="#FAFAF7"/><path d="M10.5 8h6.5M10.5 12h6.5M10.5 16h6.5" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    
+    <ul class="items"><li class=""><button type="button" class="tick" data-tick="1" aria-pressed="false" aria-label="Tick black"></button><span>black</span></li><li class="done"><button type="button" class="tick" data-tick="2" aria-pressed="true" aria-label="Untick white"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>white</span></li></ul>
+    <div class="card-foot">1 of 2 · 1 h ago</div>
+  </article></div></section>"
+`;
+
+exports[`pinned markup > cards and the van 3`] = `
+"<div class="paired-note"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8.5" y="5" width="7" height="14" rx="1.6" fill="#FAFAF7"/><circle cx="12" cy="16.6" r=".9" fill="#313D45"/></svg><span>These scraps are only on this phone. Pair it with Bandwagon on your Mac and they go there by themselves.</span><button type="button" data-pair>Pair</button></div><div class="porthole"><div class="porthole-ring" aria-hidden="true"><span class="porthole-count">4</span></div>
+    <div class="porthole-words"><h2>4 loose scraps</h2><p>Matching what you typed.</p></div></div><section class="bench" data-shelf="Pinned" aria-label="Pinned">
+    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Pinned</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card" data-shelf="Pinned" data-id="20261202-140001-aaaa" tabindex="0" role="button" aria-label="Open: Reel 1">
+    <div class="card-top"><h4 class="card-title">Reel 1</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Pinned"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M9 5.5h6l-1 4.5 2.5 2.5h-9L10 10z" fill="#FAFAF7"/><path d="M12 12.5v6" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    <p class="card-rest">more words</p>
+    
+    <div class="card-foot">1 h ago · from your phone</div>
+  </article></div></section><section class="bench" data-shelf="Clients &amp; calls" aria-label="Clients &amp; calls">
+    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Clients &amp; calls</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card" data-shelf="Clients &amp; calls" data-id="20261202-140005-aaaa" tabindex="0" role="button" aria-label="Open: Reel 5">
+    <div class="card-top"><h4 class="card-title">Reel 5</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Note"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg></div>
+    <p class="card-rest">more words</p>
+    
+    <div class="card-foot">Became a client job · 1 h ago</div>
+  </article></div></section><section class="bench" data-shelf="Writing" aria-label="Writing">
+    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Writing</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card" data-shelf="Writing" data-id="20261202-140003-aaaa" tabindex="0" role="button" aria-label="Open: Manifesto">
+    <div class="card-top"><h4 class="card-title">Manifesto</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Page"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+    <p class="card-rest">word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word…</p>
+    
+    <div class="card-foot">Became a newsletter · 1 h ago</div>
+  </article></div></section><section class="bench" data-shelf="Lists &amp; errands" aria-label="Lists &amp; errands">
+    <div class="bench-head"><span class="tape" aria-hidden="true"></span><h3>Lists &amp; errands</h3><span class="count">1</span></div>
+    <div class="cards"><article class="card" data-shelf="Lists &amp; errands" data-id="20261202-140002-aaaa" tabindex="0" role="button" aria-label="Open: Gaffer tape">
+    <div class="card-top"><h4 class="card-title">Gaffer tape</h4><svg class="picto" viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="List"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><circle cx="7.6" cy="8" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="12" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="16" r="1.4" fill="#FAFAF7"/><path d="M10.5 8h6.5M10.5 12h6.5M10.5 16h6.5" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    
+    <ul class="items"><li class=""><button type="button" class="tick" data-tick="1" aria-pressed="false" aria-label="Tick black"></button><span>black</span></li><li class="done"><button type="button" class="tick" data-tick="2" aria-pressed="true" aria-label="Untick white"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>white</span></li></ul>
+    <div class="card-foot">1 of 2 · 1 h ago</div>
+  </article></div></section>"
+`;
+
+exports[`pinned markup > every pictogram and ring icon 1`] = `
+{
+  "app change": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8" y="5" width="8" height="14" rx="1.6" fill="#FAFAF7"/><path d="M10.5 9.5l-1.3 1.5 1.3 1.5M13.5 9.5l1.3 1.5-1.3 1.5" stroke="#313D45" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>",
+  "client job": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5.5" y="9" width="13" height="8.5" rx="1.2" fill="#FAFAF7"/><path d="M9.5 9V7.2h5V9" stroke="#FAFAF7" stroke-width="1.8" fill="none"/><path d="M5.5 12.5h13" stroke="#313D45" stroke-width="1.3"/></svg>",
+  "list": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><circle cx="7.6" cy="8" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="12" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="16" r="1.4" fill="#FAFAF7"/><path d="M10.5 8h6.5M10.5 12h6.5M10.5 16h6.5" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg>",
+  "mother": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><circle cx="12" cy="12" r="6" stroke="#FAFAF7" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="3.2" stroke="#FAFAF7" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="1" fill="#FAFAF7"/></svg>",
+  "moved": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>",
+  "newsletter": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="7.5" width="14" height="9.5" rx="1" fill="#FAFAF7"/><path d="M5.6 8.2 12 13l6.4-4.8" stroke="#313D45" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>",
+  "note": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>",
+  "other": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M12 6v12M6.8 9l10.4 6M6.8 15l10.4-6" stroke="#FAFAF7" stroke-width="2.4" stroke-linecap="round"/></svg>",
+  "page": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>",
+  "page_result": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>",
+  "phone": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8.5" y="5" width="7" height="14" rx="1.6" fill="#FAFAF7"/><circle cx="12" cy="16.6" r=".9" fill="#313D45"/></svg>",
+  "pin": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M9 5.5h6l-1 4.5 2.5 2.5h-9L10 10z" fill="#FAFAF7"/><path d="M12 12.5v6" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg>",
+  "post": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M6 7h12v8h-7l-3.5 3v-3H6z" fill="#FAFAF7"/></svg>",
+  "shoot": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M5.5 9h3l1.5-2h4l1.5 2h3v8.5h-13z" fill="#FAFAF7"/><circle cx="12" cy="13" r="2.6" fill="#313D45"/><circle cx="12" cy="13" r="1.3" fill="#FAFAF7"/></svg>",
+  "video": "<svg class="picto" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="8" width="10" height="8" rx="1.2" fill="#FAFAF7"/><path d="M15.5 11l4-2.2v6.4l-4-2.2z" fill="#FAFAF7"/></svg>",
+}
+`;
+
+exports[`pinned markup > every pictogram and ring icon 2`] = `
+{
+  "add": "<svg class="ring" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M8 4.8v6.4M4.8 8h6.4"/></svg>",
+  "back": "<svg class="ring" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg>",
+  "bin": "<svg class="ring" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M5.4 6h5.2l-.5 5.2H5.9zM4.6 6h6.8M7 4.8h2"/></svg>",
+  "check": "<svg class="ring" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M5 8.3l2 2 4-4.4"/></svg>",
+  "close": "<svg class="ring" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M5.6 5.6 10.4 10.4M10.4 5.6 5.6 10.4"/></svg>",
+  "gear": "<svg class="ring" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M6.4 5v2.4M9.6 8.6V11"/></svg>",
+  "grow": "<svg class="ring" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg>",
+  "pin": "<svg class="ring" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg>",
+  "read": "<svg class="ring" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.8 5.4h6.4M4.8 8h6.4M4.8 10.6h3.6"/></svg>",
+  "search": "<svg class="ring" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M7.2 4.6a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 1 1 0-5.2M9.1 9.6l2 2"/></svg>",
+  "shelf": "<svg class="ring" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg>",
+  "undo": "<svg class="ring" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6 6.4H9.2a2 2 0 0 1 0 4H6.6M7.6 4.9 6 6.4l1.6 1.5"/></svg>",
+}
+`;
+
+exports[`pinned markup > one scrap, every row open 1`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="true" aria-label="Unpin" title="Unpin"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 1
+more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Video<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your phone. Kept as scraps/20261202-140001-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 2`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="true" aria-label="Unpin" title="Unpin"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 1
+more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="true"><span class="label">Shelf</span><span class="now">Video<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    <div class="row-panel"><div class="choices"><button type="button" class="choice plain" data-shelf="Clients &amp; calls" aria-pressed="false">Clients &amp; calls</button><button type="button" class="choice plain" data-shelf="Shoots &amp; looks" aria-pressed="false">Shoots &amp; looks</button><button type="button" class="choice plain" data-shelf="Video" aria-pressed="true">Video</button><button type="button" class="choice plain" data-shelf="Writing" aria-pressed="false">Writing</button><button type="button" class="choice plain" data-shelf="Apps" aria-pressed="false">Apps</button><button type="button" class="choice plain" data-shelf="Lists &amp; errands" aria-pressed="false">Lists &amp; errands</button><button type="button" class="choice plain" data-shelf="Ideas" aria-pressed="false">Ideas</button></div>
+      <form class="own" data-own="shelf"><label class="visually-hidden" for="own-shelf">Something else</label><input id="own-shelf" placeholder="Something else: name a shelf" maxlength="40"><button type="submit">Move</button></form>
+      </div>
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet armed" data-act="bin">Press again to throw it away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your phone. Kept as scraps/20261202-140001-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 3`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="true" aria-label="Unpin" title="Unpin"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 1
+more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Video<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="true"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    <div class="row-panel"><div class="choices"><button type="button" class="choice" data-became="shoot" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M5.5 9h3l1.5-2h4l1.5 2h3v8.5h-13z" fill="#FAFAF7"/><circle cx="12" cy="13" r="2.6" fill="#313D45"/><circle cx="12" cy="13" r="1.3" fill="#FAFAF7"/></svg>shoot</button><button type="button" class="choice" data-became="video" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="8" width="10" height="8" rx="1.2" fill="#FAFAF7"/><path d="M15.5 11l4-2.2v6.4l-4-2.2z" fill="#FAFAF7"/></svg>video</button><button type="button" class="choice" data-became="newsletter" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="7.5" width="14" height="9.5" rx="1" fill="#FAFAF7"/><path d="M5.6 8.2 12 13l6.4-4.8" stroke="#313D45" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>newsletter</button><button type="button" class="choice" data-became="post" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M6 7h12v8h-7l-3.5 3v-3H6z" fill="#FAFAF7"/></svg>post</button><button type="button" class="choice" data-became="client job" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5.5" y="9" width="13" height="8.5" rx="1.2" fill="#FAFAF7"/><path d="M9.5 9V7.2h5V9" stroke="#FAFAF7" stroke-width="1.8" fill="none"/><path d="M5.5 12.5h13" stroke="#313D45" stroke-width="1.3"/></svg>client job</button><button type="button" class="choice" data-became="app change" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8" y="5" width="8" height="14" rx="1.6" fill="#FAFAF7"/><path d="M10.5 9.5l-1.3 1.5 1.3 1.5M13.5 9.5l1.3 1.5-1.3 1.5" stroke="#313D45" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>app change</button><button type="button" class="choice" data-became="page" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>full page</button></div>
+      <form class="own" data-own="became"><label class="visually-hidden" for="own-became">Something else</label><input id="own-became" placeholder="Something else: say what it became" maxlength="40"><button type="submit">Add</button></form>
+      <form class="own" data-own="note"><label class="visually-hidden" for="became-note">Where it is</label><input id="became-note" placeholder="Where it lives now (a link, a file, a date)" maxlength="200" value=""><button type="submit">Keep</button></form></div>
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your phone. Kept as scraps/20261202-140001-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 4`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><circle cx="7.6" cy="8" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="12" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="16" r="1.4" fill="#FAFAF7"/><path d="M10.5 8h6.5M10.5 12h6.5M10.5 16h6.5" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg>List</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><ul class="checklist"><li class=""><button type="button" class="tick" data-tick="1" aria-pressed="false" aria-label="Tick black"></button><span>black</span></li><li class="done"><button type="button" class="tick" data-tick="2" aria-pressed="true" aria-label="Untick white"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>white</span></li></ul><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Gaffer tape
+- [ ] black
+- [x] white</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Lists &amp; errands<small>It is a list.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140002-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 5`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><circle cx="7.6" cy="8" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="12" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="16" r="1.4" fill="#FAFAF7"/><path d="M10.5 8h6.5M10.5 12h6.5M10.5 16h6.5" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg>List</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><ul class="checklist"><li class=""><button type="button" class="tick" data-tick="1" aria-pressed="false" aria-label="Tick black"></button><span>black</span></li><li class="done"><button type="button" class="tick" data-tick="2" aria-pressed="true" aria-label="Untick white"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>white</span></li></ul><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Gaffer tape
+- [ ] black
+- [x] white</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="true"><span class="label">Shelf</span><span class="now">Lists &amp; errands<small>It is a list.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    <div class="row-panel"><div class="choices"><button type="button" class="choice plain" data-shelf="Clients &amp; calls" aria-pressed="false">Clients &amp; calls</button><button type="button" class="choice plain" data-shelf="Shoots &amp; looks" aria-pressed="false">Shoots &amp; looks</button><button type="button" class="choice plain" data-shelf="Video" aria-pressed="false">Video</button><button type="button" class="choice plain" data-shelf="Writing" aria-pressed="false">Writing</button><button type="button" class="choice plain" data-shelf="Apps" aria-pressed="false">Apps</button><button type="button" class="choice plain" data-shelf="Lists &amp; errands" aria-pressed="true">Lists &amp; errands</button><button type="button" class="choice plain" data-shelf="Ideas" aria-pressed="false">Ideas</button></div>
+      <form class="own" data-own="shelf"><label class="visually-hidden" for="own-shelf">Something else</label><input id="own-shelf" placeholder="Something else: name a shelf" maxlength="40"><button type="submit">Move</button></form>
+      </div>
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet armed" data-act="bin">Press again to throw it away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140002-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 6`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><circle cx="7.6" cy="8" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="12" r="1.4" fill="#FAFAF7"/><circle cx="7.6" cy="16" r="1.4" fill="#FAFAF7"/><path d="M10.5 8h6.5M10.5 12h6.5M10.5 16h6.5" stroke="#FAFAF7" stroke-width="2.2" stroke-linecap="round"/></svg>List</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><ul class="checklist"><li class=""><button type="button" class="tick" data-tick="1" aria-pressed="false" aria-label="Tick black"></button><span>black</span></li><li class="done"><button type="button" class="tick" data-tick="2" aria-pressed="true" aria-label="Untick white"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>white</span></li></ul><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Gaffer tape
+- [ ] black
+- [x] white</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Lists &amp; errands<small>It is a list.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="true"><span class="label">Became</span><span class="now">Nothing yet<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    <div class="row-panel"><div class="choices"><button type="button" class="choice" data-became="shoot" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M5.5 9h3l1.5-2h4l1.5 2h3v8.5h-13z" fill="#FAFAF7"/><circle cx="12" cy="13" r="2.6" fill="#313D45"/><circle cx="12" cy="13" r="1.3" fill="#FAFAF7"/></svg>shoot</button><button type="button" class="choice" data-became="video" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="8" width="10" height="8" rx="1.2" fill="#FAFAF7"/><path d="M15.5 11l4-2.2v6.4l-4-2.2z" fill="#FAFAF7"/></svg>video</button><button type="button" class="choice" data-became="newsletter" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="7.5" width="14" height="9.5" rx="1" fill="#FAFAF7"/><path d="M5.6 8.2 12 13l6.4-4.8" stroke="#313D45" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>newsletter</button><button type="button" class="choice" data-became="post" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M6 7h12v8h-7l-3.5 3v-3H6z" fill="#FAFAF7"/></svg>post</button><button type="button" class="choice" data-became="client job" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5.5" y="9" width="13" height="8.5" rx="1.2" fill="#FAFAF7"/><path d="M9.5 9V7.2h5V9" stroke="#FAFAF7" stroke-width="1.8" fill="none"/><path d="M5.5 12.5h13" stroke="#313D45" stroke-width="1.3"/></svg>client job</button><button type="button" class="choice" data-became="app change" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8" y="5" width="8" height="14" rx="1.6" fill="#FAFAF7"/><path d="M10.5 9.5l-1.3 1.5 1.3 1.5M13.5 9.5l1.3 1.5-1.3 1.5" stroke="#313D45" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>app change</button><button type="button" class="choice" data-became="page" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>full page</button></div>
+      <form class="own" data-own="became"><label class="visually-hidden" for="own-became">Something else</label><input id="own-became" placeholder="Something else: say what it became" maxlength="40"><button type="submit">Add</button></form>
+      <form class="own" data-own="note"><label class="visually-hidden" for="became-note">Where it is</label><input id="became-note" placeholder="Where it lives now (a link, a file, a date)" maxlength="200" value=""><button type="submit">Keep</button></form></div>
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140002-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 7`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Page</span>
+    <span class="spacer"></span>
+    <button type="button" class="icon-btn" data-act="read" aria-pressed="false" aria-label="Read it as a page" title="Read it as a page"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.8 5.4h6.4M4.8 8h6.4M4.8 10.6h3.6"/></svg></button>
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like."># Manifesto
+word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word </textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Writing<small>It says &quot;manifesto&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Became a newsletter<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140003-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 8`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Page</span>
+    <span class="spacer"></span>
+    <button type="button" class="icon-btn" data-act="read" aria-pressed="true" aria-label="Write" title="Write"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.8 5.4h6.4M4.8 8h6.4M4.8 10.6h3.6"/></svg></button>
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><div class="page-read"><h2>Manifesto</h2><p>word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word </p></div><div class="rows">
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="true"><span class="label">Shelf</span><span class="now">Writing<small>It says &quot;manifesto&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    <div class="row-panel"><div class="choices"><button type="button" class="choice plain" data-shelf="Clients &amp; calls" aria-pressed="false">Clients &amp; calls</button><button type="button" class="choice plain" data-shelf="Shoots &amp; looks" aria-pressed="false">Shoots &amp; looks</button><button type="button" class="choice plain" data-shelf="Video" aria-pressed="false">Video</button><button type="button" class="choice plain" data-shelf="Writing" aria-pressed="true">Writing</button><button type="button" class="choice plain" data-shelf="Apps" aria-pressed="false">Apps</button><button type="button" class="choice plain" data-shelf="Lists &amp; errands" aria-pressed="false">Lists &amp; errands</button><button type="button" class="choice plain" data-shelf="Ideas" aria-pressed="false">Ideas</button></div>
+      <form class="own" data-own="shelf"><label class="visually-hidden" for="own-shelf">Something else</label><input id="own-shelf" placeholder="Something else: name a shelf" maxlength="40"><button type="submit">Move</button></form>
+      </div>
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Became a newsletter<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet armed" data-act="bin">Press again to throw it away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140003-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 9`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Page</span>
+    <span class="spacer"></span>
+    <button type="button" class="icon-btn" data-act="read" aria-pressed="false" aria-label="Read it as a page" title="Read it as a page"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.8 5.4h6.4M4.8 8h6.4M4.8 10.6h3.6"/></svg></button>
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like."># Manifesto
+word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word </textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Writing<small>It says &quot;manifesto&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="true"><span class="label">Became</span><span class="now">Became a newsletter<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    <div class="row-panel"><div class="choices"><button type="button" class="choice" data-became="shoot" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M5.5 9h3l1.5-2h4l1.5 2h3v8.5h-13z" fill="#FAFAF7"/><circle cx="12" cy="13" r="2.6" fill="#313D45"/><circle cx="12" cy="13" r="1.3" fill="#FAFAF7"/></svg>shoot</button><button type="button" class="choice" data-became="video" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="8" width="10" height="8" rx="1.2" fill="#FAFAF7"/><path d="M15.5 11l4-2.2v6.4l-4-2.2z" fill="#FAFAF7"/></svg>video</button><button type="button" class="choice" data-became="newsletter" aria-pressed="true"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="7.5" width="14" height="9.5" rx="1" fill="#FAFAF7"/><path d="M5.6 8.2 12 13l6.4-4.8" stroke="#313D45" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>newsletter</button><button type="button" class="choice" data-became="post" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M6 7h12v8h-7l-3.5 3v-3H6z" fill="#FAFAF7"/></svg>post</button><button type="button" class="choice" data-became="client job" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5.5" y="9" width="13" height="8.5" rx="1.2" fill="#FAFAF7"/><path d="M9.5 9V7.2h5V9" stroke="#FAFAF7" stroke-width="1.8" fill="none"/><path d="M5.5 12.5h13" stroke="#313D45" stroke-width="1.3"/></svg>client job</button><button type="button" class="choice" data-became="app change" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8" y="5" width="8" height="14" rx="1.6" fill="#FAFAF7"/><path d="M10.5 9.5l-1.3 1.5 1.3 1.5M13.5 9.5l1.3 1.5-1.3 1.5" stroke="#313D45" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>app change</button><button type="button" class="choice" data-became="page" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>full page</button></div>
+      <form class="own" data-own="became"><label class="visually-hidden" for="own-became">Something else</label><input id="own-became" placeholder="Something else: say what it became" maxlength="40"><button type="submit">Add</button></form>
+      <form class="own" data-own="note"><label class="visually-hidden" for="became-note">Where it is</label><input id="became-note" placeholder="Where it lives now (a link, a file, a date)" maxlength="200" value=""><button type="submit">Keep</button></form></div>
+  </div><div class="big-actions">
+    
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140003-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 10`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 4
+more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Shoots &amp; looks<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Became a shoot and zine<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big" data-act="back"><svg class="ring" viewBox="0 0 16 16" width="34" height="34" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6 6.4H9.2a2 2 0 0 1 0 4H6.6M7.6 4.9 6 6.4l1.6 1.5"/></svg>Bring it back</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on Google Keep. Checked off Dec 2, 2026, 12:00 PM. Kept as scraps/20261202-140004-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 11`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 4
+more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="true"><span class="label">Shelf</span><span class="now">Shoots &amp; looks<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    <div class="row-panel"><div class="choices"><button type="button" class="choice plain" data-shelf="Clients &amp; calls" aria-pressed="false">Clients &amp; calls</button><button type="button" class="choice plain" data-shelf="Shoots &amp; looks" aria-pressed="true">Shoots &amp; looks</button><button type="button" class="choice plain" data-shelf="Video" aria-pressed="false">Video</button><button type="button" class="choice plain" data-shelf="Writing" aria-pressed="false">Writing</button><button type="button" class="choice plain" data-shelf="Apps" aria-pressed="false">Apps</button><button type="button" class="choice plain" data-shelf="Lists &amp; errands" aria-pressed="false">Lists &amp; errands</button><button type="button" class="choice plain" data-shelf="Ideas" aria-pressed="false">Ideas</button></div>
+      <form class="own" data-own="shelf"><label class="visually-hidden" for="own-shelf">Something else</label><input id="own-shelf" placeholder="Something else: name a shelf" maxlength="40"><button type="submit">Move</button></form>
+      </div>
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Became a shoot and zine<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big" data-act="back"><svg class="ring" viewBox="0 0 16 16" width="34" height="34" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6 6.4H9.2a2 2 0 0 1 0 4H6.6M7.6 4.9 6 6.4l1.6 1.5"/></svg>Bring it back</button>
+    <button type="button" class="big quiet armed" data-act="bin">Press again to throw it away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on Google Keep. Checked off Dec 2, 2026, 12:00 PM. Kept as scraps/20261202-140004-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 12`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 4
+more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Shoots &amp; looks<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="true"><span class="label">Became</span><span class="now">Became a shoot and zine<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    <div class="row-panel"><div class="choices"><button type="button" class="choice" data-became="shoot" aria-pressed="true"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M5.5 9h3l1.5-2h4l1.5 2h3v8.5h-13z" fill="#FAFAF7"/><circle cx="12" cy="13" r="2.6" fill="#313D45"/><circle cx="12" cy="13" r="1.3" fill="#FAFAF7"/></svg>shoot</button><button type="button" class="choice" data-became="video" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="8" width="10" height="8" rx="1.2" fill="#FAFAF7"/><path d="M15.5 11l4-2.2v6.4l-4-2.2z" fill="#FAFAF7"/></svg>video</button><button type="button" class="choice" data-became="newsletter" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="7.5" width="14" height="9.5" rx="1" fill="#FAFAF7"/><path d="M5.6 8.2 12 13l6.4-4.8" stroke="#313D45" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>newsletter</button><button type="button" class="choice" data-became="post" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M6 7h12v8h-7l-3.5 3v-3H6z" fill="#FAFAF7"/></svg>post</button><button type="button" class="choice" data-became="client job" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5.5" y="9" width="13" height="8.5" rx="1.2" fill="#FAFAF7"/><path d="M9.5 9V7.2h5V9" stroke="#FAFAF7" stroke-width="1.8" fill="none"/><path d="M5.5 12.5h13" stroke="#313D45" stroke-width="1.3"/></svg>client job</button><button type="button" class="choice" data-became="app change" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8" y="5" width="8" height="14" rx="1.6" fill="#FAFAF7"/><path d="M10.5 9.5l-1.3 1.5 1.3 1.5M13.5 9.5l1.3 1.5-1.3 1.5" stroke="#313D45" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>app change</button><button type="button" class="choice" data-became="page" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>full page</button><button type="button" class="choice" data-became="zine" aria-pressed="true"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M12 6v12M6.8 9l10.4 6M6.8 15l10.4-6" stroke="#FAFAF7" stroke-width="2.4" stroke-linecap="round"/></svg>zine</button></div>
+      <form class="own" data-own="became"><label class="visually-hidden" for="own-became">Something else</label><input id="own-became" placeholder="Something else: say what it became" maxlength="40"><button type="submit">Add</button></form>
+      <form class="own" data-own="note"><label class="visually-hidden" for="became-note">Where it is</label><input id="became-note" placeholder="Where it lives now (a link, a file, a date)" maxlength="200" value=""><button type="submit">Keep</button></form></div>
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big" data-act="back"><svg class="ring" viewBox="0 0 16 16" width="34" height="34" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6 6.4H9.2a2 2 0 0 1 0 4H6.6M7.6 4.9 6 6.4l1.6 1.5"/></svg>Bring it back</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on Google Keep. Checked off Dec 2, 2026, 12:00 PM. Kept as scraps/20261202-140004-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 13`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 5
+more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Clients &amp; calls<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Became a client job<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140005-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 14`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 5
+more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="true"><span class="label">Shelf</span><span class="now">Clients &amp; calls<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    <div class="row-panel"><div class="choices"><button type="button" class="choice plain" data-shelf="Clients &amp; calls" aria-pressed="true">Clients &amp; calls</button><button type="button" class="choice plain" data-shelf="Shoots &amp; looks" aria-pressed="false">Shoots &amp; looks</button><button type="button" class="choice plain" data-shelf="Video" aria-pressed="false">Video</button><button type="button" class="choice plain" data-shelf="Writing" aria-pressed="false">Writing</button><button type="button" class="choice plain" data-shelf="Apps" aria-pressed="false">Apps</button><button type="button" class="choice plain" data-shelf="Lists &amp; errands" aria-pressed="false">Lists &amp; errands</button><button type="button" class="choice plain" data-shelf="Ideas" aria-pressed="false">Ideas</button></div>
+      <form class="own" data-own="shelf"><label class="visually-hidden" for="own-shelf">Something else</label><input id="own-shelf" placeholder="Something else: name a shelf" maxlength="40"><button type="submit">Move</button></form>
+      </div>
+    <button type="button" class="row-btn" data-row="became" aria-expanded="false"><span class="label">Became</span><span class="now">Became a client job<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet armed" data-act="bin">Press again to throw it away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140005-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > one scrap, every row open 15`] = `
+"<div class="sheet-head">
+    <button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+    <span class="kind"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Note</span>
+    <span class="spacer"></span>
+    
+    <button type="button" class="icon-btn" data-act="pin" aria-pressed="false" aria-label="Pin to the top" title="Pin to the top"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M6.2 4.8h3.6l-.6 2.6 1.4 1.4H5.4l1.4-1.4zM8 8.8v2.8"/></svg></button>
+  </div><div class="sheet-body"><label class="visually-hidden" for="words">Words</label>
+    <textarea class="words" id="words" placeholder="Write as much or as little as you like.">Reel 5
+more words</textarea><div class="rows">
+    <button type="button" class="row-btn" data-row="shelf" aria-expanded="false"><span class="label">Shelf</span><span class="now">Clients &amp; calls<small>It says &quot;reel&quot;.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M5.4 6.2v5M10.6 6.2v5"/></svg></button>
+    
+    <button type="button" class="row-btn" data-row="became" aria-expanded="true"><span class="label">Became</span><span class="now">Became a client job<small>What did this turn into? Pick one or more.</small></span><svg class="ring" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M9 4.8h2.2V7M7 11.2H4.8V9M11.2 4.8 8.6 7.4M4.8 11.2l2.6-2.6"/></svg></button>
+    <div class="row-panel"><div class="choices"><button type="button" class="choice" data-became="shoot" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M5.5 9h3l1.5-2h4l1.5 2h3v8.5h-13z" fill="#FAFAF7"/><circle cx="12" cy="13" r="2.6" fill="#313D45"/><circle cx="12" cy="13" r="1.3" fill="#FAFAF7"/></svg>shoot</button><button type="button" class="choice" data-became="video" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="8" width="10" height="8" rx="1.2" fill="#FAFAF7"/><path d="M15.5 11l4-2.2v6.4l-4-2.2z" fill="#FAFAF7"/></svg>video</button><button type="button" class="choice" data-became="newsletter" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="7.5" width="14" height="9.5" rx="1" fill="#FAFAF7"/><path d="M5.6 8.2 12 13l6.4-4.8" stroke="#313D45" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>newsletter</button><button type="button" class="choice" data-became="post" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M6 7h12v8h-7l-3.5 3v-3H6z" fill="#FAFAF7"/></svg>post</button><button type="button" class="choice" data-became="client job" aria-pressed="true"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5.5" y="9" width="13" height="8.5" rx="1.2" fill="#FAFAF7"/><path d="M9.5 9V7.2h5V9" stroke="#FAFAF7" stroke-width="1.8" fill="none"/><path d="M5.5 12.5h13" stroke="#313D45" stroke-width="1.3"/></svg>client job</button><button type="button" class="choice" data-became="app change" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8" y="5" width="8" height="14" rx="1.6" fill="#FAFAF7"/><path d="M10.5 9.5l-1.3 1.5 1.3 1.5M13.5 9.5l1.3 1.5-1.3 1.5" stroke="#313D45" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>app change</button><button type="button" class="choice" data-became="page" aria-pressed="false"><svg class="picto" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>full page</button></div>
+      <form class="own" data-own="became"><label class="visually-hidden" for="own-became">Something else</label><input id="own-became" placeholder="Something else: say what it became" maxlength="40"><button type="submit">Add</button></form>
+      <form class="own" data-own="note"><label class="visually-hidden" for="became-note">Where it is</label><input id="became-note" placeholder="Where it lives now (a link, a file, a date)" maxlength="200" value=""><button type="submit">Keep</button></form></div>
+  </div><div class="big-actions">
+    <button type="button" class="big" data-act="grow"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7.5 5.5h6l3 3v10h-9z" fill="#FAFAF7"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h3.2" stroke="#313D45" stroke-width="1.3" stroke-linecap="round"/></svg>Grow into a page</button>
+    <button type="button" class="big go" data-act="moved"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>It moved on: check it off</button>
+    <button type="button" class="big quiet" data-act="bin">Throw away</button>
+  </div>
+  <p class="meta">Made Dec 1, 2026, 10:00 AM on your Mac. Kept as scraps/20261202-140005-aaaa.md</p></div>"
+`;
+
+exports[`pinned markup > routes 1`] = `
+"<div class="routes-head"><h2>Where your scraps went</h2><p>3 scraps have become something. Each band runs from its shelf to what it became.</p></div><div class="route-wrap"><svg class="route-svg" viewBox="0 0 503 232" width="503" height="232" role="group" aria-label="Where your scraps went"><path class="band-edge" d="M0 40 L173 40 L269 136 L333 136"/>
+    <path class="band orange" d="M0 40 L173 40 L269 136 L333 136" data-id="20261202-140005-aaaa"><title>Reel 5</title></path><path class="band-edge" d="M0 88 L156 88 L204 40 L333 40"/>
+    <path class="band aqua" d="M0 88 L156 88 L204 40 L333 40" data-id="20261202-140004-aaaa"><title>Reel 4</title></path><path class="band-edge" d="M0 102 L162 102 L244 184 L333 184"/>
+    <path class="band mustard" d="M0 102 L162 102 L244 184 L333 184" data-id="20261202-140004-aaaa"><title>Reel 4</title></path><path class="band-edge" d="M0 150 L167 150 L229 88 L333 88"/>
+    <path class="band red" d="M0 150 L167 150 L229 88 L333 88" data-id="20261202-140003-aaaa"><title>Manifesto</title></path><rect class="lane-bg" x="0" y="14" width="140" height="16"/><text x="2" y="26">Clients &amp; calls</text><rect class="lane-bg" x="0" y="62" width="140" height="16"/><text x="2" y="74">Shoots &amp; looks</text><rect class="lane-bg" x="0" y="124" width="140" height="16"/><text x="2" y="136">Writing</text><g transform="translate(343 27)"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M5.5 9h3l1.5-2h4l1.5 2h3v8.5h-13z" fill="#FAFAF7"/><circle cx="12" cy="13" r="2.6" fill="#313D45"/><circle cx="12" cy="13" r="1.3" fill="#FAFAF7"/></svg></g><text x="375" y="44">shoot</text><g transform="translate(343 75)"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="7.5" width="14" height="9.5" rx="1" fill="#FAFAF7"/><path d="M5.6 8.2 12 13l6.4-4.8" stroke="#313D45" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg></g><text x="375" y="92">newsletter</text><g transform="translate(343 123)"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5.5" y="9" width="13" height="8.5" rx="1.2" fill="#FAFAF7"/><path d="M9.5 9V7.2h5V9" stroke="#FAFAF7" stroke-width="1.8" fill="none"/><path d="M5.5 12.5h13" stroke="#313D45" stroke-width="1.3"/></svg></g><text x="375" y="140">client job</text><g transform="translate(343 171)"><svg class="picto" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M12 6v12M6.8 9l10.4 6M6.8 15l10.4-6" stroke="#FAFAF7" stroke-width="2.4" stroke-linecap="round"/></svg></g><text x="375" y="188">zine</text></svg></div><h3 class="label">Became something, still loose</h3><ul class="moved-list"><li><svg class="picto" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5.5" y="9" width="13" height="8.5" rx="1.2" fill="#FAFAF7"/><path d="M9.5 9V7.2h5V9" stroke="#FAFAF7" stroke-width="1.8" fill="none"/><path d="M5.5 12.5h13" stroke="#313D45" stroke-width="1.3"/></svg><button type="button" class="open" data-id="20261202-140005-aaaa">Reel 5<small>A client job</small></button></li><li><svg class="picto" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="5" y="7.5" width="14" height="9.5" rx="1" fill="#FAFAF7"/><path d="M5.6 8.2 12 13l6.4-4.8" stroke="#313D45" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg><button type="button" class="open" data-id="20261202-140003-aaaa">Manifesto<small>A newsletter</small></button></li></ul><h3 class="label">Moved on</h3><ul class="moved-list"><li><svg class="picto" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 12.5l3.2 3.2L17.2 8.5" stroke="#FAFAF7" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><button type="button" class="open" data-id="20261202-140004-aaaa">Reel 4<small>Checked off 3 h ago · A shoot, zine</small></button></li></ul>"
+`;
+
+exports[`pinned markup > settings 1`] = `
+"<div class="sheet-head"><button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+  <span class="kind"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M6.4 5v2.4M9.6 8.6V11"/></svg>Settings</span><span class="spacer"></span></div><div class="sheet-body">
+    <div class="set-block"><h3>Your phone</h3><p>Synced just now.</p><ol class="steps"><li><p>Make a key that can only reach your private notes. GitHub opens with it filled in: under Repository access choose <strong>Only select repositories</strong> and pick <strong>bandwagon-scraps</strong>, then Generate token and copy it.</p>
+        <button type="button" class="big" data-act="new-key"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8.5" y="5" width="7" height="14" rx="1.6" fill="#FAFAF7"/><circle cx="12" cy="16.6" r=".9" fill="#313D45"/></svg>Make a phone key on GitHub</button></li>
+      <li><p>Paste the key here. Bandwagon checks it, then shows a code. The key is never kept on this Mac.</p>
+        <form class="own" data-own="key"><label class="visually-hidden" for="phone-key">Phone key</label><input id="phone-key" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false"><button type="submit">Check it</button></form>
+        </li></ol></div>
+    <div class="set-block"><h3>Your notes</h3><p>Every scrap is one plain markdown file, here and in your private repo bandwagon-scraps. Mother, Claude or any app can read them.</p>
+      <p><code>/Users/x/Documents/Bandwagon</code></p><button type="button" class="big quiet" data-act="folder">Show the folder in Finder</button></div>
+    <div class="set-block"><h3>Bring in Google Keep</h3>
+  <p>At takeout.google.com choose only Keep, download it and open the zip. Then choose every .json file in its Keep folder here. Pinned stays pinned, archived notes come in already checked off, and each one is sorted for you.</p>
+  <label class="big file-btn"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Choose Keep files<input type="file" id="keep-files" accept=".json,application/json" multiple></label></div>
+    <div class="set-block"><h3>Mother</h3><p>Connected. She reads your scraps from the notes folder and hears what each one became. Her own Sources switch turns this off.</p></div>
+  </div>"
+`;
+
+exports[`pinned markup > settings 2`] = `
+"<div class="sheet-head"><button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+  <span class="kind"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M6.4 5v2.4M9.6 8.6V11"/></svg>Settings</span><span class="spacer"></span></div><div class="sheet-body">
+    <div class="set-block"><h3>Your phone</h3><p>Your phone sends scraps to your private notes repo; this Mac picks them up by itself.</p><ol class="steps"><li><p><strong>Scan this with your iPhone's camera.</strong> Bandwagon opens. Tap Share, then Add to Home Screen. From then on, anything you type there is on this Mac in seconds.</p>
+        <div class="qr" aria-label="Pairing code for your phone"><svg></svg></div>
+        <p><button type="button" class="big quiet" data-act="copy-link">No camera handy? Copy the link and paste it in Safari on the phone</button></p></li></ol></div>
+    <div class="set-block"><h3>Your notes</h3><p>Every scrap is one plain markdown file, here and in your private repo bandwagon-scraps. Mother, Claude or any app can read them.</p>
+      <p><code>/x</code></p><button type="button" class="big quiet" data-act="folder">Show the folder in Finder</button></div>
+    <div class="set-block"><h3>Bring in Google Keep</h3>
+  <p>At takeout.google.com choose only Keep, download it and open the zip. Then choose every .json file in its Keep folder here. Pinned stays pinned, archived notes come in already checked off, and each one is sorted for you.</p>
+  <label class="big file-btn"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Choose Keep files<input type="file" id="keep-files" accept=".json,application/json" multiple></label></div>
+    <div class="set-block"><h3>Mother</h3><p>Mother is not on this Mac yet. When she is, Bandwagon tells her what your scraps become.</p></div>
+  </div>"
+`;
+
+exports[`pinned markup > settings 3`] = `
+"<div class="sheet-head"><button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+  <span class="kind"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M6.4 5v2.4M9.6 8.6V11"/></svg>Settings</span><span class="spacer"></span></div><div class="sheet-body"><div class="set-block"><h3>Sync with your Mac</h3><p>Open Bandwagon on your Mac, go to Settings, and scan the code it shows with this phone's camera. Or paste the link from your Mac here.</p>
+       <form class="own" data-own="link"><label class="visually-hidden" for="pair-link">Pairing link</label><input id="pair-link" placeholder="Paste the link from your Mac" autocomplete="off" spellcheck="false"><button type="submit">Pair</button></form></div><div class="set-block"><h3>On your home screen</h3><p>In Safari tap Share, then Add to Home Screen. Bandwagon then opens like an app, straight to the box to type in.</p></div><div class="set-block"><h3>Bring in Google Keep</h3>
+  <p>At takeout.google.com choose only Keep, download it and open the zip. Then choose every .json file in its Keep folder here. Pinned stays pinned, archived notes come in already checked off, and each one is sorted for you.</p>
+  <label class="big file-btn"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Choose Keep files<input type="file" id="keep-files" accept=".json,application/json" multiple></label></div></div>"
+`;
+
+exports[`pinned markup > settings 4`] = `
+"<div class="sheet-head"><button type="button" class="icon-btn" data-act="close" aria-label="Back to the van"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M10 4.5 6.5 8l3.5 3.5"/></svg></button>
+  <span class="kind"><svg class="ring" viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 7.99 1.5"/><path d="M4.6 6.2h6.8M4.6 9.8h6.8M6.4 5v2.4M9.6 8.6V11"/></svg>Settings</span><span class="spacer"></span></div><div class="sheet-body"><div class="set-block"><h3>Sync with your Mac</h3><p>Synced.</p><button type="button" class="big" data-act="sync"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><rect x="8.5" y="5" width="7" height="14" rx="1.6" fill="#FAFAF7"/><circle cx="12" cy="16.6" r=".9" fill="#313D45"/></svg>Sync now</button>
+       <p><button type="button" class="big quiet" data-act="forget">Unpair this phone</button></p></div><div class="set-block"><h3>Bring in Google Keep</h3>
+  <p>At takeout.google.com choose only Keep, download it and open the zip. Then choose every .json file in its Keep folder here. Pinned stays pinned, archived notes come in already checked off, and each one is sorted for you.</p>
+  <label class="big file-btn"><svg class="picto" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#313D45"/><path d="M7 6.5h10v7.5l-3.5 3.5H7z" fill="#FAFAF7"/><path d="M13.5 17.5V14H17" stroke="#313D45" stroke-width="1.4" fill="none"/></svg>Choose Keep files<input type="file" id="keep-files" accept=".json,application/json" multiple></label></div></div>"
+`;
