@@ -99,14 +99,22 @@ describe('kindOf', () => {
     expect(kindOf('')).toBe('note');
     expect(kindOf(null)).toBe('note');
   });
-  it('checkboxes or bare bullets are a list', () => {
+  it('checkboxes are a checklist; bare bullets are points (handoff 2026-12-02)', () => {
     expect(kindOf('- [ ] a\n- [x] b')).toBe('list');
-    expect(kindOf('- a\n- b\n- c')).toBe('list');
+    expect(kindOf('- a\n- b\n- c')).toBe('points');
     expect(kindOf('Title\n- [ ] a\n- [ ] b')).toBe('list');
+    expect(kindOf('Call with Nadia\n- usage 1 year\n- 3 looks')).toBe('points');
   });
-  it('a title with plain bullets stays a note', () => {
-    expect(kindOf('Call with Nadia\n- usage 1 year\n- 3 looks')).toBe('note');
+  it('points stay points while a bullet is left, and boxes never count as points', () => {
+    expect(kindOf('Title\n- one', 'points')).toBe('points');
+    expect(kindOf('no bullets now', 'points')).toBe('note');
+    expect(kindOf('- [ ] a\n- [ ] b\n- c', 'points')).toBe('points');
+    expect(kindOf('- [ ] a\n- b\n- c')).toBe('points');
+    expect(kindOf('- [ ] a\n- [ ] b\n- c')).toBe('list');
+  });
+  it('one bullet, or too few, stays a note', () => {
     expect(kindOf('- one bullet')).toBe('note');
+    expect(kindOf('a\nb\nc\n- d\n- e')).toBe('note');
     expect(kindOf('a\nb\nc\n- [ ] d\n- [ ] e')).toBe('note');
   });
   it('long words are a page', () => {
@@ -140,7 +148,9 @@ describe('words, at the edges', () => {
     expect(kindOf('  \n ')).toBe('note');
     expect(kindOf('- [ ] a\n- [ ] b\n- [ ] c\nd\ne')).toBe('list'); // exactly 60%
     expect(kindOf('- [ ] a\n- [ ] b\nc\nd')).toBe('note'); // 50%
-    expect(kindOf('- a\n- b')).toBe('list');
+    expect(kindOf('- a\n- b')).toBe('points');
+    expect(kindOf('- a\n- b\nc\nd')).toBe('note'); // 50%
+    expect(kindOf('- a\n- b\n- c\nd\ne')).toBe('points'); // exactly 60%
     expect(kindOf('- a')).toBe('note');
     expect(kindOf('x'.repeat(900))).toBe('note');
     expect(kindOf('x'.repeat(901))).toBe('page');
@@ -163,5 +173,43 @@ describe('a new scrap, at the edges', () => {
     expect(s).toMatchObject({ pinned: false, movedOn: '', became: [], becameNote: '', from: 'mac', sortedBy: 'app' });
     expect(newId(d, () => 0.5).slice(-4)).toMatch(/^[a-z0-9]{4}$/);
     expect(newId(d, () => 0.5)).not.toBe(newId(d, () => 0.1));
+  });
+});
+
+describe('points and changing kind', () => {
+  it('pointsOf: plain bullets only, never a checkbox or an empty bullet', async () => {
+    const { pointsOf } = await import('../../ui/logic/words.mjs');
+    expect(pointsOf('Title\n- one\n  * two')).toEqual([{ index: 1, text: 'one' }, { index: 2, text: 'two' }]);
+    expect(pointsOf('- [ ] box\n- [x] done')).toEqual([]);
+    expect(pointsOf('-   \n-nospace\nplain')).toEqual([]);
+    expect(pointsOf('')).toEqual([]);
+    expect(pointsOf(null)).toEqual([]);
+  });
+  it('asPoints: boxes become plain bullets, ticked or not; other lines stay', async () => {
+    const { asPoints } = await import('../../ui/logic/words.mjs');
+    expect(asPoints('Shot list\n- [ ] wide\n  * [X] close\n- already')).toBe('Shot list\n- wide\n  - close\n- already');
+    expect(asPoints('- [ ]tight')).toBe('- tight');
+    expect(asPoints('')).toBe('');
+    expect(asPoints(undefined)).toBe('');
+  });
+  it('wordsForKind: points and a checklist swap marks, the words stay', async () => {
+    const { wordsForKind } = await import('../../ui/logic/words.mjs');
+    expect(wordsForKind('Looks\n- red\n- blue', 'list')).toBe('Looks\n- [ ] red\n- [ ] blue');
+    expect(wordsForKind('Looks\n- [x] red\n- [ ] blue', 'points')).toBe('Looks\n- red\n- blue');
+    expect(wordsForKind('Looks\n- red', 'points')).toBe('Looks\n- red');
+  });
+  it('wordsForKind: words with no marks keep the title and make each other line one', async () => {
+    const { wordsForKind } = await import('../../ui/logic/words.mjs');
+    expect(wordsForKind('Errands\nmilk\neggs', 'list')).toBe('Errands\n- [ ] milk\n- [ ] eggs');
+    expect(wordsForKind('Ideas\nfog\nneon', 'points')).toBe('Ideas\n- fog\n- neon');
+    expect(wordsForKind('one', 'list')).toBe('- [ ] one');
+    expect(wordsForKind('', 'points')).toBe('');
+  });
+  it('wordsForKind: a line or a page keeps the words exactly', async () => {
+    const { wordsForKind } = await import('../../ui/logic/words.mjs');
+    expect(wordsForKind('- [ ] a\n- b', 'note')).toBe('- [ ] a\n- b');
+    expect(wordsForKind('long words', 'page')).toBe('long words');
+    expect(wordsForKind(null, 'note')).toBe('');
+    expect(wordsForKind('x', 'poster')).toBe('x');
   });
 });

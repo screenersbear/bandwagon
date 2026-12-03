@@ -37,7 +37,8 @@ describe('shelfFor', () => {
   it('says why', () => {
     expect(shelfFor('shoot with the model').why).toBe('It says "shoot", "model".');
     expect(shelfFor('hello').why).toMatch(/ideas/);
-    expect(shelfFor('x\ny', 'list')).toEqual({ shelf: 'Lists & errands', why: 'It is a list.' });
+    expect(shelfFor('x\ny', 'list')).toEqual({ shelf: 'Lists & errands', why: 'It is a checklist.' });
+    expect(shelfFor('x\n- y\n- z', 'points').shelf).toBe(DEFAULT_SHELF); // points are loose ideas, not to-dos
     expect(shelfFor(null).shelf).toBe(DEFAULT_SHELF);
   });
   it('words in the first line count double', () => {

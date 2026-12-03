@@ -1,9 +1,10 @@
 // EVERY SCRAP IS A DOT (the Dots look, Starky's pick on 2026-12-02, after the Walter Marti-Süess card and the split
 // circles grid). The colour is the shelf, the cut is the kind, and a pinned scrap has one ink hairline through it at
 // 45 degrees. Pure data and SVG strings; the styles only place them.
-//   a line (note)   a full dot
-//   a list          a thin ring with its left half filled
-//   a page          a thick ring
+//   a line (note)      a full dot
+//   points             a thin ring with a small dot in its centre
+//   a checklist (list) a thin ring with its left half filled
+//   a page             a thick ring
 
 export const INK = '#313D45';
 export const PAPER = '#FAFAF7';
@@ -24,9 +25,11 @@ const THIN = { '#FFD100': '#F2B600' };
 
 export const dotColor = (shelf) => SHELF_DOTS[shelf] ?? (shelf ? OWN_SHELF : SHELF_DOTS.Ideas);
 
-export const CUTS = Object.freeze({ note: 'full', list: 'half', page: 'ring' });
+export const CUTS = Object.freeze({ note: 'full', points: 'dot', list: 'half', page: 'ring' });
 export const cutOf = (kind) => CUTS[kind] ?? 'full';
-export const KIND_WORDS = Object.freeze({ full: 'a line', half: 'a list', ring: 'a page' });
+export const KIND_WORDS = Object.freeze({ full: 'a line', dot: 'points', half: 'a checklist', ring: 'a page' });
+// The four kinds in the order he reads them (the kind picker, the key): the stored word, its cut, its name.
+export const KINDS_SHOWN = Object.freeze(['note', 'points', 'list', 'page'].map((kind) => ({ kind, cut: CUTS[kind], name: KIND_WORDS[CUTS[kind]] })));
 
 const n = (v) => Number(v.toFixed(2));
 
@@ -39,6 +42,9 @@ export function dotShapes({ color = INK, cut = 'full', pinned = false }, s, x = 
   if (cut === 'half') {
     body = `<circle cx="${cx}" cy="${cy}" r="${n(r * 0.88)}" fill="none" stroke="${THIN[color] ?? color}" stroke-width="${n(s * 0.12)}"/>`
       + `<path d="M${cx} ${n(y)}A${n(r)} ${n(r)} 0 0 0 ${cx} ${n(y + s)}Z" fill="${color}"/>`;
+  } else if (cut === 'dot') {
+    body = `<circle cx="${cx}" cy="${cy}" r="${n(r * 0.88)}" fill="none" stroke="${THIN[color] ?? color}" stroke-width="${n(s * 0.12)}"/>`
+      + `<circle cx="${cx}" cy="${cy}" r="${n(r * 0.42)}" fill="${color}"/>`;
   } else if (cut === 'ring') {
     body = `<circle cx="${cx}" cy="${cy}" r="${n(r * 0.72)}" fill="none" stroke="${color}" stroke-width="${n(s * 0.28)}"/>`;
   } else {
@@ -126,4 +132,35 @@ export function fieldSvg(field) {
   const h = Math.max(field.height, 64);
   const dots = field.dots.map((d) => `<g class="fd" data-id="${d.id}">${dotShapes(d, field.size, d.x, d.y)}</g>`).join('');
   return `<svg class="field-dots" viewBox="0 0 ${FIELD_W} ${n(h)}" width="${FIELD_W}" height="${n(h)}" aria-hidden="true">${dots}</svg>`;
+}
+
+// THE PHONE'S SMALL FIELD (cards start higher): two rows of dots, 34px or smaller, so it stays about 80px tall.
+// Dots run left to right by shelf, a small gap between shelves, and shrink until every dot fits in the two rows
+// beside the corner words.
+export const SMALL = 34;
+function flow(list, size) {
+  const step = size * 0.91;
+  const room = FIELD_W - CORNER;
+  const dots = [];
+  let x = 0;
+  let row = 0;
+  let shelf = null;
+  for (const d of list) {
+    if (shelf !== null && d.shelf !== shelf) x += size * 0.3;
+    shelf = d.shelf;
+    if (x + size > room) { x = 0; row += 1; }
+    dots.push({ ...d, x: n(x), y: n(row * (size + 8)) });
+    x += step;
+  }
+  return { rows: row + 1, dots };
+}
+export function smallFieldOf(groups) {
+  const list = (groups ?? []).flatMap((g) => g.scraps.map((s) => ({ id: s.id, shelf: s.shelf || 'Ideas', ...lookOfScrap({ ...s, shelf: s.shelf || 'Ideas' }) })));
+  let size = SMALL;
+  let laid = flow(list, size);
+  while (laid.rows > 2 && size > 10) {
+    size -= 2;
+    laid = flow(list, size);
+  }
+  return { size, height: n(laid.rows * size + (laid.rows - 1) * 8), dots: laid.dots.map(({ shelf, ...d }) => d) };
 }

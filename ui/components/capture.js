@@ -1,7 +1,7 @@
 // The jot line: type, press Return (on the Mac) or the ring +, and it is kept and sorted. On the phone Return
 // starts a new line, so a list is easy to type. The box grows with the words and is empty and ready again straight
-// after. The List switch beside it makes the scrap a checklist as he types: the first line is the title, each line
-// after it one thing to do. While it is on, Return starts a new line and Command-Return (or the +) keeps it.
+// after. The Checklist switch beside it makes the scrap a checklist as he types (bullets typed without it make
+// points): the first line is the title, each line after it one thing to do. While it is on, Return starts a new line and Command-Return (or the +) keeps it.
 import { icon } from '../logic/icons.mjs';
 import { dotSvg, INK } from '../logic/dots.mjs';
 
@@ -11,7 +11,7 @@ export function wireCapture({ form, onKeep, returnKeeps = true }) {
   const box = form.querySelector('textarea');
   const list = form.querySelector('.jot-list');
   form.querySelector('.capture-go').innerHTML = icon('add');
-  list.innerHTML = `${dotSvg({ color: INK, cut: 'half' }, 14)}<span>List</span>`;
+  list.innerHTML = `${dotSvg({ color: INK, cut: 'half' }, 14)}<span>Checklist</span>`;
   const isList = () => list.getAttribute('aria-pressed') === 'true';
   const setList = (on) => {
     list.setAttribute('aria-pressed', String(on));

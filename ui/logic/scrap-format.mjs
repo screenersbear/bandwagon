@@ -5,7 +5,7 @@
 //   id: 20261202-140812-x7k2
 //   made: 2026-12-02T14:08:12.000Z
 //   changed: 2026-12-02T14:09:30.000Z
-//   kind: note                  note, list or page
+//   kind: note                  note (a line), points, list (a checklist) or page
 //   shelf: Shoots               where it was sorted to
 //   sorted_by: app              app, mother or you (who put it on that shelf)
 //   pinned: false
@@ -20,7 +20,7 @@
 //
 // Mother, Claude or any other tool may read these files and may change shelf and sorted_by (see docs/MOTHER.md).
 
-export const KINDS = ['note', 'list', 'page'];
+export const KINDS = ['note', 'points', 'list', 'page'];
 export const SORTERS = ['app', 'mother', 'you'];
 export const FROMS = ['phone', 'mac', 'keep'];
 // In his one private sync repository (rounds-data), STKRS keeps its scraps in their own folder (Starky, 2026-12-03).

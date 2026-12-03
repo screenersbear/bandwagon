@@ -3,8 +3,9 @@
 import { openSheet } from '../components/sheet.js';
 import { toast } from '../components/toast.js';
 import { checklistHtml, scrapHtml, topHtml } from '../logic/scrap-html.mjs';
+import { KIND_WORDS, CUTS } from '../logic/dots.mjs';
 import { edited } from '../logic/ids.mjs';
-import { toggleItem, titleOf, asChecklist } from '../logic/words.mjs';
+import { toggleItem, titleOf, asChecklist, wordsForKind } from '../logic/words.mjs';
 import { moveTo } from '../logic/sort.mjs';
 import { addBecame, bringBack, dropBecame, labelOf, moveOn } from '../logic/became.mjs';
 
@@ -32,7 +33,7 @@ export function openScrap(id, ctx) {
     const kindChanged = next.kind !== scrap.kind;
     scrap = next;
     if (kindChanged) {
-      sheet.el.querySelector('.scrap-top').outerHTML = topHtml(scrap);
+      sheet.el.querySelector('.scrap-top').outerHTML = topHtml(scrap, { open: view.open === 'kind' });
       sheet.setWide(scrap.kind === 'page');
     }
     const list = sheet.el.querySelector('.checklist');
@@ -63,7 +64,14 @@ export function openScrap(id, ctx) {
     const act = hit.dataset.act;
     if (act !== 'bin') view.armed = false;
     if (hit.dataset.tick !== undefined) return keep({ ...scrap, text: toggleItem(scrap.text, Number(hit.dataset.tick)), changed: iso() });
-    if (act === 'move') { view.open = view.open === 'move' ? '' : 'move'; return paint(); }
+    if (act === 'move' || act === 'kind') { view.open = view.open === act ? '' : act; return paint(); }
+    if (hit.dataset.kind) {
+      const kind = hit.dataset.kind;
+      view.open = '';
+      view.reading = false;
+      if (kind === scrap.kind) return paint();
+      return keep({ ...scrap, kind, text: wordsForKind(scrap.text, kind), changed: iso() }, `It is ${KIND_WORDS[CUTS[kind]]} now.`);
+    }
     if (hit.dataset.shelf !== undefined) { view.open = ''; return keep(moveTo(scrap, hit.dataset.shelf), hit.dataset.shelf ? `Moved to ${hit.dataset.shelf}.` : 'STKRS sorts it again.'); }
     if (hit.dataset.became) {
       const what = hit.dataset.became;

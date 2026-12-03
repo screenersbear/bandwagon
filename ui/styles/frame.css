@@ -1,6 +1,7 @@
 /* The top bar and the columns. Phone: the bar, then one column (the dot field, the jot line, the rows). Mac: his
    windowed frame (taste.md): the app's own bar with four small ring buttons at the top left, a 1px ink edge all round,
-   and three columns: the dot field and shelves, the wall, the open scrap. Full screen drops the edge. */
+   and two columns: the dot field and shelves, then the wall of cards; a note opens over the wall. Full screen drops
+   the edge. */
 .win-bar {
   position: fixed; top: 0; left: 0; right: 0; height: var(--bar); display: flex; align-items: center; gap: 12px;
   padding: 14px var(--gut) 0; background: var(--paper); user-select: none; -webkit-user-select: none; z-index: 5;
@@ -45,7 +46,6 @@ html.mac .side { overflow: auto; border-right: 1px solid var(--ink); padding-top
 html.mac .side-shelves { display: block; margin-top: 26px; }
 html.mac .side-shelves .sh { margin: 0 var(--gut) 4px; }
 html.mac .middle { overflow: auto; padding-top: 4px; }
-html.mac.sheet-open main { grid-template-columns: 390px minmax(0, 1fr) 360px; }
 html.mac[data-view="routes"] .side { display: block; }
 html.mac[data-view="routes"] main { grid-template-columns: 390px minmax(0, 1fr); }
 
@@ -54,7 +54,7 @@ html.small .tabs, html.small .sync-line, html.small .wordmark, html.small .side 
 html.small main { grid-template-columns: minmax(0, 1fr) !important; }
 html.small .view.routes { display: none !important; }
 @media (max-width: 900px) {
-  html.mac main, html.mac.sheet-open main { grid-template-columns: minmax(0, 1fr); overflow: auto; }
+  html.mac main { grid-template-columns: minmax(0, 1fr); overflow: auto; }
   html.mac .side { overflow: visible; border-right: 0; }
   html.mac .side-shelves { display: none; }
   html.mac .middle { overflow: visible; }

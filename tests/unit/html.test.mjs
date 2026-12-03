@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { fieldHtml, groupsOf, keyHtml, noteOf, rowHtml, shelfListHtml, wallHtml, whenWords, wordCount } from '../../ui/logic/wall-html.mjs';
+import { fieldHtml, groupsOf, keyHtml, shelfListHtml, wallHtml, whenWords, wordCount } from '../../ui/logic/wall-html.mjs';
 import { END_X, MAP_W, ROW, endOf, routeMap, routeSvg, routesHtml } from '../../ui/logic/routes-html.mjs';
-import { aboutLines, actionsHtml, becameHtml, checklistHtml, headHtml, moveHtml, scrapHtml, topHtml, wordsHtml } from '../../ui/logic/scrap-html.mjs';
 import { macSettingsHtml, phoneSettingsHtml, stepHtml } from '../../ui/logic/settings-html.mjs';
 import { BUTTONS, ICONS, messageFor, pressOnBar, wordsFor } from '../../ui/logic/window-words.mjs';
 import { tidy } from '../../ui/logic/scrap-format.mjs';
@@ -23,36 +22,7 @@ describe('whenWords', () => {
 });
 
 describe('the wall', () => {
-  it('a row: its dot, its title (escaped), the short note, and words for VoiceOver', () => {
-    const row = rowHtml(mk(1, { text: '<b>Reel</b> & more' }), NOW);
-    expect(row).toContain('class="row" data-id="20261202-140001-aaaa" data-shelf="Video"');
-    expect(row).toContain('<span class="t">&lt;b&gt;Reel&lt;/b&gt; &amp; more</span>');
-    expect(row).toContain('<span class="m">today</span>');
-    expect(row).toContain('aria-label="&lt;b&gt;Reel&lt;/b&gt; &amp; more. a line, today"');
-    expect(row).toContain('fill="#0A4FD6"');
-    expect(row).not.toContain('aria-current');
-  });
-  it('a pinned list row, an empty one, and the open one marked', () => {
-    const list = rowHtml(mk(2, { kind: 'list', pinned: true, text: 'Kit\n- [x] tape\n- [ ] gels' }), NOW, '20261202-140002-aaaa');
-    expect(list).toContain('aria-label="Kit. a list, pinned, 1 of 2"');
-    expect(list).toContain('class="hair"');
-    expect(list).toContain('aria-current="true"');
-    const empty = rowHtml(mk(3, { text: '', changed: '2026-11-01T10:00:00.000Z' }), NOW);
-    expect(empty).toContain('<span class="t">Empty scrap</span>');
-    expect(empty).not.toContain('class="m"');
-    expect(empty).toContain('aria-label="Empty scrap. a line"');
-    expect(rowHtml(mk(4, { shelf: '' }), NOW)).toContain('data-shelf="Ideas"');
-  });
-  it('the note: progress, then what it became, then a page\'s length, then today', () => {
-    expect(noteOf(mk(1, { kind: 'list', text: 'a\n- [x] b\n- [ ] c\n- [ ] d', became: ['video'] }), NOW)).toBe('1 of 3');
-    expect(noteOf(mk(1, { kind: 'list', text: 'just a title', became: ['client job'] }), NOW)).toBe('to a client job');
-    expect(noteOf(mk(1, { became: ['zine'] }), NOW)).toBe('to zine');
-    expect(noteOf(mk(1, { kind: 'page', text: 'One two three' }), NOW)).toBe('3 words');
-    expect(noteOf(mk(1, { kind: 'page', text: 'One' }), NOW)).toBe('1 word');
-    expect(noteOf(mk(1, { changed: '2026-12-02T01:00:00.000Z' }), NOW)).toBe('today');
-    expect(noteOf(mk(1, { changed: '2026-12-01T23:00:00.000Z' }), Date.parse('2026-12-02T23:00:00'))).toBe('');
-    expect(noteOf({ ...mk(1), changed: 'nope', became: undefined })).toBe('');
-  });
+  // A note's card (its dot, title, contents and foot) is tested in card-html.test.mjs.
   it('counts words the way he would', () => {
     expect(wordCount("It's a still, from a film-that doesn't exist.")).toBe(8);
     expect(wordCount('')).toBe(0);
@@ -73,11 +43,22 @@ describe('the wall', () => {
     expect(f).toContain('class="field-dots"');
     expect(fieldHtml([], NOW)).toContain('<b>Nothing loose</b><span>Wednesday</span>');
     expect(fieldHtml([mk(1)], NOW)).not.toContain('pinned');
+    expect(fieldHtml([mk(1)], NOW)).toContain('<div class="field">');
+  });
+  it('the phone\'s small field: two rows of 34px dots', () => {
+    const f = fieldHtml([mk(1), mk(2)], NOW, { small: true });
+    expect(f).toContain('<div class="field small">');
+    expect(f).toContain('r="17"');
+    expect(f).toContain('<b>2 loose</b>');
   });
   it('the key and the shelf list', () => {
     const key = keyHtml();
-    expect(key.match(/<span>/g)).toHaveLength(4);
+    expect(key.match(/<span>/g)).toHaveLength(5);
     expect(key).toContain('a line</span>');
+    expect(key).toContain('points</span>');
+    expect(key).toContain('a checklist</span>');
+    expect(key.indexOf('a line')).toBeLessThan(key.indexOf('points'));
+    expect(key.indexOf('points')).toBeLessThan(key.indexOf('a checklist'));
     expect(key).toContain('pinned</span>');
     expect(keyHtml(12)).toContain('width="12"');
     const list = shelfListHtml([mk(1), mk(2), mk(3, { shelf: 'Writing' })]);
@@ -89,19 +70,49 @@ describe('the wall', () => {
     expect(all.indexOf('Zines')).toBeLessThan(all.indexOf('Ideas'));
     expect(all).toContain('width="20"');
     expect(shelfListHtml([], { all: true })).toContain('<span>Ideas</span><span class="m"></span>');
+    expect(list).not.toContain('shelf-pick');
   });
-  it('the rows, the pairing note and the empty states', () => {
-    const wall = wallHtml([mk(1), mk(2, { shelf: 'Writing' })], { now: NOW });
-    expect(wall).toContain('<h3 class="sh">Video</h3>');
-    expect(wall.indexOf('Video')).toBeLessThan(wall.indexOf('Writing'));
+  it('the Mac\'s shelves are buttons that show one shelf\'s cards, the one shown pressed', () => {
+    const picks = shelfListHtml([mk(1), mk(2, { shelf: 'Writing & <more>' })], { pick: true, on: 'Video' });
+    expect(picks).toContain('<li><button type="button" class="shelf-pick" data-filter="Video" aria-pressed="true">');
+    expect(picks).toContain('data-filter="Writing &amp; &lt;more&gt;" aria-pressed="false"');
+    expect(picks.match(/shelf-pick/g)).toHaveLength(2);
+    expect(shelfListHtml([mk(1)], { pick: true })).toContain('aria-pressed="false"');
+    expect(shelfListHtml([], { pick: true })).toBe('<ul class="shelf-list"></ul>');
+  });
+  it('the cards: pinned first, then loose, newest first, the key at the foot', () => {
+    const wall = wallHtml([mk(1), mk(2, { shelf: 'Writing', changed: '2026-12-02T14:00:00.000Z' }), mk(3, { pinned: true }), mk(4, { movedOn: '2026-12-01T00:00:00.000Z' })], { now: NOW });
+    expect(wall).toContain('<section class="card-group" aria-label="Pinned"><h3 class="sh">Pinned</h3><div class="cards">');
+    expect(wall.indexOf('Pinned')).toBeLessThan(wall.indexOf('Loose'));
+    expect(wall.indexOf('Reel 3')).toBeLessThan(wall.indexOf('Loose'));
+    expect(wall.indexOf('Reel 1')).toBeLessThan(wall.indexOf('Reel 2'));
+    expect(wall).not.toContain('Reel 4');
+    expect(wall.match(/<article class="card"/g)).toHaveLength(3);
+    expect(wall).not.toContain('<h3 class="sh">Video</h3>');
     expect(wall).toContain('class="key"');
     expect(wall).not.toContain('paired-note');
+    expect(wallHtml([mk(1)], { now: NOW })).not.toContain('Pinned');
+    expect(wallHtml([mk(1, { pinned: true })], { now: NOW })).not.toContain('Loose');
+  });
+  it('one shelf only, with a way back to all of them', () => {
+    const scraps = [mk(1), mk(2, { shelf: 'Writing' }), mk(3, { shelf: '' })];
+    const video = wallHtml(scraps, { now: NOW, shelf: 'Video' });
+    expect(video).toContain('<p class="wall-note">Only Video. <button type="button" class="text-btn" data-filter="">Show every shelf</button></p>');
+    expect(video.match(/<article/g)).toHaveLength(1);
+    expect(wallHtml(scraps, { shelf: 'Ideas' })).toContain('Reel 3');
+    expect(wallHtml(scraps, { shelf: 'Apps' })).toContain('Nothing loose on this shelf.');
+    expect(wallHtml(scraps, { shelf: 'A & <b>' })).toContain('Only A &amp; &lt;b&gt;.');
+    expect(wallHtml(scraps)).not.toContain('Show every shelf');
+  });
+  it('the pairing note and the empty states', () => {
     expect(wallHtml([mk(1)], { paired: false })).toContain('data-pair');
+    expect(wallHtml([], { paired: false })).toContain('data-pair');
     expect(wallHtml([mk(1)], { searching: true })).toContain('1 scrap matches what you typed.');
     expect(wallHtml([mk(1), mk(2)], { searching: true })).toContain('2 scraps match what you typed.');
     expect(wallHtml([])).toContain('Nothing loose. Type a thought above');
+    expect(wallHtml(undefined)).toContain('Nothing loose.');
     expect(wallHtml([], { searching: true })).toContain('Nothing matches that.');
-    expect(wallHtml([mk(1)], { open: '20261202-140001-aaaa' })).toContain('aria-current="true"');
+    expect(wallHtml([], { searching: true, shelf: 'Video' })).toContain('Nothing matches that.');
   });
 });
 
@@ -161,90 +172,6 @@ describe('routes', () => {
     const lots = routesHtml(Array.from({ length: 10 }, (_, i) => moved(i + 1)));
     expect(lots.match(/route-row/g)).toHaveLength(8);
     expect(routesHtml([moved(1, { text: '' })])).toContain('Empty scrap');
-  });
-});
-
-describe('one scrap', () => {
-  it('the head: back and its shelf', () => {
-    expect(headHtml(mk(1))).toContain('<span class="sh">Video</span>');
-    expect(headHtml(mk(1, { shelf: '' }))).toContain('<span class="sh">Ideas</span>');
-    expect(headHtml(mk(1))).toContain('data-act="close" aria-label="Back to the wall"');
-  });
-  it('the small words beside the big dot', () => {
-    expect(aboutLines(mk(1, { kind: 'list', pinned: true, from: 'phone', text: 'a\n- [x] b\n- [ ] c' }))).toEqual(['A list, pinned', '1 of 2 done', 'From your phone', '1 December']);
-    expect(aboutLines(mk(1, { kind: 'page', text: 'a b c', from: 'keep', movedOn: '2026-12-02T00:00:00.000Z' }))).toEqual(['A page, moved on', '3 words', 'From Google Keep', '1 December']);
-    expect(aboutLines(mk(1, { kind: 'list', text: 'no items' }))).toEqual(['A list', 'From your Mac', '1 December']);
-    const top = topHtml(mk(1, { pinned: true }));
-    expect(top).toContain('<b>A line, pinned</b><span>From your Mac</span><span class="dim">1 December</span>');
-    expect(top).toContain('width="96"');
-  });
-  it('a list\'s items are dots: a ring to do, a full dot done', () => {
-    const list = checklistHtml(mk(1, { kind: 'list', shelf: 'Clients & calls', text: 'T\n- [ ] ask <tax>\n- [x] usage' }));
-    expect(list).toContain('data-tick="1" aria-pressed="false" aria-label="Done: ask &lt;tax&gt;"');
-    expect(list).toContain('data-tick="2" aria-pressed="true" aria-label="Not done: usage"');
-    expect(list).toContain('<li class="done">');
-    expect(list).toContain('stroke="#A1062A" stroke-width="1.5"');
-    expect(list).toContain('r="9" fill="#A1062A"');
-    expect(checklistHtml(mk(1, { text: 'none' }))).toBe('');
-  });
-  it('the words: a box for a line, the items and a box for a list, a page to read or write', () => {
-    expect(wordsHtml(mk(1, { text: 'a <b>' }))).toContain('<textarea class="words" id="words"');
-    expect(wordsHtml(mk(1, { text: 'a <b>' }))).toContain('a &lt;b&gt;</textarea>');
-    expect(wordsHtml(mk(1, { text: 'a' }))).not.toContain('scrap-title');
-    const list = wordsHtml(mk(1, { kind: 'list', text: 'Kit\n- [ ] tape' }));
-    expect(list).toContain('<h2 class="scrap-title">Kit</h2>');
-    expect(list).toContain('<details class="edit"><summary>Edit the words</summary>');
-    const page = mk(1, { kind: 'page', text: '\n# Manifesto\n\nOne **line**.' });
-    expect(wordsHtml(page, { reading: true })).toBe('<h2 class="scrap-title">Manifesto</h2><div class="page-read"><p>One <strong>line</strong>.</p></div>');
-    expect(wordsHtml(mk(1, { kind: 'page', text: 'Only a title' }), { reading: true })).toContain('Nothing written under the title yet.');
-    expect(wordsHtml(page, { reading: false })).toContain('<textarea');
-    expect(wordsHtml(mk(1, { kind: 'list', text: '' }))).toContain('Empty scrap');
-  });
-  it('what it became: this scrap, then a ring for each answer, the chosen ones full and bold', () => {
-    const html = becameHtml(mk(1, { kind: 'list', shelf: 'Clients & calls', became: ['client job', 'zine'], becameNote: 'Job <42>' }));
-    expect(html).toContain('<span>This list</span>');
-    expect(html).toContain('data-became="client job" aria-pressed="true"');
-    expect(html).toContain('data-became="shoot" aria-pressed="false"');
-    expect(html).toContain('<span>Client job</span>');
-    expect(html).toContain('<span>Full page</span>');
-    expect(html).toContain('data-became="zine" aria-pressed="true"');
-    expect(html).toContain('value="Job &lt;42&gt;"');
-    expect(html.match(/class="stop"/g)).toHaveLength(8);
-    expect(becameHtml(mk(1, { kind: 'page' }))).toContain('<span>This page</span>');
-    expect(becameHtml(mk(1))).toContain('<span>This line</span>');
-    expect(becameHtml(mk(1, { pinned: true }))).not.toContain('class="hair"');
-  });
-  it('move: the shelves as dots, his own shelf included, and the rules can take it back', () => {
-    const own = moveHtml(mk(1, { shelf: 'Zines', sortedBy: 'you' }));
-    expect(own).toContain('data-shelf="Zines" aria-pressed="true"');
-    expect(own).toContain('data-shelf="Video" aria-pressed="false"');
-    expect(own).toContain('Let STKRS sort it again');
-    expect(own).toContain('You put it here.');
-    const app = moveHtml(mk(1, { text: 'Reel edit' }));
-    expect(app).not.toContain('Let STKRS sort it again');
-    expect(app).not.toContain('Zines');
-    expect(moveHtml(mk(1, { shelf: '' }))).toContain('data-shelf="Ideas" aria-pressed="true"');
-  });
-  it('the ring buttons: pin, grow or read, move, done or back, bin twice', () => {
-    const a = actionsHtml(mk(1));
-    expect(a).toContain('data-act="pin" aria-label="Pin"');
-    expect(a).toContain('data-act="grow" aria-label="Grow"');
-    expect(a).toContain('data-act="move" aria-label="Move" aria-expanded="false"');
-    expect(a).toContain('data-act="moved" aria-label="Done"');
-    expect(a).toContain('data-act="bin" aria-label="Bin">');
-    expect(actionsHtml(mk(1, { pinned: true }))).toContain('aria-label="Unpin"');
-    expect(actionsHtml(mk(1, { kind: 'page' }))).toContain('data-act="read" aria-label="Read"');
-    expect(actionsHtml(mk(1, { kind: 'page' }), { reading: true })).toContain('data-act="read" aria-label="Write"');
-    expect(actionsHtml(mk(1, { movedOn: '2026-12-01T00:00:00.000Z' }))).toContain('data-act="back" aria-label="Back"');
-    expect(actionsHtml(mk(1), { armed: true })).toContain('aria-label="Sure?" data-armed="true"');
-    expect(actionsHtml(mk(1), { open: 'move' })).toContain('aria-expanded="true"');
-  });
-  it('the whole sheet', () => {
-    const s = scrapHtml(mk(1));
-    expect(s).toContain('Kept as stkrs/scraps/20261202-140001-aaaa.md');
-    expect(s).not.toContain('move-panel');
-    expect(scrapHtml(mk(1), { open: 'move' })).toContain('move-panel');
-    expect(s.indexOf('sheet-body')).toBeLessThan(s.indexOf('class="acts"'));
   });
 });
 

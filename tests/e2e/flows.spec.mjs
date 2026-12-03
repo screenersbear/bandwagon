@@ -14,9 +14,10 @@ test('on the Mac: jot, open, became a video, check off, see the route', async ({
   await page.goto('/');
   await page.locator('#capture-text').fill('Chef portraits at the market\nbefore the stalls open');
   await page.locator('#capture .capture-go').click();
-  const card = page.locator('#view-wall .row', { hasText: 'Chef portraits at the market' });
+  const card = page.locator('#view-wall .card', { hasText: 'Chef portraits at the market' });
   await expect(card).toBeVisible();
   await expect(card).toHaveAttribute('data-shelf', 'Shoots & looks');
+  await expect(card.locator('.card-body')).toHaveText('before the stalls open');
   await card.click();
   await page.locator('[data-became="video"]').click();
   await expect(page.locator('[data-became="video"]')).toHaveAttribute('aria-pressed', 'true');
@@ -47,10 +48,10 @@ test('on the phone: a scrap goes up by itself, and the Mac\'s come down', async 
   });
   const link = pairLink({ key: KEY, repo: REPO, site: `${baseURL}/?phone` });
   await page.goto(link.replace(`${baseURL}`, ''));
-  await expect(page.locator('#view-wall .row', { hasText: 'Reel cut from the Mac' })).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator('#view-wall .card', { hasText: 'Reel cut from the Mac' })).toBeVisible({ timeout: 10_000 });
   await page.locator('#capture-text').fill('Rooftop shoot at dusk');
   await page.locator('#capture .capture-go').click();
-  await expect(page.locator('#view-wall .row', { hasText: 'Rooftop shoot at dusk' })).toBeVisible();
+  await expect(page.locator('#view-wall .card', { hasText: 'Rooftop shoot at dusk' })).toBeVisible();
   await expect.poll(() => sent.length, { timeout: 10_000 }).toBeGreaterThan(0);
   const body = Buffer.from(sent[0].content, 'base64').toString('utf8');
   expect(body).toContain('Rooftop shoot at dusk');
@@ -64,13 +65,13 @@ test('on the phone, unpaired: scraps stay on the phone and nothing is sent', asy
   await page.goto('/?phone');
   await page.locator('#capture-text').fill('Only here for now');
   await page.locator('#capture .capture-go').click();
-  await expect(page.locator('#view-wall .row', { hasText: 'Only here for now' })).toBeVisible();
+  await expect(page.locator('#view-wall .card', { hasText: 'Only here for now' })).toBeVisible();
   await page.reload();
-  await expect(page.locator('#view-wall .row', { hasText: 'Only here for now' })).toBeVisible();
+  await expect(page.locator('#view-wall .card', { hasText: 'Only here for now' })).toBeVisible();
   expect(calls).toBe(0);
 });
 
-test('List on the jot line: the first line is the title, the rest become things to tick', async ({ page, baseURL }) => {
+test('Checklist on the jot line: the first line is the title, the rest become things to tick', async ({ page, baseURL }) => {
   const problems = watch(page, new URL(baseURL).origin);
   await page.goto('/');
   const list = page.locator('#capture .jot-list');
@@ -85,36 +86,91 @@ test('List on the jot line: the first line is the title, the rest become things 
   await page.locator('#capture-text').pressSequentially('sandbags');
   await expect(page.locator('#capture-text')).toHaveValue('Rooftop kit\nhaze\nsandbags');
   await page.locator('#capture-text').press('ControlOrMeta+Enter');
-  const row = page.locator('#view-wall .row', { hasText: 'Rooftop kit' });
-  await expect(row.locator('.m')).toHaveText('0 of 2');
+  const row = page.locator('#view-wall .card', { hasText: 'Rooftop kit' });
+  await expect(row.locator('.card-foot')).toHaveText('0 of 2 done');
+  await expect(row.locator('.tick')).toHaveCount(2);
   await expect(list).toHaveAttribute('aria-pressed', 'false');
-  await row.click();
+  await row.locator('.card-open').click();
   await expect(page.locator('.sheet .tick')).toHaveCount(2);
   expect(problems).toEqual([]);
 });
 
-test('dots: a list ticks, a scrap pins and moves, and the field follows', async ({ page, baseURL }) => {
+test('dots: a checklist ticks on the wall and open, a scrap pins and moves, and the field follows', async ({ page, baseURL }) => {
   const problems = watch(page, new URL(baseURL).origin);
   await page.goto('/');
   const before = await page.locator('.field-dots .fd').count();
   await page.locator('#capture-text').fill('Smoke machine list\n- [ ] fluid\n- [ ] fan');
   await page.locator('#capture .capture-go').click();
-  const row = page.locator('#view-wall .row', { hasText: 'Smoke machine list' });
-  await expect(row.locator('.m')).toHaveText('0 of 2');
+  const row = page.locator('#view-wall .card', { hasText: 'Smoke machine list' });
+  await expect(row.locator('.card-foot')).toHaveText('0 of 2 done');
   await expect(page.locator('.field-dots .fd')).toHaveCount(before + 1);
-  await row.click();
-  await page.locator('.tick', { hasText: 'fluid' }).click();
-  await expect(page.locator('.tick', { hasText: 'fluid' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(row.locator('.m')).toHaveText('1 of 2');
+  await row.locator('.tick', { hasText: 'fan' }).click();
+  await expect(row.locator('.card-foot')).toHaveText('1 of 2 done');
+  await expect(row.locator('.tick', { hasText: 'fan' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.sheet')).toHaveCount(0);
+  await row.locator('.card-open').click();
+  await page.locator('.sheet .tick', { hasText: 'fluid' }).click();
+  await expect(page.locator('.sheet .tick', { hasText: 'fluid' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(row.locator('.card-foot')).toHaveText('2 of 2 done');
   await page.locator('[data-act="pin"]').click();
-  await expect(row.locator('.hair')).toHaveCount(1);
+  await expect(row.locator('.card-top .hair')).toHaveCount(1);
+  await expect(page.locator('.card-group[aria-label="Pinned"] .card', { hasText: 'Smoke machine list' })).toHaveCount(1);
   await page.locator('[data-act="move"]').click();
   await page.locator('.sheet [data-shelf="Video"]').click();
   await expect(page.locator('.sheet-head .sh')).toHaveText('Video');
   await expect(row).toHaveAttribute('data-shelf', 'Video');
   await page.locator('[data-act="close"]').click();
-  await expect(row).not.toHaveAttribute('aria-current', 'true');
   await page.locator('#settings-btn').click();
   await expect(page.locator('.options')).toContainText('How to read a dot');
+  await expect(page.locator('.options .key')).toContainText('points');
+  expect(problems).toEqual([]);
+});
+
+test('points: bullets make points; the big dot changes the kind, and the words stay', async ({ page, baseURL }) => {
+  const problems = watch(page, new URL(baseURL).origin);
+  await page.goto('/');
+  await page.locator('#capture-text').fill('Looks for the zine\n- fog\n- neon\n- wet street');
+  await page.locator('#capture .capture-go').click();
+  const card = page.locator('#view-wall .card', { hasText: 'Looks for the zine' });
+  await expect(card.locator('.card-points li')).toHaveText(['fog', 'neon', 'wet street']);
+  await expect(card.locator('.card-foot')).toHaveText('3 points');
+  await expect(card.locator('.tick')).toHaveCount(0);
+  await card.locator('.card-open').click();
+  await expect(page.locator('.sheet .about b')).toHaveText('Points');
+  await page.locator('.sheet .big-dot').click();
+  await expect(page.locator('.sheet .big-dot')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.kind-picks .pick')).toHaveText(['A line', 'Points', 'A checklist', 'A page']);
+  await expect(page.locator('.kind-picks [data-kind="points"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.kind-picks [data-kind="list"]').click();
+  await expect(page.locator('.sheet .about b')).toHaveText('A checklist');
+  await expect(page.locator('.sheet .checklist .tick')).toHaveCount(3);
+  await expect(card.locator('.card-foot')).toHaveText('0 of 3 done');
+  await page.locator('.sheet .big-dot').click();
+  await page.locator('.kind-picks [data-kind="points"]').click();
+  await expect(card.locator('.card-points li')).toHaveText(['fog', 'neon', 'wet street']);
+  await page.locator('[data-act="close"]').click();
+  expect(problems).toEqual([]);
+});
+
+test('the Mac: a shelf shows only its cards, and pressing it again shows them all', async ({ page, baseURL }) => {
+  const problems = watch(page, new URL(baseURL).origin);
+  await page.setViewportSize({ width: 1280, height: 820 });
+  await page.goto('/');
+  await expect(page.locator('#view-wall .card').first()).toBeVisible();
+  const all = await page.locator('#view-wall .card').count();
+  const pick = page.locator('.side .shelf-pick').first();
+  const shelf = await pick.getAttribute('data-filter');
+  await pick.click();
+  await expect(page.locator('.side .shelf-pick').first()).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#view-wall .wall-note')).toContainText(`Only ${shelf}.`);
+  const shown = page.locator('#view-wall .card');
+  expect(await shown.count()).toBeLessThan(all);
+  for (const s of await shown.evaluateAll((els) => els.map((e) => e.dataset.shelf))) expect(s).toBe(shelf);
+  await expect(page.locator('#view-wall .cards').first()).toHaveCSS('grid-template-columns', /^\S+ \S+ \S+/);
+  await page.locator('.side .shelf-pick').first().click();
+  await expect(page.locator('#view-wall .card')).toHaveCount(all);
+  await page.locator('.side .shelf-pick').first().click();
+  await page.locator('#view-wall [data-filter=""]').click();
+  await expect(page.locator('#view-wall .card')).toHaveCount(all);
   expect(problems).toEqual([]);
 });
