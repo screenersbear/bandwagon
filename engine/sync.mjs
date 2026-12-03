@@ -1,5 +1,5 @@
 // PHONE TO MAC IN SECONDS, WITH NOTHING TO TAP (docs/SYNC.md). The phone writes each scrap straight into his private
-// stkrs-scraps repo. Here, every few seconds, the engine asks GitHub for main's latest commit (one tiny request);
+// sync repo (rounds-data, its stkrs/scraps folder). Here, every few seconds, the engine asks GitHub for main's latest commit (one tiny request);
 // only when it moved does it fetch and merge. Changes made on this Mac (by STKRS, by Mother, by him in any editor)
 // are committed and pushed on the same beat. Two copies of one scrap changed at once are merged the plain way
 // (ui/logic/merge.mjs): the newer wins and the older words come back as a scrap of their own.
@@ -7,12 +7,12 @@ import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
 import { git as realGit } from './io/git.mjs';
 import { changedPaths, commitMessage, conflicted, gonePaths, nextLookMs, remoteHead } from './logic/git-parse.mjs';
-import { idOfPath, pathOf, readScrap, writeScrap } from '../ui/logic/scrap-format.mjs';
+import { FOLDER, idOfPath, pathOf, readScrap, writeScrap } from '../ui/logic/scrap-format.mjs';
 import { mergeCopies } from '../ui/logic/merge.mjs';
 import { newId } from '../ui/logic/ids.mjs';
 
 // Only the scrap files themselves (never a half-written .tmp file).
-const SCRAPS = ':(glob)scraps/*.md';
+const SCRAPS = `:(glob)${FOLDER}/*.md`;
 
 // onSynced(): after a beat that pulled or pushed (the app refreshes its status file then).
 export function makeGitSync({ dir, store, log = () => {}, onSynced = () => {}, git = realGit, now = () => new Date() }) {

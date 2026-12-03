@@ -1,5 +1,5 @@
 // @vitest-environment node
-// The engine with real files and real git, all in a temp folder: a bare repo stands in for stkrs-scraps on GitHub,
+// The engine with real files and real git, all in a temp folder: a bare repo stands in for his sync repo on GitHub,
 // one clone is the Mac, another is "the phone" writing straight into the repo. Nothing touches his real folders.
 import { afterAll, describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
@@ -34,8 +34,8 @@ function setup(name) {
   return { remote, phone, mac, store, sync: makeGitSync({ dir: mac, store }) };
 }
 const phoneWrites = (phone, s) => {
-  mkdirSync(join(phone, 'scraps'), { recursive: true });
-  writeFileSync(join(phone, 'scraps', `${s.id}.md`), writeScrap(s));
+  mkdirSync(join(phone, 'stkrs', 'scraps'), { recursive: true });
+  writeFileSync(join(phone, 'stkrs', 'scraps', `${s.id}.md`), writeScrap(s));
   sh(phone, 'add', '.');
   sh(phone, 'commit', '-q', '-m', 'From the phone');
   sh(phone, 'push', '-q', 'origin', 'HEAD:main');
@@ -49,15 +49,15 @@ describe('the notes folder', () => {
     const v = store.version();
     expect(store.list().map((s) => s.text)).toEqual(['first']);
     expect(store.get(a.id).text).toBe('first');
-    writeFileSync(join(dir, 'scraps', '20261202-150000-zzzz.md'), 'dropped in by hand');
-    writeFileSync(join(dir, 'scraps', 'notes.txt'), 'not a scrap');
+    writeFileSync(join(dir, 'stkrs', 'scraps', '20261202-150000-zzzz.md'), 'dropped in by hand');
+    writeFileSync(join(dir, 'stkrs', 'scraps', 'notes.txt'), 'not a scrap');
     expect(store.list()).toHaveLength(2);
     expect(store.version()).toBeGreaterThan(v);
     expect(store.remove(a.id)).toBe(true);
     expect(store.remove('bad id')).toBe(false);
     expect(store.list()).toHaveLength(1);
     expect(() => store.save({})).toThrow();
-    expect(readdirSync(join(dir, 'scraps')).some((n) => n.endsWith('.tmp'))).toBe(false);
+    expect(readdirSync(join(dir, 'stkrs', 'scraps')).some((n) => n.endsWith('.tmp'))).toBe(false);
   });
   it('the memory store does the same in memory', () => {
     const store = makeMemoryStore([scrap('a'), { id: 'bad' }]);
@@ -82,10 +82,23 @@ describe('sync through git', () => {
     const second = await t.sync.tick();
     expect(second.pushed).toBe(true);
     sh(t.phone, 'pull', '-q', 'origin', 'main');
-    expect(readScrap(readFileSync(join(t.phone, 'scraps', `${fromMac.id}.md`), 'utf8')).text).toBe('reel idea');
+    expect(readScrap(readFileSync(join(t.phone, 'stkrs', 'scraps', `${fromMac.id}.md`), 'utf8')).text).toBe('reel idea');
     expect(await t.sync.tick()).toEqual({ pulled: false, pushed: false });
     expect(t.sync.state().error).toBe('');
     expect(t.sync.state().lastPull).toBeTruthy();
+  });
+  it('the other apps\' files in the one sync repo come along but are never STKRS\'s', async () => {
+    const t = setup('shared');
+    mkdirSync(join(t.phone, 'the-eye'), { recursive: true });
+    writeFileSync(join(t.phone, 'rounds.json'), '{}\n');
+    writeFileSync(join(t.phone, 'the-eye', 'the-eye.json'), '{}\n');
+    sh(t.phone, 'add', '.');
+    sh(t.phone, 'commit', '-q', '-m', 'Sync from iPhone');
+    sh(t.phone, 'push', '-q', 'origin', 'HEAD:main');
+    expect((await t.sync.tick()).pulled).toBe(true);
+    expect(t.store.list()).toEqual([]);
+    writeFileSync(join(t.mac, 'rounds.json'), '{"changed":"here"}\n'); // never sent by STKRS
+    expect(await t.sync.tick()).toEqual({ pulled: false, pushed: false });
   });
   it('the same scrap changed on both: newer wins, older words come back as their own scrap', async () => {
     const t = setup('clash');

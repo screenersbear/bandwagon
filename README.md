@@ -21,15 +21,16 @@ once it has moved on. It replaces Google Keep and OneNote for loose ideas.
 
 ## Where the notes live (and where they never go)
 
-Every scrap is a plain markdown file in `~/Documents/STKRS/scraps/`, which is a copy of the **private** repo
-`screenersbear/stkrs-scraps`. This repo (`stkrs`) is public and holds **code only**. No note is ever
+Every scrap is a plain markdown file in `~/Documents/STKRS/stkrs/scraps/`, the `stkrs` folder of his **private** sync
+repo `screenersbear/rounds-data` (one repo for all his apps' syncing, Starky 2026-12-03). This repo (`stkrs`) is public and holds **code only**. No note is ever
 committed here, and the reference pictures stay in Drive. How the phone and the Mac stay in step: [docs/SYNC.md](docs/SYNC.md).
 
 ## On the Mac
 
 Double-click `Setup.command` (App Hub runs it by itself after every merged change). It:
 
-1. Makes `~/Documents/STKRS` a private copy of `stkrs-scraps` (any scraps already there are kept and joined).
+1. Makes `~/Documents/STKRS` a private copy of the `stkrs` folder of `rounds-data` (any scraps already there are copied in,
+   and an older notes folder is kept beside it untouched).
 2. Copies the engine and the screens to `~/Library/Application Support/stkrs/app` (moving any folders still under the first name, Bandwagon).
 3. Builds `/Applications/STKRS.app` (and takes away the old `Bandwagon.app`), only when the Swift shell changed, signed with this Mac's own certificate.
 4. Opens STKRS.

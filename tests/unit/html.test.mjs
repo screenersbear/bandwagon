@@ -241,7 +241,7 @@ describe('one scrap', () => {
   });
   it('the whole sheet', () => {
     const s = scrapHtml(mk(1));
-    expect(s).toContain('Kept as scraps/20261202-140001-aaaa.md');
+    expect(s).toContain('Kept as stkrs/scraps/20261202-140001-aaaa.md');
     expect(s).not.toContain('move-panel');
     expect(scrapHtml(mk(1), { open: 'move' })).toContain('move-panel');
     expect(s.indexOf('sheet-body')).toBeLessThan(s.indexOf('class="acts"'));

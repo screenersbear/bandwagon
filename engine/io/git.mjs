@@ -1,4 +1,4 @@
-// git in the notes folder (a clone of his private stkrs-scraps repo). git signs in through gh, which Setup set up
+// git in the notes folder (a copy of his private sync repo, rounds-data). git signs in through gh, which Setup set up
 // with `gh auth setup-git`, so nothing here holds a password or a key.
 import { run } from './run.mjs';
 

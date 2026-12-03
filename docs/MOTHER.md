@@ -13,7 +13,7 @@ Mother (shakusky-brain) is the home AI on the Mac. STKRS works without her and g
 
 ## What Mother can do with the scraps (her side)
 
-The notes themselves are plain markdown in `~/Documents/STKRS/scraps/`, on this Mac. Mother may read them there to
+The notes themselves are plain markdown in `~/Documents/STKRS/stkrs/scraps/`, on this Mac. Mother may read them there to
 file and link them into her Map, and to suggest prompts. To place a scrap on a shelf herself she rewrites only its
 header lines:
 

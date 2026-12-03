@@ -1,4 +1,5 @@
-// READING WHAT GIT SAYS about the notes folder (a clone of his private stkrs-scraps repo). Pure.
+// READING WHAT GIT SAYS about the notes folder (a copy of his private sync repo, rounds-data). Pure.
+import { FOLDER } from '../../ui/logic/scrap-format.mjs';
 
 // `git status --porcelain` -> the paths that changed on this Mac (by the app, by him in another editor, or by Mother).
 export function changedPaths(porcelain) {
@@ -27,7 +28,7 @@ export function gonePaths(porcelain) {
 
 // gone: the paths among them that were thrown away, so a throw-away never reads like a new scrap.
 export function commitMessage(paths, where = 'the Mac', gone = []) {
-  const scraps = (paths ?? []).filter((p) => p.startsWith('scraps/'));
+  const scraps = (paths ?? []).filter((p) => p.startsWith(`${FOLDER}/`));
   const out = scraps.filter((p) => gone.includes(p)).length;
   const n = scraps.length - out;
   const parts = [n ? `${n} scrap${n === 1 ? '' : 's'}` : '', out ? `${out} thrown away` : ''].filter(Boolean);

@@ -26,14 +26,14 @@ export function macSettingsHtml(s) {
     ? `<li><p><b>Scan this with your iPhone's camera.</b> STKRS opens. Tap Share, then Add to Home Screen. From then on, anything you jot there is on this Mac in seconds.</p>
         <div class="qr" aria-label="Pairing code for your phone">${s.qr}</div>
         <button type="button" class="text-btn" data-act="copy-link">No camera handy? Copy the link for Safari on the phone</button></li>`
-    : `<li><p>Make a key that can only reach your private notes. GitHub opens with it filled in: under Repository access choose <b>Only select repositories</b>, pick <b>stkrs-scraps</b>, then Generate token and copy it.</p>
+    : `<li><p>Make a key that can only reach your private notes. GitHub opens with it filled in: under Repository access choose <b>Only select repositories</b>, pick <b>rounds-data</b> (your one sync repository; a key you already made for it works too), then Generate token and copy it.</p>
         <button type="button" class="text-btn" data-act="new-key">Make a phone key on GitHub</button></li>
       <li><p>Paste the key here. STKRS checks it, then shows a code. The key is never kept on this Mac.</p>
         <form class="line-form" data-own="key"><label class="visually-hidden" for="phone-key">Phone key</label><input id="phone-key" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false"><button type="submit" class="ring-btn small" aria-label="Check the key">${icon('done', 18)}</button></form>
         ${s.pairError ? `<p class="field-error">${esc(s.pairError)}</p>` : ''}</li>`;
   return `${head}<div class="sheet-body options">${shelves(s.scraps)}
     <h3 class="sh">Your phone</h3>${stepHtml(s.line || 'Your phone sends scraps to your private notes; this Mac picks them up by itself.', !!s.line)}<ol class="steps">${pair}</ol>
-    <h3 class="sh">Your notes</h3><p class="dim">Every scrap is one plain markdown file, here and in your private repo stkrs-scraps. Mother, Claude or any app can read them.</p>
+    <h3 class="sh">Your notes</h3><p class="dim">Every scrap is one plain markdown file, here and in your private sync repository rounds-data, in its stkrs folder. Mother, Claude or any app can read them.</p>
       <p><code>${esc(s.folder)}</code></p><button type="button" class="text-btn" data-act="folder">Show the folder in Finder</button>
     ${keepBlock}
     <h3 class="sh">Mother</h3>${stepHtml(s.mother ? 'Connected: she reads your scraps and hears what each one became.' : 'Mother is not on this Mac yet.', !!s.mother)}

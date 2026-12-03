@@ -48,7 +48,7 @@
       {
         "what": "Thoughts (scraps)",
         "way": "both",
-        "how": "Through your private notes repo stkrs-scraps on GitHub, in seconds",
+        "how": "Through your private sync repo rounds-data on GitHub, in seconds",
         "last": {
           "git": "~/Documents/STKRS"
         },

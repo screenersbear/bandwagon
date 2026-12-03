@@ -33,7 +33,7 @@ if (demo) {
   const notes = flag('notes', notesFolder(homedir(), existsSync));
   const store = makeFolderStore(notes);
   const syncs = existsSync(join(notes, '.git')) && (await isClone(notes));
-  if (!syncs) log(`${notes} is not a clone of stkrs-scraps yet: scraps stay on this Mac until Setup makes it one.`);
+  if (!syncs) log(`${notes} is not a copy of the sync repo yet: scraps stay on this Mac until Setup makes it one.`);
   parts = { store, sync: syncs ? makeGitSync({ dir: notes, store, log, onSynced: () => app?.noteStatus() }) : null, mother: makeMother(), opener: makeOpener(notes), checkKey: checkKeyOnGitHub };
 }
 app = makeApp({ ...parts, demo, log });

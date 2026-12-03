@@ -23,14 +23,15 @@
 export const KINDS = ['note', 'list', 'page'];
 export const SORTERS = ['app', 'mother', 'you'];
 export const FROMS = ['phone', 'mac', 'keep'];
-export const FOLDER = 'scraps';
+// In his one private sync repository (rounds-data), STKRS keeps its scraps in their own folder (Starky, 2026-12-03).
+export const FOLDER = 'stkrs/scraps';
 const ID = /^[0-9]{8}-[0-9]{6}-[a-z0-9]{4}$/;
 const ORDER = ['id', 'made', 'changed', 'kind', 'shelf', 'sorted_by', 'pinned', 'moved_on', 'became', 'became_note', 'from', 'sticker', 'color', 'edge'];
 
 export const isId = (id) => typeof id === 'string' && ID.test(id);
 export const pathOf = (id) => `${FOLDER}/${id}.md`;
 export const idOfPath = (path) => {
-  const m = /^scraps\/([^/]+)\.md$/.exec(String(path ?? ''));
+  const m = /^stkrs\/scraps\/([^/]+)\.md$/.exec(String(path ?? ''));
   return m && isId(m[1]) ? m[1] : null;
 };
 
