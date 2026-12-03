@@ -4,13 +4,13 @@ Loose thoughts that grow into finished work: a Swift shell in `mac/`, a Node eng
 `engine/` and `bin/`, and one page in `ui/` that runs on the Mac (through the engine) and on the phone (GitHub Pages).
 See README.md, docs/SYNC.md, docs/MOTHER.md and docs/DESIGN.md.
 
-- **The name is STKRS everywhere** (Starky, 2026-12-02): the app, the repos (`screenersbear/stkrs`, private
-  `screenersbear/stkrs-scraps`), `~/Documents/STKRS`, `~/Library/Application Support/stkrs`, the App Hub and Mother id
+- **The name is STKRS everywhere** (Starky, 2026-12-02): the app, the repos (`screenersbear/stkrs`; the notes are in the
+  `stkrs/` folder of his private one sync repo `screenersbear/rounds-data` since 2026-12-03), `~/Documents/STKRS`, `~/Library/Application Support/stkrs`, the App Hub and Mother id
   `stkrs`. Its first name was Bandwagon: Setup moves the old folders once, and only the phone's private storage
   (`ui/data/idb.js`) keeps that name so the scraps already on his phone stay.
 
 - **This repo is public and holds code only.** Never commit a note, a scrap, a pairing key, or the reference images.
-  His notes live in the private repo `screenersbear/stkrs-scraps` and in `~/Documents/STKRS`. Test data is
+  His notes live in the private repo `screenersbear/rounds-data` (`stkrs/scraps/`) and in `~/Documents/STKRS`. Test data is
   made up (`engine/demo.mjs`, the unit tests).
 - One job per file, no file over 300 lines, written so a beginner can follow it.
 - Logic goes in `engine/logic/` or `ui/logic/` (pure, 100% tested). Anything that touches the Mac goes in `engine/io/`.

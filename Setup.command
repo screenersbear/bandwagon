@@ -1,6 +1,6 @@
 #!/bin/bash
 # STKRS (first called Bandwagon): puts the engine and the screens in place, makes sure the notes folder is a private copy of his
-# stkrs-scraps repo, and builds the app into Applications. Double-click this file, or let App Hub run it (it does,
+# one sync repository (rounds-data, only its stkrs folder), and builds the app into Applications. Double-click this file, or let App Hub run it (it does,
 # by itself, whenever a change is merged). Run it again any time: it only changes what changed. Nothing is paid for, and
 # his notes never go anywhere but his own private repo.
 set -e
@@ -10,7 +10,8 @@ APP="/Applications/STKRS.app"
 OLD_APP="/Applications/Bandwagon.app" # the name before STKRS (2026-12-02): taken away once STKRS.app is in place
 SUPPORT="$HOME/Library/Application Support/stkrs"
 NOTES="$HOME/Documents/STKRS"
-NOTES_REPO="screenersbear/stkrs-scraps"
+NOTES_REPO="screenersbear/rounds-data" # the one private sync repository for all his apps (Starky, 2026-12-03)
+FOLDER="stkrs/scraps" # where the scraps are in it (ui/logic/scrap-format.mjs)
 # Until 2 December 2026 these had the first name, Bandwagon. Setup moves each one to its new name once, keeping everything.
 OLD_SUPPORT="$HOME/Library/Application Support/bandwagon"
 OLD_NOTES="$HOME/Documents/Bandwagon"
@@ -43,19 +44,36 @@ fi
 # git signs in to GitHub through gh, so the private notes repo needs no password here.
 if command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then gh auth setup-git >/dev/null 2>&1 || true; fi
 URL="https://github.com/$NOTES_REPO.git"
-if [ -d "$NOTES/.git" ]; then
-  git -C "$NOTES" remote set-url origin "$URL" # the repo's new name (GitHub sends the old one on, but only for now)
+# A copy of only the stkrs folder of the one sync repository: the other apps' files and photos are never fetched here.
+fresh_copy() {
+  git clone -q --filter=blob:none --no-checkout "$URL" "$NOTES" \
+    && git -C "$NOTES" sparse-checkout set --no-cone '/stkrs/' \
+    && git -C "$NOTES" checkout -q main
+}
+WAS="$(git -C "$NOTES" remote get-url origin 2>/dev/null || true)"
+if [ -d "$NOTES/.git" ] && [[ "$WAS" == *"$NOTES_REPO"* ]]; then
   echo "Already a private copy of $NOTES_REPO."
-elif [ -d "$NOTES" ]; then
-  # Scraps written before sync was set up: keep every one, and join them to the repo (they go up on the next beat).
-  echo "Joining the scraps already here to $NOTES_REPO."
-  git -C "$NOTES" init -q -b main
-  git -C "$NOTES" remote add origin "$URL"
-  if git -C "$NOTES" fetch -q origin main; then git -C "$NOTES" reset -q origin/main; else echo "Could not reach GitHub: scraps stay here and sync once Setup runs again online."; fi
 else
-  git clone -q "$URL" "$NOTES" || { mkdir -p "$NOTES/scraps"; echo "Could not reach $NOTES_REPO: scraps stay on this Mac until Setup runs again online."; }
+  # Until 3 December 2026 the notes had a repo of their own (stkrs-scraps). They move into the one sync repository
+  # once: the old folder is kept beside it, untouched, and every scrap in it is copied across (it goes up on the next
+  # beat). Scraps written before sync was ever set up are copied the same way.
+  stop_app
+  BEFORE=""
+  if [ -d "$NOTES" ]; then
+    [ -d "$NOTES/.git" ] && { git -C "$NOTES" add -A scraps >/dev/null 2>&1; git -C "$NOTES" -c user.name="STKRS on the Mac" -c user.email=stkrs@users.noreply.github.com commit -q -m "From the Mac" >/dev/null 2>&1; git -C "$NOTES" push -q origin HEAD:main >/dev/null 2>&1; } || true
+    BEFORE="$NOTES (before the one sync repo)"
+    [ -e "$BEFORE" ] && BEFORE="$BEFORE $(date +%Y%m%d-%H%M%S)"
+    mv "$NOTES" "$BEFORE" && echo "Kept your notes folder as it was in: $BEFORE"
+  fi
+  if fresh_copy; then echo "Now a private copy of $NOTES_REPO (its stkrs folder)."
+  else rm -rf "$NOTES"; mkdir -p "$NOTES/$FOLDER"; echo "Could not reach $NOTES_REPO: scraps stay on this Mac until Setup runs again online."; fi
+  if [ -n "$BEFORE" ] && [ -d "$BEFORE/scraps" ]; then
+    mkdir -p "$NOTES/$FOLDER"
+    cp -n "$BEFORE"/scraps/*.md "$NOTES/$FOLDER/" 2>/dev/null || true
+    echo "Copied your scraps across."
+  fi
 fi
-mkdir -p "$NOTES/scraps"
+mkdir -p "$NOTES/$FOLDER"
 
 say "[3 of 4] Updating the engine and the screens"
 # They live outside the app, so updating them never changes the app itself and macOS keeps what it allowed it.

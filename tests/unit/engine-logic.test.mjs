@@ -31,14 +31,14 @@ describe('git-parse', () => {
     expect(gonePaths(undefined)).toEqual([]);
   });
   it('a commit message that tells a throw-away from a new scrap', () => {
-    expect(commitMessage(['scraps/a.md'], 'the Mac', ['scraps/a.md'])).toBe('From the Mac: 1 thrown away');
-    expect(commitMessage(['scraps/a.md', 'scraps/b.md', 'scraps/c.md'], 'the Mac', ['scraps/c.md'])).toBe('From the Mac: 2 scraps, 1 thrown away');
-    expect(commitMessage(['scraps/a.md', 'scraps/b.md'], 'the Mac', ['scraps/a.md', 'scraps/b.md'])).toBe('From the Mac: 2 thrown away');
-    expect(commitMessage(['scraps/a.md'], 'the Mac', ['README.md'])).toBe('From the Mac: 1 scrap');
+    expect(commitMessage(['stkrs/scraps/a.md'], 'the Mac', ['stkrs/scraps/a.md'])).toBe('From the Mac: 1 thrown away');
+    expect(commitMessage(['stkrs/scraps/a.md', 'stkrs/scraps/b.md', 'stkrs/scraps/c.md'], 'the Mac', ['stkrs/scraps/c.md'])).toBe('From the Mac: 2 scraps, 1 thrown away');
+    expect(commitMessage(['stkrs/scraps/a.md', 'stkrs/scraps/b.md'], 'the Mac', ['stkrs/scraps/a.md', 'stkrs/scraps/b.md'])).toBe('From the Mac: 2 thrown away');
+    expect(commitMessage(['stkrs/scraps/a.md'], 'the Mac', ['README.md'])).toBe('From the Mac: 1 scrap');
   });
   it('a commit message', () => {
-    expect(commitMessage(['scraps/a.md'])).toBe('From the Mac: 1 scrap');
-    expect(commitMessage(['scraps/a.md', 'scraps/b.md', 'README.md'], 'Mother')).toBe('From Mother: 2 scraps');
+    expect(commitMessage(['stkrs/scraps/a.md'])).toBe('From the Mac: 1 scrap');
+    expect(commitMessage(['stkrs/scraps/a.md', 'stkrs/scraps/b.md', 'README.md'], 'Mother')).toBe('From Mother: 2 scraps');
     expect(commitMessage(['README.md'])).toBe('From the Mac');
     expect(commitMessage(undefined)).toBe('From the Mac');
   });

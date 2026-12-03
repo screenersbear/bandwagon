@@ -5,13 +5,15 @@ served from a public repo and the notes stay private.
 
 ## The pieces
 
-- **The private notes repo** `screenersbear/stkrs-scraps`. One file per scrap, `scraps/<id>.md`. Nobody else can
+- **The private sync repo** `screenersbear/rounds-data`, the one repo all his apps sync through (Starky, 2026-12-03;
+  until then STKRS had its own, `stkrs-scraps`). One file per scrap, `stkrs/scraps/<id>.md`. Nobody else can
   read it. It is the meeting point.
 - **The phone** (GitHub Pages, `ui/data/phone-store.js` + `ui/data/github.js`). A scrap is saved on the phone first
   (IndexedDB: instant, works offline), then sent to the notes repo through GitHub's contents API a quarter second
   later. While the app is open it looks for the Mac's changes every 4 seconds, easing to 30 when nothing moves; a look
   that finds nothing new is answered "not modified" (an ETag), which costs nothing against GitHub's limits.
-- **The Mac** (`engine/sync.mjs`). `~/Documents/STKRS` is a git clone of the notes repo. Every 4 seconds (easing to
+- **The Mac** (`engine/sync.mjs`). `~/Documents/STKRS` is a git copy of only the `stkrs` folder of that repo (a sparse,
+  partial clone: the other apps' files and photos are never downloaded). Every 4 seconds (easing to
   8) the engine asks GitHub whether `main` moved (`git ls-remote`, tiny), pulls when it did, and commits and pushes
   whatever changed in `scraps/`. A save in the window pokes it at once. git signs in through `gh` (`gh auth setup-git`),
   so there is no password on the Mac.
@@ -21,7 +23,7 @@ served from a public repo and the notes stay private.
 The phone needs a key that can reach only the notes repo:
 
 1. Mac > Options > **Make a phone key on GitHub** opens GitHub's fine-grained token page, filled in: name "STKRS
-   phone", only `stkrs-scraps`, Contents read and write, no expiry. He presses Generate and copies it.
+   phone", only `rounds-data`, Contents read and write (a key he already made for it, for his other apps, works too), no expiry. He presses Generate and copies it.
 2. He pastes it into Options. The engine checks it against GitHub (the repo must be private and the key must be able
    to write) and shows a code and a link. The key is never stored on the Mac.
 3. The phone scans the code (or opens the link). The key travels in the link's `#` part, which browsers never send to

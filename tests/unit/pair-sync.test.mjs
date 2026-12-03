@@ -33,7 +33,7 @@ describe('pair', () => {
     expect(readPair(`#pair=${btoa(JSON.stringify({ k: 'bad', r: DATA_REPO }))}`)).toBe(null);
   });
   it('reads the old notes repo name as the new one', () => {
-    expect(DATA_REPO).toBe('screenersbear/stkrs-scraps');
+    expect(DATA_REPO).toBe('screenersbear/rounds-data');
     expect(SITE).toBe('https://screenersbear.github.io/stkrs/');
     expect(renamedRepo('screenersbear/bandwagon-scraps')).toBe(DATA_REPO);
     expect(renamedRepo(DATA_REPO)).toBe(DATA_REPO);
@@ -58,7 +58,7 @@ describe('sync plan', () => {
   const id2 = '20261202-140001-aaaa';
   const id3 = '20261202-140002-aaaa';
   it('fetches new and changed, drops gone, keeps dirty', () => {
-    const tree = [{ path: `scraps/${id1}.md`, sha: 'b', type: 'blob' }, { path: `scraps/${id2}.md`, sha: 'c', type: 'blob' }, { path: 'README.md', sha: 'r', type: 'blob' },
+    const tree = [{ path: `stkrs/scraps/${id1}.md`, sha: 'b', type: 'blob' }, { path: `stkrs/scraps/${id2}.md`, sha: 'c', type: 'blob' }, { path: 'README.md', sha: 'r', type: 'blob' },
       { path: 'scraps', sha: 't', type: 'tree' }, null];
     const got = planPull(tree, { [id1]: 'a', [id2]: 'c', [id3]: 'z', gone: 'y' }, new Set(['gone']));
     expect(got.fetch).toEqual([{ id: id1, sha: 'b' }]);
@@ -128,7 +128,7 @@ describe('pairing, exactly', () => {
   it('the site and the repo are his', () => {
     const got = readPair(`#pair=${pairLink({ key, repo: 'o/r' }).split('pair=')[1]}`);
     expect(got.repo).toBe('o/r');
-    expect(DATA_REPO).toBe('screenersbear/stkrs-scraps');
+    expect(DATA_REPO).toBe('screenersbear/rounds-data');
     expect(SITE).toBe('https://screenersbear.github.io/stkrs/');
   });
 });

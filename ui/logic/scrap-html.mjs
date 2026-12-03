@@ -87,5 +87,5 @@ export function actionsHtml(scrap, { reading = false, armed = false, open = '' }
 
 export function scrapHtml(scrap, view = {}) {
   return `${headHtml(scrap)}<div class="sheet-body">${topHtml(scrap)}${wordsHtml(scrap, view)}${view.open === 'move' ? moveHtml(scrap) : ''}${becameHtml(scrap)}
-    <p class="kept">Kept as scraps/${esc(scrap.id)}.md</p></div>${actionsHtml(scrap, view)}`;
+    <p class="kept">Kept as stkrs/scraps/${esc(scrap.id)}.md</p></div>${actionsHtml(scrap, view)}`;
 }

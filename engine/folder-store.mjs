@@ -1,4 +1,4 @@
-// THE NOTES FOLDER ON THIS MAC: one markdown file per scrap in <folder>/scraps/. The engine reads it whole (it is
+// THE NOTES FOLDER ON THIS MAC: one markdown file per scrap in <folder>/stkrs/scraps/. The engine reads it whole (it is
 // small: words only) and notices files changed by anyone else (git pulling the phone's scraps, Mother, him in another
 // editor) by their change times. Writes go to a temporary file first and are then moved into place, so a file is
 // never half written. makeMemoryStore is the same thing kept in memory, for the demo and the tests.

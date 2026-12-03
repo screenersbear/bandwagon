@@ -1,5 +1,5 @@
 // THE PHONE VERSION'S STORE (docs/SYNC.md). A scrap is kept on the phone first (instant, works offline), then sent
-// straight to his private stkrs-scraps repo; the Mac picks it up from there within seconds. Nothing to tap: a save
+// straight to his private sync repo (rounds-data); the Mac picks it up from there within seconds. Nothing to tap: a save
 // sends itself, and while the app is open it looks for the Mac's changes on its own. Until the phone is paired, scraps
 // simply stay on the phone and go up the moment it is.
 import { allScraps, dropScrap, getMeta, getScrap, putScrap, setMeta } from './idb.js';

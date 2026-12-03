@@ -6,7 +6,7 @@ import { pairLink } from '../../ui/logic/pair.mjs';
 import { watch } from './_helpers.mjs';
 
 const KEY = `github_pat_${'A'.repeat(70)}`;
-const REPO = 'screenersbear/stkrs-scraps';
+const REPO = 'screenersbear/rounds-data';
 const b64 = (s) => Buffer.from(s, 'utf8').toString('base64');
 
 test('on the Mac: jot, open, became a video, check off, see the route', async ({ page, baseURL }) => {
@@ -40,7 +40,7 @@ test('on the phone: a scrap goes up by itself, and the Mac\'s come down', async 
     }
     if (url.includes('/git/trees/main')) {
       return route.fulfill({ status: 200, contentType: 'application/json', headers: { etag: '"t1"' },
-        body: JSON.stringify({ tree: [{ path: 'scraps/20261202-130000-macc.md', sha: 'mac1', type: 'blob' }] }) });
+        body: JSON.stringify({ tree: [{ path: 'stkrs/scraps/20261202-130000-macc.md', sha: 'mac1', type: 'blob' }] }) });
     }
     if (url.includes('/git/blobs/mac1')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ content: b64(fromMac) }) });
     return route.fulfill({ status: 404, body: '{}' });

@@ -1,4 +1,4 @@
-// THE ONE FILE ON THE PHONE THAT TALKS TO GITHUB (Rounds' design): his private stkrs-scraps repo, through GitHub's
+// THE ONE FILE ON THE PHONE THAT TALKS TO GITHUB (Rounds' design): his private sync repo (rounds-data), through GitHub's
 // API, with the key from pairing (cfg: { repo, key }). Only these calls, only that repo.
 
 const API = 'https://api.github.com';

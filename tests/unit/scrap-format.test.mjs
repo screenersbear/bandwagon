@@ -13,12 +13,13 @@ describe('ids and paths', () => {
     expect(isId('20261202-140812-X7K2')).toBe(false);
   });
   it('maps ids to files and back', () => {
-    expect(pathOf(ID)).toBe(`scraps/${ID}.md`);
-    expect(idOfPath(`scraps/${ID}.md`)).toBe(ID);
-    expect(idOfPath('scraps/notes.md')).toBe(null);
+    expect(pathOf(ID)).toBe(`stkrs/scraps/${ID}.md`);
+    expect(idOfPath(`stkrs/scraps/${ID}.md`)).toBe(ID);
+    expect(idOfPath('stkrs/scraps/notes.md')).toBe(null);
     expect(idOfPath('README.md')).toBe(null);
     expect(idOfPath(undefined)).toBe(null);
-    expect(idOfPath(`scraps/sub/${ID}.md`)).toBe(null);
+    expect(idOfPath(`stkrs/scraps/sub/${ID}.md`)).toBe(null);
+    expect(idOfPath(`scraps/${ID}.md`)).toBe(null); // the folder before the one sync repo
   });
 });
 
