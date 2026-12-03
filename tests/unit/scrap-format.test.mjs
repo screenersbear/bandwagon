@@ -40,6 +40,13 @@ describe('tidy', () => {
     expect(readScrap(text)).toMatchObject({ sticker: 'cloud', color: 'pink', edge: 'dark' });
     expect(writeScrap({ id: ID, text: 'x' })).toContain('\nsticker:\ncolor:\nedge:\n---');
   });
+  it('points is a kind of its own: kept through the file and back', () => {
+    const points = { ...base, kind: 'points', text: 'Looks\n- fog\n- neon' };
+    expect(tidy(points).kind).toBe('points');
+    expect(readScrap(writeScrap(points), `${ID}.md`).kind).toBe('points');
+    expect(writeScrap(points)).toContain('\nkind: points\n');
+    expect(tidy({ ...base, kind: 'bullets' }).kind).toBe('note');
+  });
   it('refuses a scrap with no good id', () => {
     expect(tidy(null)).toBe(null);
     expect(tidy({ id: 'x' })).toBe(null);

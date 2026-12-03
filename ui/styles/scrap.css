@@ -1,5 +1,4 @@
-/* One scrap, open: the whole screen on a phone, the third column on a wide Mac window, a panel from the right in
-   between. The big dot with small words beside it, the title, the words, "What it became" as a hairline path of
+/* One scrap, open: the whole screen on a phone, a panel over the wall from the right on the Mac. The big dot with small words beside it, the title, the words, "What it became" as a hairline path of
    rings, and the ring buttons along the bottom. */
 .sheet-back { position: fixed; inset: 0; background: rgba(49, 61, 69, .28); z-index: 20; opacity: 0; transition: opacity 180ms var(--ease); }
 .sheet-back.show { opacity: 1; }
@@ -14,8 +13,7 @@ html.phone .sheet { width: 100vw; border-left: 0; }
 html.phone .sheet-back { display: none; }
 html.mac .sheet { top: var(--bar); right: var(--edge); bottom: var(--edge); border-radius: 0 0 11px 0; }
 @media (min-width: 901px) {
-  html.mac .sheet, html.mac .sheet.wide { width: 360px; transform: none; transition: opacity 120ms var(--ease); }
-  html.mac .sheet-back { display: none; }
+  html.mac .sheet { width: 440px; }
 }
 .sheet-head { display: flex; align-items: center; gap: 12px; padding: 14px var(--gut) 0; min-height: 62px; flex: none; }
 .sheet-head .sh { flex: 1; text-align: center; font-size: 11px; color: var(--ink); }
@@ -23,6 +21,7 @@ html.mac .sheet-head { min-height: 56px; padding-top: 10px; }
 .sheet-body { flex: 1; overflow: auto; padding-bottom: 28px; }
 
 .scrap-top { display: flex; align-items: flex-end; gap: 22px; padding: 30px var(--gut) 0 44px; }
+.big-dot { padding: 0; display: block; border-radius: 50%; }
 .big-dot svg { width: 96px; height: 96px; }
 html.mac .scrap-top { padding: 22px var(--gut) 0 40px; gap: 20px; }
 html.mac .big-dot svg { width: 76px; height: 76px; }
@@ -55,7 +54,8 @@ html.mac .scrap-title { margin-top: 34px; font-size: 22px; line-height: 27px; }
 .stop:hover:not(.this) { color: var(--ink); }
 .sheet-body > .line-form { margin: 6px var(--gut) 0; }
 
-.move-panel { margin: 26px var(--gut) 0; }
+.move-panel, .kind-panel { margin: 26px var(--gut) 0; }
+.kind-picks { list-style: none; margin: 4px 0 0; padding: 0; }
 .move-panel .dim { margin: 4px 0 6px; font-size: 13px; }
 .shelf-picks { list-style: none; margin: 0; padding: 0; }
 .pick { width: 100%; display: flex; gap: 14px; align-items: center; min-height: 40px; font: 500 15px var(--sans); text-align: left; }

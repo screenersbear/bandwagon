@@ -34,11 +34,11 @@ export function shelfFor(text, kind = 'note') {
   for (const shelf of SHELVES) {
     const words = shelf.words.filter((w) => hit(w, all));
     let score = words.length + words.filter((w) => hit(w, first)).length;
-    if (shelf.id === 'Lists & errands' && kind === 'list') score += 2;
+    if (shelf.id === 'Lists & errands' && kind === 'list') score += 2; // a checklist is errands; points are loose ideas
     if (score > best.score) best = { shelf: shelf.id, score, words };
   }
   if (!best.score) return { shelf: DEFAULT_SHELF, why: 'No shelf words yet, so it waits with the ideas.' };
-  if (!best.words.length) return { shelf: best.shelf, why: 'It is a list.' };
+  if (!best.words.length) return { shelf: best.shelf, why: 'It is a checklist.' };
   return { shelf: best.shelf, why: `It says ${best.words.slice(0, 3).map((w) => `"${w}"`).join(', ')}.` };
 }
 

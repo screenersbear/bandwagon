@@ -1,23 +1,26 @@
-// ONE SCRAP, OPEN (Dots): its big dot with a few small words beside it, the title, the words (a list's items are dots:
-// a thin ring to do, a full dot done), "What it became" as a hairline path of rings, and a row of ring buttons along
+// ONE SCRAP, OPEN (Dots): its big dot with a few small words beside it (a press on the dot opens the four kinds), the
+// title, the words (a checklist's items are dots: a thin ring to do, a full dot done), "What it became" as a hairline path of rings, and a row of ring buttons along
 // the bottom: Pin, Grow (Read on a page), Move, Done, Bin. Pure strings; ui/pages/scrap.js wires the presses.
 import { escapeHtml as esc, pageHtml } from './markdown.mjs';
-import { itemsOf, tally, titleOf } from './words.mjs';
+import { itemsOf, pointsOf, tally, titleOf } from './words.mjs';
 import { ALL_SHELVES, placedBy } from './sort.mjs';
 import { BECAME, labelOf } from './became.mjs';
 import { icon } from './icons.mjs';
-import { dotColor, dotSvg, lookOfScrap, ringSvg } from './dots.mjs';
+import { dotColor, dotSvg, KINDS_SHOWN, lookOfScrap, ringSvg } from './dots.mjs';
 import { wordCount } from './wall-html.mjs';
 
-const KIND = { note: 'A line', list: 'A list', page: 'A page' };
-const THIS = { note: 'This line', list: 'This list', page: 'This page' };
+const KIND = { note: 'A line', points: 'Points', list: 'A checklist', page: 'A page' };
+const THIS = { note: 'This line', points: 'These points', list: 'This checklist', page: 'This page' };
 const FROM = { phone: 'From your phone', mac: 'From your Mac', keep: 'From Google Keep' };
 const dayOf = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
 const short = (label) => label.replace(/^(A|An) /, '').replace(/^./, (c) => c.toUpperCase());
 
 // The small words beside the big dot.
 export function aboutLines(scrap) {
-  const words = scrap.kind === 'page' ? `${wordCount(scrap.text)} words` : scrap.kind === 'list' && tally(scrap.text) ? `${tally(scrap.text)} done` : '';
+  const points = pointsOf(scrap.text).length;
+  const words = scrap.kind === 'page' ? `${wordCount(scrap.text)} words`
+    : scrap.kind === 'list' && tally(scrap.text) ? `${tally(scrap.text)} done`
+      : scrap.kind === 'points' && points ? `${points} ${points === 1 ? 'point' : 'points'}` : '';
   return [`${KIND[scrap.kind]}${scrap.pinned ? ', pinned' : ''}${scrap.movedOn ? ', moved on' : ''}`, words, FROM[scrap.from], dayOf(scrap.made)].filter(Boolean);
 }
 
@@ -26,13 +29,20 @@ export function headHtml(scrap) {
     <span class="sh">${esc(scrap.shelf || 'Ideas')}</span><span class="ring-space"></span></div>`;
 }
 
-export function topHtml(scrap) {
+// The big dot is a button: it opens the four kinds (open: true while they show).
+export function topHtml(scrap, { open = false } = {}) {
   const [first, ...rest] = aboutLines(scrap);
-  return `<div class="scrap-top"><span class="big-dot">${dotSvg(lookOfScrap(scrap), 96)}</span>
+  return `<div class="scrap-top"><button type="button" class="big-dot" data-act="kind" aria-expanded="${open}" aria-label="Change what kind of note it is: now ${esc(KIND[scrap.kind].toLowerCase())}">${dotSvg(lookOfScrap(scrap), 96)}</button>
     <p class="about"><b>${esc(first)}</b>${rest.map((line, i) => `<span${i ? ' class="dim"' : ''}>${esc(line)}</span>`).join('')}</p></div>`;
 }
 
-// A list's items as dots, each one a button that ticks it.
+// The four kinds, each with its dot and its name; the one it is now in bold. Picking one changes it.
+export function kindsHtml(scrap) {
+  const color = dotColor(scrap.shelf);
+  return `<div class="kind-panel"><h3 class="sh">What kind of note</h3><ul class="kind-picks">${KINDS_SHOWN.map((k) => `<li><button type="button" class="pick" data-kind="${k.kind}" aria-pressed="${k.kind === scrap.kind}">${dotSvg({ color, cut: k.cut }, 16)}<span>${esc(k.name.replace(/^./, (c) => c.toUpperCase()))}</span></button></li>`).join('')}</ul></div>`;
+}
+
+// A checklist's items as dots, each one a button that ticks it.
 export function checklistHtml(scrap) {
   const items = itemsOf(scrap.text);
   if (!items.length) return '';
@@ -86,6 +96,6 @@ export function actionsHtml(scrap, { reading = false, armed = false, open = '' }
 }
 
 export function scrapHtml(scrap, view = {}) {
-  return `${headHtml(scrap)}<div class="sheet-body">${topHtml(scrap)}${wordsHtml(scrap, view)}${view.open === 'move' ? moveHtml(scrap) : ''}${becameHtml(scrap)}
+  return `${headHtml(scrap)}<div class="sheet-body">${topHtml(scrap, { open: view.open === 'kind' })}${view.open === 'kind' ? kindsHtml(scrap) : ''}${wordsHtml(scrap, view)}${view.open === 'move' ? moveHtml(scrap) : ''}${becameHtml(scrap)}
     <p class="kept">Kept as stkrs/scraps/${esc(scrap.id)}.md</p></div>${actionsHtml(scrap, view)}`;
 }

@@ -25,19 +25,35 @@ export function itemsOf(text) {
   });
 }
 
-// note, list or page, from the words: a list when most lines are checkboxes, or when every line is a plain bullet
-// ("- milk" lines with no title: notes from a call with a title and bullets stay notes); a page when it is long
-// (more than 12 lines with words or 900 letters). A scrap he grew into a page stays a page, and one he made a list
-// stays a list while it has a checkbox left (keep).
+// The kind, from the words. The stored words: note (a line), points, list (a checklist: "list" stays the stored word
+// so older scraps load), page.
+//   a checklist  most lines are checkboxes ("- [ ] milk")
+//   points       most lines are plain bullets ("- milk"), with or without a title: loose ideas, nothing to tick
+//   a page       long: more than 12 lines with words, or 900 letters
+//   a line       anything else
+// A scrap he grew into a page stays a page; one he made a checklist or points stays so while it has a box or a bullet
+// left (keep: its kind until now).
+const share = (part, all) => part >= 2 && part / all >= 0.6;
 export function kindOf(text, keep = '') {
   if (keep === 'page') return 'page';
   if (keep === 'list' && itemsOf(text).length) return 'list';
+  if (keep === 'points' && pointsOf(text).length) return 'points';
   const lines = String(text ?? '').split('\n').filter((l) => l.trim());
   if (!lines.length) return 'note';
   const boxes = lines.filter((l) => ITEM.test(l)).length;
-  const bullets = lines.filter((l) => BULLET.test(l)).length;
-  if ((boxes >= 2 && boxes / lines.length >= 0.6) || (bullets >= 2 && bullets === lines.length)) return 'list';
+  const bullets = lines.filter((l) => !ITEM.test(l) && BULLET.test(l)).length;
+  if (share(boxes, lines.length)) return 'list';
+  if (share(bullets, lines.length)) return 'points';
   return lines.length > 12 || String(text).length > 900 ? 'page' : 'note';
+}
+
+// [{ index (its line), text }] for every plain bullet ("- an idea"), never a checkbox.
+export function pointsOf(text) {
+  return String(text ?? '').split('\n').flatMap((line, index) => {
+    if (ITEM.test(line)) return [];
+    const m = BULLET.exec(line);
+    return m && m[1].trim() ? [{ index, text: m[1].trim() }] : [];
+  });
 }
 
 // Plain bullets ("- milk") become checkboxes ("- [ ] milk"), so a typed list can be ticked.
@@ -45,7 +61,23 @@ export function asChecklist(text) {
   return String(text ?? '').split('\n').map((line) => (ITEM.test(line) ? line : line.replace(/^(\s*)[-*]\s+(.*)$/, '$1- [ ] $2'))).join('\n');
 }
 
-// The jot line's words when he turns List on: the first line is the title, every other line one thing to do
+// Checkboxes ("- [x] milk") become plain bullets ("- milk"): a checklist turned into points. The words stay.
+export function asPoints(text) {
+  return String(text ?? '').split('\n').map((line) => line.replace(/^(\s*)[-*]\s+\[( |x|X)\]\s?/, '$1- ')).join('\n');
+}
+
+// The words when he changes a note's kind by hand: points to a checklist gets empty ticks, a checklist to points
+// drops them, and the words never change. Words with no bullets yet keep the first line as the title and make every
+// other line one item. A line or a page keeps the words exactly.
+export function wordsForKind(text, kind) {
+  const words = String(text ?? '');
+  const marked = itemsOf(words).length + pointsOf(words).length > 0;
+  if (kind === 'list') return marked ? asChecklist(words) : jotAsList(words);
+  if (kind === 'points') return asPoints(marked ? words : jotAsList(words));
+  return words;
+}
+
+// The jot line's words when he turns Checklist on: the first line is the title, every other line one thing to do
 // ("- [ ] milk"). One line alone is the list's first item. Marks he typed himself are not doubled; a ticked one stays.
 const asItem = (line) => {
   const m = ITEM.exec(line);

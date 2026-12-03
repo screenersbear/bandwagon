@@ -1,0 +1,156 @@
+import { describe, expect, it } from 'vitest';
+import { MOST_ITEMS, MOST_LETTERS, MOST_LINES, cardHtml, columnsFor, contentsOf, footOf, openingOf, shortestColumn } from '../../ui/logic/card-html.mjs';
+import { tidy } from '../../ui/logic/scrap-format.mjs';
+
+const NOW = Date.parse('2026-12-02T15:00:00Z');
+const mk = (extra = {}) => tidy({ id: '20261202-140001-aaaa', made: '2026-12-01T10:00:00.000Z', changed: '2026-12-02T14:59:30.000Z', shelf: 'Video', text: 'Reel\nmore words', ...extra });
+const lines = (n, word = 'line') => Array.from({ length: n }, (_, i) => `${word} ${i + 1}`).join('\n');
+
+describe('openingOf: the words after the title', () => {
+  it('plain lines, without markdown marks', () => {
+    expect(openingOf('# Title\n## Sub\n> quoted\n**bold** and _em_ `code`')).toEqual({ lines: ['Sub', 'quoted', 'bold and em code'], cut: false });
+    expect(openingOf('Title\n\n  \nnext')).toEqual({ lines: ['next'], cut: false });
+  });
+  it('nothing after the title, or nothing at all', () => {
+    expect(openingOf('Only a title')).toEqual({ lines: [], cut: false });
+    expect(openingOf('')).toEqual({ lines: [], cut: false });
+    expect(openingOf(null)).toEqual({ lines: [], cut: false });
+  });
+  it('at most eight lines: exactly eight is whole, nine is cut', () => {
+    expect(MOST_LINES).toBe(8);
+    expect(openingOf(`T\n${lines(8)}`)).toEqual({ lines: lines(8).split('\n'), cut: false });
+    const nine = openingOf(`T\n${lines(9)}`);
+    expect(nine.lines).toHaveLength(8);
+    expect(nine.cut).toBe(true);
+  });
+  it('at most 420 letters: the line that goes over ends in dots', () => {
+    expect(MOST_LETTERS).toBe(420);
+    const exact = openingOf(`T\n${'a'.repeat(420)}`);
+    expect(exact).toEqual({ lines: ['a'.repeat(420)], cut: false });
+    const over = openingOf(`T\n${'a'.repeat(400)}\nbbbbbbbbbb bbbbbbbbbbbbbbbbbbbb`);
+    expect(over.cut).toBe(true);
+    expect(over.lines[1]).toBe('bbbbbbbbbb bbbbbbbbb…');
+    expect(openingOf(`T\n${'a'.repeat(430)}`).lines[0]).toBe(`${'a'.repeat(420)}…`);
+    expect(openingOf(`T\n${'a'.repeat(420)}\nb`).lines).toEqual(['a'.repeat(420), '…']);
+  });
+});
+
+describe('footOf: the small grey line', () => {
+  it('a checklist: how many are done, and how many more past twelve', () => {
+    expect(footOf(mk({ kind: 'list', text: 'Kit\n- [x] tape\n- [ ] gels\n- [ ] c' }), NOW)).toBe('1 of 3 done');
+    const long = `Kit\n${Array.from({ length: 21 }, (_, i) => `- [${i < 2 ? 'x' : ' '}] ${i}`).join('\n')}`;
+    expect(footOf(mk({ kind: 'list', text: long }), NOW)).toBe('2 of 21 done, and 9 more');
+    const twelve = `Kit\n${Array.from({ length: 12 }, (_, i) => `- [ ] ${i}`).join('\n')}`;
+    expect(footOf(mk({ kind: 'list', text: twelve }), NOW)).toBe('0 of 12 done');
+  });
+  it('points: how many, one point, and how many more', () => {
+    expect(MOST_ITEMS).toBe(12);
+    expect(footOf(mk({ kind: 'points', text: 'Looks\n- a\n- b\n- c\n- d' }), NOW)).toBe('4 points');
+    expect(footOf(mk({ kind: 'points', text: 'Looks\n- a' }), NOW)).toBe('1 point');
+    expect(footOf(mk({ kind: 'points', text: `Looks\n${Array.from({ length: 13 }, (_, i) => `- ${i}`).join('\n')}` }), NOW)).toBe('13 points, and 1 more');
+  });
+  it('a page: its length in words', () => {
+    expect(footOf(mk({ kind: 'page', text: 'One two three' }), NOW)).toBe('3 words');
+    expect(footOf(mk({ kind: 'page', text: 'One' }), NOW)).toBe('1 word');
+    expect(footOf(mk({ kind: 'page', text: '' }), NOW)).toBe('0 words');
+    expect(footOf({ kind: 'page' }, NOW)).toBe('0 words');
+  });
+  it('a checklist or points with nothing in them fall back to what it became, or today', () => {
+    expect(footOf(mk({ kind: 'list', text: 'just a title', became: ['client job'] }), NOW)).toBe('to a client job');
+    expect(footOf(mk({ kind: 'points', text: 'no bullets' }), NOW)).toBe('today');
+    expect(footOf(mk({ became: ['zine'] }), NOW)).toBe('to zine');
+  });
+  it('today, across midnight, and bad dates', () => {
+    expect(footOf(mk({ changed: '2026-12-02T01:00:00.000Z' }), NOW)).toBe('today');
+    expect(footOf(mk({ changed: '2026-12-01T23:00:00.000Z' }), Date.parse('2026-12-02T23:00:00'))).toBe('');
+    expect(footOf({ ...mk(), changed: 'nope', became: undefined })).toBe('');
+  });
+});
+
+describe('contentsOf: what the card shows', () => {
+  it('a checklist: every item as a dot that ticks right there', () => {
+    const html = contentsOf(mk({ kind: 'list', shelf: 'Clients & calls', text: 'T\n- [ ] ask <tax>\n- [x] usage' }));
+    expect(html.startsWith('<ul class="card-items">')).toBe(true);
+    expect(html).toContain('<button type="button" class="tick" data-tick="1" data-id="20261202-140001-aaaa" aria-pressed="false" aria-label="Done: ask &lt;tax&gt;">');
+    expect(html).toContain('class="tick done" data-tick="2" data-id="20261202-140001-aaaa" aria-pressed="true" aria-label="Not done: usage"');
+    expect(html).toContain('stroke="#A1062A" stroke-width="1.5"');
+    expect(html).toContain('r="5" fill="#A1062A"');
+  });
+  it('a checklist past twelve items shows twelve', () => {
+    const text = `T\n${Array.from({ length: 15 }, (_, i) => `- [ ] ${i}`).join('\n')}`;
+    expect(contentsOf(mk({ kind: 'list', text })).match(/<li>/g)).toHaveLength(12);
+  });
+  it('points: every bullet, nothing to tick, at most twelve', () => {
+    const html = contentsOf(mk({ kind: 'points', text: 'Looks\n- red <hot>\n- blue' }));
+    expect(html).toBe('<ul class="card-points"><li>red &lt;hot&gt;</li><li>blue</li></ul>');
+    const many = `T\n${Array.from({ length: 14 }, (_, i) => `- ${i}`).join('\n')}`;
+    expect(contentsOf(mk({ kind: 'points', text: many })).match(/<li>/g)).toHaveLength(12);
+  });
+  it('a line or a page: its opening lines; nothing when only a title', () => {
+    expect(contentsOf(mk({ text: 'Reel\nmore <words>\nand more' }))).toBe('<p class="card-body">more &lt;words&gt;<br>and more</p>');
+    expect(contentsOf(mk({ kind: 'page', text: '# Manifesto\nOne **line**.' }))).toBe('<p class="card-body">One line.</p>');
+    expect(contentsOf(mk({ text: 'Only a title' }))).toBe('');
+  });
+  it('a checklist or points with no items left show their words instead', () => {
+    expect(contentsOf(mk({ kind: 'list', text: 'Kit\ntape' }))).toBe('<p class="card-body">tape</p>');
+    expect(contentsOf(mk({ kind: 'points', text: 'Kit\ntape' }))).toBe('<p class="card-body">tape</p>');
+  });
+});
+
+describe('cardHtml: one card', () => {
+  it('its dot and shelf, the title as the button that opens it, the contents, the foot', () => {
+    const card = cardHtml(mk({ text: '<b>Reel</b> & more\nsecond' }), NOW);
+    expect(card.startsWith('<article class="card" data-id="20261202-140001-aaaa" data-shelf="Video"><p class="card-top">')).toBe(true);
+    expect(card).toContain('fill="#0A4FD6"');
+    expect(card).toContain('<span>Video</span></p>');
+    expect(card).toContain('<h3 class="card-title"><button type="button" class="card-open" data-open="20261202-140001-aaaa" aria-label="&lt;b&gt;Reel&lt;/b&gt; &amp; more. a line, Video, today">&lt;b&gt;Reel&lt;/b&gt; &amp; more</button></h3>');
+    expect(card).toContain('<p class="card-body">second</p>');
+    expect(card.endsWith('<p class="card-foot">today</p></article>')).toBe(true);
+  });
+  it('a pinned checklist says so, and its dot has the hairline', () => {
+    const card = cardHtml(mk({ kind: 'list', pinned: true, text: 'Kit\n- [x] tape\n- [ ] gels' }), NOW);
+    expect(card).toContain('aria-label="Kit. a checklist, Video, pinned, 1 of 2 done"');
+    expect(card).toContain('class="hair"');
+    expect(cardHtml(mk({ kind: 'points', text: 'Looks\n- a\n- b' }), NOW)).toContain('aria-label="Looks. points, Video, 2 points"');
+  });
+  it('an empty scrap, no shelf, and no foot', () => {
+    const card = cardHtml(mk({ text: '', shelf: '', changed: '2026-11-01T10:00:00.000Z' }), NOW);
+    expect(card).toContain('data-shelf="Ideas"');
+    expect(card).toContain('>Empty scrap</button>');
+    expect(card).toContain('aria-label="Empty scrap. a line, Ideas"');
+    expect(card).not.toContain('card-foot');
+    expect(card).not.toContain('card-body');
+  });
+  it('without a time given it reads the clock', () => {
+    expect(cardHtml(mk({ changed: new Date().toISOString() }))).toContain('<p class="card-foot">today</p>');
+  });
+});
+
+describe('columns', () => {
+  it('a phone always has two', () => {
+    expect(columnsFor(390, true)).toBe(2);
+    expect(columnsFor(1400, true)).toBe(2);
+    expect(columnsFor(0, true)).toBe(2);
+  });
+  it('the Mac: two when narrow, three, then one more per 260px, at most six', () => {
+    expect(columnsFor(559)).toBe(2);
+    expect(columnsFor(560)).toBe(3);
+    expect(columnsFor(1039)).toBe(3);
+    expect(columnsFor(1040)).toBe(4);
+    expect(columnsFor(1300)).toBe(5);
+    expect(columnsFor(5000)).toBe(6);
+  });
+  it('bad widths are narrow', () => {
+    expect(columnsFor(undefined)).toBe(2);
+    expect(columnsFor('wide')).toBe(2);
+    expect(columnsFor(-50)).toBe(2);
+  });
+  it('the next card goes in the shortest column, the leftmost when level', () => {
+    expect(shortestColumn([120, 80, 200])).toBe(1);
+    expect(shortestColumn([0, 0, 0])).toBe(0);
+    expect(shortestColumn([50, 30, 30])).toBe(1);
+    expect(shortestColumn([7])).toBe(0);
+    expect(shortestColumn([])).toBe(0);
+    expect(shortestColumn(undefined)).toBe(0);
+  });
+});

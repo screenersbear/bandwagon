@@ -14,12 +14,12 @@ import { openSettings } from './pages/settings.js';
 import { newId, newScrap } from './logic/ids.mjs';
 import { fromKeepFiles } from './logic/keep-import.mjs';
 import { icon } from './logic/icons.mjs';
-import { jotAsList } from './logic/words.mjs';
+import { jotAsList, toggleItem } from './logic/words.mjs';
 
 const params = new URLSearchParams(location.search);
 const local = ['127.0.0.1', 'localhost'].includes(location.hostname) && !params.has('phone');
 const root = document.documentElement;
-const state = { scraps: [], view: 'wall', query: '', store: null, mode: 'phone', open: '' };
+const state = { scraps: [], view: 'wall', query: '', store: null, mode: 'phone', open: '', shelf: '' };
 const $ = (id) => document.getElementById(id);
 
 async function pickStore() {
@@ -38,12 +38,12 @@ function render() {
   $('view-routes').hidden = state.view !== 'routes';
   for (const tab of document.querySelectorAll('.tab')) tab.setAttribute('aria-current', tab.dataset.view === state.view ? 'page' : 'false');
   if (state.view === 'wall') {
-    renderWall($('view-wall'), { scraps: state.scraps, query: state.query, open: state.open, paired: state.mode !== 'phone' || state.store.paired(),
-      onOpen: open, onPair: settings });
+    renderWall($('view-wall'), { scraps: state.scraps, query: state.query, shelf: state.shelf, phone: state.mode === 'phone',
+      paired: state.mode !== 'phone' || state.store.paired(), onOpen: open, onTick: tick, onFilter: filter, onPair: settings });
   } else {
     renderRoutes($('view-routes'), state.scraps, open);
   }
-  renderSide($('side'), { scraps: state.scraps, onOpen: open });
+  renderSide($('side'), { scraps: state.scraps, shelf: state.shelf, small: state.mode === 'phone', onOpen: open, onFilter: filter });
   $('sync-line').textContent = state.store.status();
 }
 
@@ -69,11 +69,23 @@ const ctx = {
   },
 };
 
-// One scrap open: beside the wall on a wide Mac window, over it everywhere else. Its row is marked while it is open.
+// One scrap open, over the wall (on the Mac too, since the cards came in).
 function open(id) {
   state.open = id;
-  render();
   openScrap(id, { ...ctx, onClose: () => { if (state.open === id) { state.open = ''; render(); } } });
+}
+
+// A checklist's dot pressed on the wall: ticked there and then, without opening the note.
+function tick(id, index) {
+  const scrap = ctx.get(id);
+  if (scrap) ctx.save({ ...scrap, text: toggleItem(scrap.text, index), changed: new Date().toISOString() }).catch((error) => toast(error.message, true));
+}
+
+// Only one shelf's cards (a shelf pressed in the left column), or every shelf ('').
+function filter(shelf) {
+  state.shelf = shelf;
+  state.view = 'wall';
+  render();
 }
 
 async function keep(text, { list = false } = {}) {
@@ -130,6 +142,8 @@ async function start() {
     if ((event.metaKey || event.ctrlKey) && event.key === 'f') { event.preventDefault(); if ($('find').hidden) $('search-btn').click(); else $('find-text').focus(); }
     if ((event.metaKey || event.ctrlKey) && event.key === 'n') { event.preventDefault(); window.bwCapture?.(); capture.focus(); }
   });
+  let width = innerWidth;
+  addEventListener('resize', () => { if (Math.abs(innerWidth - width) > 40 && state.view === 'wall') { width = innerWidth; render(); } });
   await reload();
   state.store.watch(reload);
   if (state.mode !== 'phone') capture.focus();

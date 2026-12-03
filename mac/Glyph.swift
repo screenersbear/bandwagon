@@ -2,11 +2,10 @@
 // inks (multiply), the middle one cut like a list (a thin ring with its left half filled).
 //   Menu bar: a template picture (it follows the menu bar's light or dark text): a full dot and a list's half dot side
 //   by side. A small dot appears above them when sync has trouble, so the state never rests on colour.
-//   App icon: the three dots on near-white paper with a thin ink edge.
+//   App icon: the three dots on near-white paper, no edge.
 import AppKit
 
 enum Glyph {
-    static let ink = NSColor(srgbRed: 0.192, green: 0.239, blue: 0.271, alpha: 1)
     static let paper = NSColor(srgbRed: 0.980, green: 0.980, blue: 0.969, alpha: 1)
     static let tangerine = NSColor(srgbRed: 1.0, green: 0.541, blue: 0.239, alpha: 1)
     static let crimson = NSColor(srgbRed: 0.631, green: 0.024, blue: 0.165, alpha: 1)
@@ -57,10 +56,9 @@ enum Glyph {
         NSImage(size: NSSize(width: side, height: side), flipped: false) { rect in
             let tile = rect.insetBy(dx: side * 0.09, dy: side * 0.09)
             let u = tile.width / 64
-            let ground = NSBezierPath(roundedRect: tile.insetBy(dx: u, dy: u), xRadius: 13 * u, yRadius: 13 * u)
+            // Plain paper, no ink edge (Starky, 2026-12-02): just the three dots.
+            let ground = NSBezierPath(roundedRect: tile, xRadius: 14 * u, yRadius: 14 * u)
             paper.setFill(); ground.fill()
-            ground.lineWidth = max(1, u)
-            ink.setStroke(); ground.stroke()
             NSGraphicsContext.current?.cgContext.setBlendMode(.multiply)
             tangerine.setFill(); circle(tile, 21, 27, 13).fill()
             crimson.setFill(); crimson.setStroke(); halfDot(tile, 34, 38, 13, width: 3.1)

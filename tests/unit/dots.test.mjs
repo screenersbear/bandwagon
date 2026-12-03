@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   BIG, CORNER, CORNER_H, CUTS, FIELD_W, INK, KIND_WORDS, OWN_SHELF, SHELF_DOTS, cutOf, dotColor, dotShapes, dotSize, dotSvg, fieldOf, fieldSvg,
-  lookOfScrap, ringSvg,
+  KINDS_SHOWN, SMALL, lookOfScrap, ringSvg, smallFieldOf,
 } from '../../ui/logic/dots.mjs';
 import { icon, ICON_IDS } from '../../ui/logic/icons.mjs';
 
@@ -18,12 +18,13 @@ describe('colours and cuts', () => {
     expect(dotColor(undefined)).toBe('#14BFA0');
   });
   it('the cut is the kind', () => {
-    expect(CUTS).toEqual({ note: 'full', list: 'half', page: 'ring' });
+    expect(CUTS).toEqual({ note: 'full', points: 'dot', list: 'half', page: 'ring' });
+    expect(cutOf('points')).toBe('dot');
     expect(cutOf('list')).toBe('half');
     expect(cutOf('page')).toBe('ring');
     expect(cutOf('note')).toBe('full');
     expect(cutOf('poster')).toBe('full');
-    expect(KIND_WORDS).toEqual({ full: 'a line', half: 'a list', ring: 'a page' });
+    expect(KIND_WORDS).toEqual({ full: 'a line', dot: 'points', half: 'a checklist', ring: 'a page' });
   });
   it('a scrap\'s look', () => {
     expect(lookOfScrap({ shelf: 'Writing', kind: 'page', pinned: true })).toEqual({ color: '#13803F', cut: 'ring', pinned: true });
@@ -123,5 +124,47 @@ describe('line icons', () => {
     expect(icon('nope')).toBe(icon('add'));
     expect(icon('done', 18)).toContain('width="18" height="18"');
     for (const id of ICON_IDS) expect(icon(id)).toMatch(/^<svg class="icon".*<\/svg>$/);
+  });
+});
+
+describe('points and the small field', () => {
+  it('a points dot is a thin ring with a small full dot in the middle', () => {
+    expect(dotShapes({ color: '#0A4FD6', cut: 'dot' }, 20)).toBe('<circle cx="10" cy="10" r="8.8" fill="none" stroke="#0A4FD6" stroke-width="2.4"/><circle cx="10" cy="10" r="4.2" fill="#0A4FD6"/>');
+    expect(dotShapes({ color: '#FFD100', cut: 'dot' }, 10)).toContain('stroke="#F2B600"');
+    expect(dotShapes({ color: '#FFD100', cut: 'dot' }, 10)).toContain('r="2.1" fill="#FFD100"');
+  });
+  it('the four kinds in order, each with its cut and its name', () => {
+    expect(KINDS_SHOWN.map((k) => [k.kind, k.cut, k.name])).toEqual([
+      ['note', 'full', 'a line'], ['points', 'dot', 'points'], ['list', 'half', 'a checklist'], ['page', 'ring', 'a page']]);
+    expect(Object.isFrozen(KINDS_SHOWN)).toBe(true);
+  });
+  it('the small field: a few dots sit in one row at 34px', () => {
+    const f = smallFieldOf([group('Video', 3)]);
+    expect(f.size).toBe(SMALL);
+    expect(f.height).toBe(34);
+    expect(f.dots.map((d) => [d.x, d.y])).toEqual([[0, 0], [30.94, 0], [61.88, 0]]);
+    expect(f.dots[0]).toEqual({ id: '20261202-140001-aaaa', color: '#0A4FD6', cut: 'full', pinned: false, x: 0, y: 0 });
+  });
+  it('the small field: a gap between shelves, and a second row when the first is full', () => {
+    const two = smallFieldOf([group('Video', 1), group('Writing', 1)]);
+    expect(two.dots[1].x).toBe(41.14); // 30.94 + a 10.2 gap
+    const f = smallFieldOf([group('Ideas', 10)]);
+    expect(f.size).toBe(34);
+    expect(f.height).toBe(76);
+    expect(f.dots.filter((d) => d.y === 0)).toHaveLength(8);
+    expect(f.dots[8]).toMatchObject({ x: 0, y: 42 });
+  });
+  it('the small field: many dots shrink until two rows hold them, but never below 10px', () => {
+    const f = smallFieldOf([group('Ideas', 30)]);
+    expect(f.size).toBeLessThan(34);
+    expect(new Set(f.dots.map((d) => d.y)).size).toBe(2);
+    expect(f.height).toBe(f.size * 2 + 8);
+    const lots = smallFieldOf([group('Ideas', 400)]);
+    expect(lots.size).toBe(10);
+  });
+  it('the small field: nothing, or bad input, is an empty row; a scrap with no shelf is an idea', () => {
+    expect(smallFieldOf([])).toEqual({ size: 34, height: 34, dots: [] });
+    expect(smallFieldOf(undefined)).toEqual({ size: 34, height: 34, dots: [] });
+    expect(smallFieldOf([{ shelf: '', scraps: [scrap(1, '')] }]).dots[0].color).toBe('#14BFA0');
   });
 });
