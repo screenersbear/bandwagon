@@ -39,7 +39,7 @@ function render() {
   for (const tab of document.querySelectorAll('.tab')) tab.setAttribute('aria-current', tab.dataset.view === state.view ? 'page' : 'false');
   if (state.view === 'wall') {
     renderWall($('view-wall'), { scraps: state.scraps, query: state.query, shelf: state.shelf, phone: state.mode === 'phone',
-      paired: state.mode !== 'phone' || state.store.paired(), onOpen: open, onTick: tick, onFilter: filter, onPair: settings });
+      paired: state.mode !== 'phone' || state.store.paired(), onOpen: openToType, onTick: tick, onFilter: filter, onPair: settings });
   } else {
     renderRoutes($('view-routes'), state.scraps, open);
   }
@@ -70,10 +70,14 @@ const ctx = {
 };
 
 // One scrap open, over the wall (on the Mac too, since the cards came in).
-function open(id) {
+function open(id, { typeNow = false } = {}) {
   state.open = id;
-  openScrap(id, { ...ctx, onClose: () => { if (state.open === id) { state.open = ''; render(); } } });
+  openScrap(id, { ...ctx, typeNow, onClose: () => { if (state.open === id) { state.open = ''; render(); } } });
 }
+
+// A card pressed on the Mac's wall opens with the cursor already in its words (Starky, 2026-12-03: "click on the
+// sticker itself and immediately start typing"). On the phone it opens to read, so the keyboard does not cover it.
+const openToType = (id) => open(id, { typeNow: state.mode !== 'phone' });
 
 // A checklist's dot pressed on the wall: ticked there and then, without opening the note.
 function tick(id, index) {

@@ -22,6 +22,9 @@ are copied here.
 
 ## The frame
 
+- The Mac draws the page a size up (1.2 times, 1.35 on a screen wider than 2000 points; View > Bigger Text, Smaller
+  Text, Usual Size change it and it is kept), because it is read from further back than a phone (`mac/TextSize.swift`).
+
 - Paper `#FAFAF7`, ink `#313D45`, grey `#55616A` for small words. Figtree only (`ui/fonts`, served with the app).
 - STKRS in quiet capitals (800, tracked .18em). Wall / Routes in quiet capitals, the open one underlined 1.5px.
 - Ring buttons: 44px, a 1.5px ring, a thin line icon (`ui/logic/icons.mjs`), small capitals under them in the scrap.
@@ -35,7 +38,8 @@ are copied here.
    "12 loose / 3 pinned / Wednesday / 2 December" in its bottom right corner; on the phone a small field, two rows of 34px
    dots, about 80px tall. The jot line, with a Checklist switch beside the ring + (a half dot and CHECKLIST in quiet
    capitals, underlined while on: the first line becomes the title, each line after it a ring to tick; bullets typed
-   without it make points). Then **whole notes as cards** (Starky, 2026-12-02), "Pinned" first, then "Loose", under small
+   without it make points). While Checklist is on, every line after the title shows a ring as he types ("○ milk"); the rings
+   become boxes when it is kept. Then **whole notes as cards** (Starky, 2026-12-02), "Pinned" first, then "Loose", under small
    grey capital headings, never shelf headings. A card: white `#FFFFFF`, a 1px ink edge, 10px corners, 12px padding, 10px
    gaps, no shadow, tint or tilt. Top to bottom: a 14px dot (with its hairline if pinned) and the shelf name in small grey
    capitals, the title 14.5px 600, the contents, a small grey foot. A checklist shows every item and its dots tick right
@@ -46,7 +50,9 @@ are copied here.
 2. **Open scrap.** It opens over the wall (the whole screen on a phone, a 440px panel from the right on the Mac). A 96px
    dot (76px on the Mac) with small words beside it (kind, progress, where it came from, the date). Pressing the dot
    shows the four kinds, each with its dot and name, the one it is now in bold; picking one changes it (points to a
-   checklist adds empty ticks, a checklist to points drops them, the words stay). The title 26px 600, a checklist's items as dots (a thin ring to do, a full dot done and struck through), "What it
+   checklist adds empty ticks, a checklist to points drops them, the words stay). A card pressed on the Mac opens with the cursor already in its words (in Add an item on a checklist), ready to type.
+   The title 26px 600, a checklist's items as fields to type straight into (Return adds an item under it, Backspace in
+   an empty one takes it away, "Edit it all as text" for the rest), each with its dot (a thin ring to do, a full dot done and struck through), "What it
    became" as a hairline path (this scrap's dot, then a ring per answer from `ui/logic/became.mjs`, the chosen ones full
    with a bold name), then the ring buttons: Pin, Grow, Move, Done, Bin.
 3. **Page.** The same, with the thick ring; body 16px on 25px lines; Grow reads Read (and Write while reading).

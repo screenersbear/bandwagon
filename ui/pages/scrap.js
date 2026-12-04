@@ -1,18 +1,21 @@
 // One scrap, open. Typing saves by itself (a moment after he stops); every press answers with a toast.
-// ctx: { get(id), save(scrap) -> Promise, remove(id) -> Promise, now() -> Date, onClose() }
+// A checklist's items are typed straight into (Return adds one under it, Backspace in an empty one takes it away).
+// ctx: { get(id), save(scrap) -> Promise, remove(id) -> Promise, now() -> Date, onClose(), typeNow: put the cursor in
+// the words straight away }
 import { openSheet } from '../components/sheet.js';
 import { toast } from '../components/toast.js';
 import { checklistHtml, scrapHtml, topHtml } from '../logic/scrap-html.mjs';
 import { KIND_WORDS, CUTS } from '../logic/dots.mjs';
 import { edited } from '../logic/ids.mjs';
 import { toggleItem, titleOf, asChecklist, wordsForKind } from '../logic/words.mjs';
+import { addItemAfter, appendItem, dropItem, setItemText } from '../logic/item-edits.mjs';
 import { moveTo } from '../logic/sort.mjs';
 import { addBecame, bringBack, dropBecame, labelOf, moveOn } from '../logic/became.mjs';
 
 export function openScrap(id, ctx) {
   let scrap = ctx.get(id);
   if (!scrap) return null;
-  const view = { reading: scrap.kind === 'page' && scrap.text.length > 0, open: '', armed: false };
+  const view = { reading: !ctx.typeNow && scrap.kind === 'page' && scrap.text.length > 0, open: '', armed: false };
   let typing = null;
   const sheet = openSheet({ html: scrapHtml(scrap, view), wide: scrap.kind === 'page', label: titleOf(scrap.text) || 'Scrap', onClose: () => { flush(); ctx.onClose?.(); } });
   const iso = () => ctx.now().toISOString();
@@ -26,7 +29,7 @@ export function openScrap(id, ctx) {
   async function flush() {
     if (!typing) return;
     clearTimeout(typing.timer);
-    const text = typing.text;
+    const { text, from } = typing;
     typing = null;
     const next = edited(scrap, text, ctx.now());
     if (next === scrap) return;
@@ -37,16 +40,56 @@ export function openScrap(id, ctx) {
       sheet.setWide(scrap.kind === 'page');
     }
     const list = sheet.el.querySelector('.checklist');
-    if (list) list.outerHTML = checklistHtml(scrap) || '<span></span>';
+    if (list && from !== 'item') list.outerHTML = checklistHtml(scrap) || '<span></span>';
     try { await ctx.save(scrap); } catch (error) { toast(error.message, true); }
   }
 
   sheet.el.addEventListener('input', (event) => {
-    if (event.target.id !== 'words') return;
-    if (!typing) typing = { text: '', timer: null };
-    typing.text = event.target.value;
+    const item = event.target.closest('.item-words[data-line]');
+    if (event.target.id !== 'words' && !item) return;
+    const before = typing?.text ?? scrap.text;
+    if (!typing) typing = { text: '', timer: null, from: '' };
+    typing.from = item ? 'item' : 'box';
+    typing.text = item ? setItemText(before, Number(item.dataset.line), item.value) : event.target.value;
     clearTimeout(typing.timer);
     typing.timer = setTimeout(flush, 500);
+  });
+
+  // The cursor into one item after the sheet is drawn again (-1: the Add an item row).
+  const focusItem = (index) => {
+    const field = sheet.el.querySelector(index >= 0 ? `.item-words[data-line="${index}"]` : '.item-words[data-add]');
+    if (field) { field.focus(); field.setSelectionRange(field.value.length, field.value.length); }
+  };
+  const addFrom = async (field) => {
+    const words = field.value.trim();
+    if (!words) return;
+    field.value = '';
+    await flush();
+    const next = appendItem(scrap.text, words);
+    keep({ ...scrap, text: next.text, changed: iso() });
+    focusItem(-1);
+  };
+  sheet.el.addEventListener('keydown', async (event) => {
+    const field = event.target.closest('.item-words');
+    if (!field || event.isComposing) return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      if (field.dataset.add !== undefined) return addFrom(field);
+      await flush();
+      const next = addItemAfter(scrap.text, Number(field.dataset.line));
+      keep({ ...scrap, text: next.text, changed: iso() });
+      return focusItem(next.index);
+    }
+    if (event.key === 'Backspace' && field.value === '' && field.dataset.line !== undefined) {
+      event.preventDefault();
+      await flush();
+      const next = dropItem(scrap.text, Number(field.dataset.line));
+      keep({ ...scrap, text: next.text, changed: iso() });
+      return focusItem(next.index);
+    }
+  });
+  sheet.el.addEventListener('focusout', (event) => {
+    if (event.target.matches?.('.item-words[data-add]')) addFrom(event.target);
   });
 
   sheet.el.addEventListener('submit', async (event) => {
@@ -97,5 +140,10 @@ export function openScrap(id, ctx) {
 
   // A typed list ("- milk") becomes tickable the first time it is opened as a list.
   if (scrap.kind === 'list' && asChecklist(scrap.text) !== scrap.text) keep({ ...scrap, text: asChecklist(scrap.text), changed: iso() });
+  // Pressed on the wall: ready to type at once, at the end of the words (or in Add an item on a checklist).
+  if (ctx.typeNow) {
+    const box = sheet.el.querySelector('.item-words[data-add]') || sheet.el.querySelector('#words');
+    if (box) { box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
+  }
   return sheet;
 }

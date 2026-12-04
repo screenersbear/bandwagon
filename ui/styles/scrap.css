@@ -38,8 +38,13 @@ html.mac .scrap-title { margin-top: 34px; font-size: 22px; line-height: 27px; }
 .page-read a { color: var(--ink); }
 
 .checklist { list-style: none; margin: 0; padding: 0; }
-.tick { width: 100%; display: flex; gap: 14px; align-items: center; min-height: 44px; padding: 0 var(--gut); font-size: 16px; text-align: left; }
-.checklist .done .tick span { color: var(--grey); text-decoration: line-through; }
+.checklist li { display: flex; align-items: center; gap: 12px; padding: 0 var(--gut); }
+.checklist .tick { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-left: -13px; }
+.checklist .more svg { flex: none; margin-right: 13px; }
+.item-words { flex: 1; min-width: 0; height: 44px; border: 0; border-bottom: 1px solid transparent; background: none; padding: 0; font: 400 16px var(--sans); color: var(--ink); }
+.item-words:focus { outline: none; border-bottom-color: var(--ink); }
+.item-words::placeholder { color: var(--grey); opacity: 1; }
+.checklist .done .item-words { color: var(--grey); text-decoration: line-through; }
 .edit { margin: 10px var(--gut) 0; }
 .edit summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-size: 13px; color: var(--grey); text-decoration: underline; text-underline-offset: 3px; list-style: none; }
 .edit summary::-webkit-details-marker { display: none; }

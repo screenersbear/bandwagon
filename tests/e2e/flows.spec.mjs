@@ -84,7 +84,7 @@ test('Checklist on the jot line: the first line is the title, the rest become th
   await page.locator('#capture-text').pressSequentially('haze');
   await page.locator('#capture-text').press('Enter');
   await page.locator('#capture-text').pressSequentially('sandbags');
-  await expect(page.locator('#capture-text')).toHaveValue('Rooftop kit\nhaze\nsandbags');
+  await expect(page.locator('#capture-text')).toHaveValue('Rooftop kit\n○ haze\n○ sandbags');
   await page.locator('#capture-text').press('ControlOrMeta+Enter');
   const row = page.locator('#view-wall .card', { hasText: 'Rooftop kit' });
   await expect(row.locator('.card-foot')).toHaveText('0 of 2 done');
@@ -109,8 +109,9 @@ test('dots: a checklist ticks on the wall and open, a scrap pins and moves, and 
   await expect(row.locator('.tick', { hasText: 'fan' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.sheet')).toHaveCount(0);
   await row.locator('.card-open').click();
-  await page.locator('.sheet .tick', { hasText: 'fluid' }).click();
-  await expect(page.locator('.sheet .tick', { hasText: 'fluid' })).toHaveAttribute('aria-pressed', 'true');
+  const fluid = page.locator('.sheet .checklist li', { has: page.locator('input[value="fluid"]') }).locator('.tick');
+  await fluid.click();
+  await expect(fluid).toHaveAttribute('aria-pressed', 'true');
   await expect(row.locator('.card-foot')).toHaveText('2 of 2 done');
   await page.locator('[data-act="pin"]').click();
   await expect(row.locator('.card-top .hair')).toHaveCount(1);
@@ -172,5 +173,50 @@ test('the Mac: a shelf shows only its cards, and pressing it again shows them al
   await page.locator('.side .shelf-pick').first().click();
   await page.locator('#view-wall [data-filter=""]').click();
   await expect(page.locator('#view-wall .card')).toHaveCount(all);
+  expect(problems).toEqual([]);
+});
+
+test('a checklist is typed straight into: a card opens ready, Return adds an item, Backspace takes one away', async ({ page, baseURL }) => {
+  const problems = watch(page, new URL(baseURL).origin);
+  await page.goto('/');
+  await page.locator('#capture .jot-list').click();
+  await page.locator('#capture-text').pressSequentially('Lens bag');
+  await page.locator('#capture-text').press('Enter');
+  await page.locator('#capture-text').pressSequentially('35mm');
+  await page.locator('#capture-text').press('ControlOrMeta+Enter');
+  const card = page.locator('#view-wall .card', { hasText: 'Lens bag' });
+  await expect(card.locator('.card-foot')).toHaveText('0 of 1 done');
+  await card.locator('.card-open').click();
+  const add = page.locator('.sheet .item-words[data-add]');
+  await expect(add).toBeFocused();
+  await page.keyboard.type('85mm');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.sheet .item-words[data-line]')).toHaveCount(2);
+  await expect(add).toBeFocused();
+  const first = page.locator('.sheet .item-words[data-line]').first();
+  await first.click();
+  await first.press('End');
+  await page.keyboard.type(' prime');
+  await expect(card.locator('.tick').first()).toContainText('35mm prime', { timeout: 5000 });
+  await first.press('Enter');
+  await expect(page.locator('.sheet .item-words[data-line]')).toHaveCount(3);
+  await expect(page.locator('.sheet .item-words[data-line]').nth(1)).toBeFocused();
+  await page.keyboard.press('Backspace');
+  await expect(page.locator('.sheet .item-words[data-line]')).toHaveCount(2);
+  await expect(card.locator('.card-foot')).toHaveText('0 of 2 done');
+  await page.locator('[data-act="close"]').click();
+  expect(problems).toEqual([]);
+});
+
+test('a line opens with the cursor at the end of its words', async ({ page, baseURL }) => {
+  const problems = watch(page, new URL(baseURL).origin);
+  await page.goto('/');
+  await page.locator('#capture-text').fill('Rooftop at dusk');
+  await page.locator('#capture .capture-go').click();
+  await page.locator('#view-wall .card', { hasText: 'Rooftop at dusk' }).locator('.card-open').click();
+  await expect(page.locator('.sheet #words')).toBeFocused();
+  await page.keyboard.type(', after the rain');
+  await page.locator('[data-act="close"]').click();
+  await expect(page.locator('#view-wall .card', { hasText: 'Rooftop at dusk, after the rain' })).toBeVisible();
   expect(problems).toEqual([]);
 });

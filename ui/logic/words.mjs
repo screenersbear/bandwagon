@@ -79,11 +79,14 @@ export function wordsForKind(text, kind) {
 
 // The jot line's words when he turns Checklist on: the first line is the title, every other line one thing to do
 // ("- [ ] milk"). One line alone is the list's first item. Marks he typed himself are not doubled; a ticked one stays.
-const asItem = (line) => {
+// The rings the jot line draws as he types ("○ milk") are only a picture of the box to come: they never reach the file.
+const RING = /^\s*○\s?/;
+const asItem = (raw) => {
+  const line = raw.replace(RING, '');
   const m = ITEM.exec(line);
   return m ? `- [${m[1] === ' ' ? ' ' : 'x'}] ${m[2].trim()}` : `- [ ] ${line.replace(BULLET, '$1').trim()}`;
 };
-const bare = (line) => line.replace(ITEM, '$2').replace(BULLET, '$1').trim();
+const bare = (line) => line.replace(RING, '').replace(ITEM, '$2').replace(BULLET, '$1').trim();
 export function jotAsList(text) {
   const lines = String(text ?? '').split(/\r?\n/).filter((l) => bare(l));
   if (lines.length < 2) return lines.length ? asItem(lines[0]) : '';

@@ -1,5 +1,5 @@
-// A sheet: one scrap or Options. On a wide Mac window it is the third column, beside the wall; on a phone it is the
-// whole screen; anywhere else it slides in from the right. Escape or the back button closes it. One at a time.
+// A sheet: one scrap or Options. On the Mac it slides in over the wall from the right; on a phone it is the
+// whole screen. Escape, the back button or a press beside it closes it. One at a time.
 let current = null;
 
 // Gives { el, body, close }. onClose runs once, after it is gone.
