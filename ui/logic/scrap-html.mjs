@@ -42,12 +42,14 @@ export function kindsHtml(scrap) {
   return `<div class="kind-panel"><h3 class="sh">What kind of note</h3><ul class="kind-picks">${KINDS_SHOWN.map((k) => `<li><button type="button" class="pick" data-kind="${k.kind}" aria-pressed="${k.kind === scrap.kind}">${dotSvg({ color, cut: k.cut }, 16)}<span>${esc(k.name.replace(/^./, (c) => c.toUpperCase()))}</span></button></li>`).join('')}</ul></div>`;
 }
 
-// A checklist's items as dots, each one a button that ticks it.
+// A checklist's items: a dot that ticks it, then its words to type straight into. The last row adds one more.
 export function checklistHtml(scrap) {
   const items = itemsOf(scrap.text);
   if (!items.length) return '';
   const color = dotColor(scrap.shelf);
-  return `<ul class="checklist">${items.map((i) => `<li class="${i.done ? 'done' : ''}"><button type="button" class="tick" data-tick="${i.index}" aria-pressed="${i.done}" aria-label="${i.done ? 'Not done' : 'Done'}: ${esc(i.text)}">${i.done ? dotSvg({ color, cut: 'full' }, 18) : ringSvg(18, color, 1.5)}<span>${esc(i.text)}</span></button></li>`).join('')}</ul>`;
+  const row = (i) => `<li class="${i.done ? 'done' : ''}"><button type="button" class="tick" data-tick="${i.index}" aria-pressed="${i.done}" aria-label="${i.done ? 'Not done' : 'Done'}: ${esc(i.text) || 'empty item'}">${i.done ? dotSvg({ color, cut: 'full' }, 18) : ringSvg(18, color, 1.5)}</button><input class="item-words" data-line="${i.index}" value="${esc(i.text)}" aria-label="Item" enterkeyhint="next"></li>`;
+  const more = `<li class="more">${ringSvg(18, '#55616A', 1)}<input class="item-words" data-add placeholder="Add an item" aria-label="Add an item" enterkeyhint="next"></li>`;
+  return `<ul class="checklist">${items.map(row).join('')}${more}</ul>`;
 }
 
 const box = (scrap) => `<label class="visually-hidden" for="words">The words</label><textarea class="words" id="words" placeholder="Write as much or as little as you like.">${esc(scrap.text)}</textarea>`;
@@ -61,7 +63,7 @@ const bodyOf = (text) => {
 export function wordsHtml(scrap, { reading = false } = {}) {
   const title = `<h2 class="scrap-title">${esc(titleOf(scrap.text) || 'Empty scrap')}</h2>`;
   if (scrap.kind === 'page' && reading) return `${title}<div class="page-read">${pageHtml(bodyOf(scrap.text)) || '<p>Nothing written under the title yet.</p>'}</div>`;
-  if (scrap.kind === 'list') return `${title}${checklistHtml(scrap)}<details class="edit"><summary>Edit the words</summary>${box(scrap)}</details>`;
+  if (scrap.kind === 'list') return `${title}${checklistHtml(scrap)}<details class="edit"><summary>Edit it all as text</summary>${box(scrap)}</details>`;
   return box(scrap);
 }
 

@@ -72,6 +72,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         web.setValue(false, forKey: "drawsBackground")
         WindowForm.round(web, full: false)
         window.contentView = web
+        TextSize.apply(TextSize.start(for: window.screen ?? NSScreen.main), to: web, keep: false)
     }
 
     // The menu bar item and the shortcut: the page switches (it keeps its own record), then tells the app.
@@ -171,6 +172,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         edit.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
         edit.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
         editItem.submenu = edit
+        main.addItem(TextSize.menu(target: self, bigger: #selector(biggerText), smaller: #selector(smallerText), usual: #selector(usualText)))
         let windowItem = NSMenuItem()
         main.addItem(windowItem)
         let windowMenu = NSMenu(title: "Window")

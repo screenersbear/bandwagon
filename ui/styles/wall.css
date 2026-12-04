@@ -34,7 +34,7 @@ html.mac .jot { margin-top: 14px; }
 .row[aria-current="true"] { background: var(--white); outline: 1px solid var(--ink); outline-offset: -1px; }
 .row:focus-visible { outline-offset: -2px; }
 
-.key { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 26px var(--gut) 0; font-size: 11px; color: var(--grey); }
+.key { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 26px var(--gut) 0; font-size: 12px; color: var(--grey); }
 .key span { display: flex; gap: 6px; align-items: center; }
 .key span:last-child { gap: 9px; margin-left: 4px; }
 .wall-empty, .wall-note { margin: 22px var(--gut) 0; color: var(--grey); font-size: 14px; max-width: 34em; }
@@ -52,7 +52,7 @@ html.mac .jot { margin-top: 14px; }
 .cards { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; margin: 0 var(--gut); align-items: start; }
 .card-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .card { background: var(--white); border: 1px solid var(--ink); border-radius: 10px; padding: 12px 12px 13px; cursor: pointer; overflow-wrap: anywhere; }
-.card-top { display: flex; align-items: center; gap: 8px; margin: 0 0 9px; font: 700 9.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+.card-top { display: flex; align-items: center; gap: 8px; margin: 0 0 9px; font: 700 10.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
 .card-top .dot { overflow: visible; flex: none; }
 .card-title { margin: 0; font: 600 14.5px/19px var(--sans); }
 .card-open { display: block; width: 100%; text-align: left; font: inherit; color: inherit; padding: 0; }
@@ -64,7 +64,7 @@ html.mac .jot { margin-top: 14px; }
 .card-points li { position: relative; padding-left: 14px; margin-top: 5px; font: 400 13px/18px var(--sans); }
 .card-points li::before { content: ""; position: absolute; left: 3px; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: var(--ink); }
 .card-body { margin: 6px 0 0; font: 400 13px/18px var(--sans); display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
-.card-foot { margin: 9px 0 0; font-size: 11px; color: var(--grey); }
+.card-foot { margin: 9px 0 0; font-size: 12px; color: var(--grey); }
 html.mac .middle .cards { margin-bottom: 4px; }
 
 /* The Mac's shelves pick which cards show. */

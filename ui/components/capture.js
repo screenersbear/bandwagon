@@ -1,9 +1,11 @@
 // The jot line: type, press Return (on the Mac) or the ring +, and it is kept and sorted. On the phone Return
 // starts a new line, so a list is easy to type. The box grows with the words and is empty and ready again straight
 // after. The Checklist switch beside it makes the scrap a checklist as he types (bullets typed without it make
-// points): the first line is the title, each line after it one thing to do. While it is on, Return starts a new line and Command-Return (or the +) keeps it.
+// points): the first line is the title, each line after it one thing to do, drawn with a ring as he types ("○ milk").
+// While it is on, Return starts a new ringed line and Command-Return (or the +) keeps it.
 import { icon } from '../logic/icons.mjs';
 import { dotSvg, INK } from '../logic/dots.mjs';
+import { newRingLine, ringed } from '../logic/jot.mjs';
 
 const HINTS = { off: "What's loose?", on: 'A title, then one thing per line' };
 
@@ -30,11 +32,22 @@ export function wireCapture({ form, onKeep, returnKeeps = true }) {
     box.focus();
   };
   setList(false);
-  list.addEventListener('click', () => { setList(!isList()); box.focus(); });
+  list.addEventListener('click', () => {
+    setList(!isList());
+    box.value = ringed(box.value, isList());
+    grow();
+    box.focus();
+  });
   box.addEventListener('input', grow);
   box.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
-    if (event.metaKey || event.ctrlKey || (returnKeeps && !isList())) { event.preventDefault(); keep(); }
+    if (event.metaKey || event.ctrlKey || (returnKeeps && !isList())) { event.preventDefault(); keep(); return; }
+    if (!isList()) return;
+    event.preventDefault();
+    const next = newRingLine(box.value, box.selectionStart, box.selectionEnd);
+    box.value = next.value;
+    box.setSelectionRange(next.caret, next.caret);
+    grow();
   });
   form.addEventListener('submit', (event) => { event.preventDefault(); keep(); });
   return { focus: () => box.focus() };

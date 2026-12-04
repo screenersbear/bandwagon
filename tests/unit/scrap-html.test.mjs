@@ -46,13 +46,22 @@ describe('one scrap', () => {
     expect(list).toContain('r="9" fill="#A1062A"');
     expect(checklistHtml(mk(1, { text: 'none' }))).toBe('');
   });
+  it('each item\'s words are a field to type in, and the last row adds one more', () => {
+    const list = checklistHtml(mk(1, { kind: 'list', text: 'T\n- [ ] ask <tax>\n- [ ] ' }));
+    expect(list).toContain('<input class="item-words" data-line="1" value="ask &lt;tax&gt;" aria-label="Item" enterkeyhint="next">');
+    expect(list).toContain('data-line="2" value=""');
+    expect(list).toContain('aria-label="Done: empty item"');
+    expect(list).toContain('<li class="more">');
+    expect(list).toContain('<input class="item-words" data-add placeholder="Add an item" aria-label="Add an item" enterkeyhint="next"></li></ul>');
+    expect(list.match(/<li/g)).toHaveLength(3);
+  });
   it('the words: a box for a line, the items and a box for a list, a page to read or write', () => {
     expect(wordsHtml(mk(1, { text: 'a <b>' }))).toContain('<textarea class="words" id="words"');
     expect(wordsHtml(mk(1, { text: 'a <b>' }))).toContain('a &lt;b&gt;</textarea>');
     expect(wordsHtml(mk(1, { text: 'a' }))).not.toContain('scrap-title');
     const list = wordsHtml(mk(1, { kind: 'list', text: 'Kit\n- [ ] tape' }));
     expect(list).toContain('<h2 class="scrap-title">Kit</h2>');
-    expect(list).toContain('<details class="edit"><summary>Edit the words</summary>');
+    expect(list).toContain('<details class="edit"><summary>Edit it all as text</summary>');
     const page = mk(1, { kind: 'page', text: '\n# Manifesto\n\nOne **line**.' });
     expect(wordsHtml(page, { reading: true })).toBe('<h2 class="scrap-title">Manifesto</h2><div class="page-read"><p>One <strong>line</strong>.</p></div>');
     expect(wordsHtml(mk(1, { kind: 'page', text: 'Only a title' }), { reading: true })).toContain('Nothing written under the title yet.');
